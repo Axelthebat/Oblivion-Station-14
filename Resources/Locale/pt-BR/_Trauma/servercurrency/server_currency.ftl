@@ -2,11 +2,11 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-trauma-balanceui-shop-buy-minor-roundstart-token-antag = Buy a Minor Roundstart Antag Token - {$price} Whiskey Coins
-trauma-balanceui-shop-buy-major-roundstart-token-antag = Buy a Major Roundstart Antag Token - {$price} Whiskey Coins
-trauma-balanceui-shop-buy-minor-midround-token-antag = Compre um Token de Antag de Meia Rodada Menor - {$price} Whiskey Coins
-trauma-balanceui-shop-buy-major-midround-token-antag = Compre um Token de Antag de Meia Rodada Maior - {$price} Whiskey Coins
-trauma-balanceui-shop-buy-wizard-token-antag = Compre um Token de Antag de Mago - {$price} Whiskey Coins
+trauma-balanceui-shop-buy-minor-roundstart-token-antag = Buy a Minor Roundstart Antag Token - {$price} Oblivion Coins
+trauma-balanceui-shop-buy-major-roundstart-token-antag = Buy a Major Roundstart Antag Token - {$price} Oblivion Coins
+trauma-balanceui-shop-buy-minor-midround-token-antag = Compre um Token de Antag de Meia Rodada Menor - {$price} Oblivion Coins
+trauma-balanceui-shop-buy-major-midround-token-antag = Compre um Token de Antag de Meia Rodada Maior - {$price} Oblivion Coins
+trauma-balanceui-shop-buy-wizard-token-antag = Compre um Token de Antag de Mago - {$price} Oblivion Coins
 
 trauma-balanceui-shop-minor-roundstart-token-antag = Minor Roundstart Antag Token
 trauma-balanceui-shop-major-roundstart-token-antag = Major Roundstart Antag Token

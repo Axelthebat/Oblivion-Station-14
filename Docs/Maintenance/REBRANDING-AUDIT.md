@@ -40,7 +40,18 @@ Não tocar no status de fork do GitHub, na origem do repositório, no histórico
 
 ## Plano
 
-1. [ ] Revisar contextualmente as 339 ocorrências de "Whiskey Station" (prioridade: README/banners → UI → server name → restante).
-2. [ ] Substituir apenas as de identidade do produto, em PR `maintenance/rebranding`.
-3. [ ] Gerar nova identidade visual (banner/avatar) quando houver assets.
-4. [ ] Validar por CI e revisão manual.
+1. [x] README reescrito como Oblivion Station 14.
+2. [x] Varredura `.ftl` concluída (ver abaixo).
+3. [ ] Revisar as demais superfícies (`.xaml`, configs de servidor, `*.service`, YAML/mapas) das 331 referências restantes.
+4. [ ] Gerar nova identidade visual (banner/avatar) quando houver assets.
+5. [ ] Validar por CI e revisão manual.
+
+## Varredura .ftl (2026-12-09)
+
+- 62 arquivos `.ftl` contêm "whiskey": 154 linhas (119 strings, 35 comentários).
+- Substituído apenas o que é identidade do produto:
+  - `_ES/lobby/closed.ftl` (pt-BR e en-US): "Whiskey Station" → "Oblivion Station 14".
+  - `_ES/theater/stagehand.ftl` (pt-BR e en-US): idem.
+  - `_Trauma/launcher/launcher-connecting.ftl` (pt-BR "Estação Whiskey" e en-US "Whiskey Station") → "Oblivion Station 14".
+  - `_Goobstation/servercurrency` e `_Trauma/servercurrency`: "Whiskey Coin(s)" → "Oblivion Coin(s)" (moeda do servidor).
+- Preservado: ids técnicos (`WhiskeyDwaine*`, armas, mood effects), conteúdo (bebidas, alfabeto fonético, dataset de nomes, barsign), lore ("Whiskey feed system") e a aba "Whiskey" do changelog (`WhiskeyChangelog.yml` é o registro histórico do fork e o `WhiskeyChangelogTest` fixa esse nome).
