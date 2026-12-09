@@ -74,7 +74,7 @@ Repositório de referência: https://github.com/Whiskey-Station/Whiskey-Station-
 
 - [ ] Triar as 15 PRs marcadas como "a avaliar": atribuir prioridade ALTA/MÉDIA/BAIXA ou registrar o descarte, comparando cada uma com o estado atual do Oblivion.
 - [ ] Para cada PR de prioridade ALTA/MÉDIA: ler o diff completo, comparar com o estado atual do Oblivion **e** verificar se a funcionalidade já existe no Trauma; então avaliar backport caso a caso.
-- [ ] Registrar justificativa para as descartadas.
+- [ ] Registrar justificativa para as descartadas, incluindo as de prioridade BAIXA ainda pendentes (#132, #102): avaliar ou adiar explicitamente.
 - [ ] Nenhuma PR foi importada ainda.
 
 > Regra da missão: não importar PR inteira sem entender dependências; não reproduzir alterações já presentes.
