@@ -357,14 +357,9 @@ public sealed partial class DwaineStorageSystem : EntitySystem
             return;
 
         DetachAllVolumes(ent.Owner, storage);
-        foreach (var media in storage.SlotByMedia.Keys.ToArray())
-        {
-            if (!TryComp<DwaineStorageMediaRuntimeComponent>(media, out var mediaRuntime))
-                continue;
-
-            TryEjectPhysical(ent.Owner, media, mediaRuntime.Slot, true);
-            RemoveInsertion(storage, media, mediaRuntime);
-        }
+        // Não ejetar a mídia aqui: ela vive nos ContainerSlot do próprio mainframe e o
+        // shutdown do container do engine a deleta junto com a entidade. Ejetá-la
+        // deixaria drives soltos no mapa ao destruir a máquina.
     }
 
     private void OnMediaRuntimeShutdown(Entity<DwaineStorageMediaRuntimeComponent> ent, ref ComponentShutdown args)

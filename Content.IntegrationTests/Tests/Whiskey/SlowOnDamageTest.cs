@@ -53,8 +53,10 @@ public sealed class SlowOnDamageTest : GameTest
 
         Assert.Multiple(() =>
         {
-            Assert.That(server.System<DamageableSystem>().GetTotalDamage(pessoa),
-                Is.EqualTo(FixedPoint2.New(100)));
+            var danoTotal = server.System<DamageableSystem>().GetTotalDamage(pessoa);
+            Assert.That(danoTotal,
+                Is.EqualTo(FixedPoint2.New(100)),
+                $"dano total={danoTotal}, detalhe={server.System<DamageableSystem>().GetAllDamage(pessoa)}");
             Assert.That(movimento.WalkSpeedModifier, Is.LessThan(caminhadaBase));
             Assert.That(movimento.SprintSpeedModifier, Is.LessThan(corridaBase));
         });

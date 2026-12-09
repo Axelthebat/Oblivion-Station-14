@@ -78,6 +78,11 @@ public sealed partial class ESPhantomSystem : EntitySystem
 
     private void OnRemove(Entity<ESPhantomMaterializedComponent> ent, ref ComponentRemove args)
     {
+        // Remoção como parte da deleção da entidade: não há nada a restaurar e
+        // não se pode adicionar componentes a uma entidade em terminação.
+        if (TerminatingOrDeleted(ent))
+            return;
+
         _appearance.SetData(ent, ESPhantomVisuals.Materialized, false);
 
         if (TryComp<ESPhantomComponent>(ent, out var comp))
