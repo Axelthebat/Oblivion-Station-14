@@ -137,6 +137,11 @@
   id: OperativeHiddenPatientZombieProfile
   categories: [ HideSpawnMenu ]
   components:
+  - type: LanguageSpeaker
+    speaks:
+    - TauCetiBasic
+    understands:
+    - TauCetiBasic
   - type: Zombie
     forcedLanguage: TauCetiBasic
     nameModifier: operative-hidden-patient-name-prefix
