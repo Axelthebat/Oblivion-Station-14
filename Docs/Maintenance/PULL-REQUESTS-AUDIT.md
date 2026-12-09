@@ -8,7 +8,7 @@ Repositório de referência: https://github.com/Whiskey-Station/Whiskey-Station-
 ## Resultado do inventário (via API do GitHub, paginação completa)
 
 - **130 PRs** no total.
-- **97 mergeadas** - todas já presentes no histórico do Oblivion. Verificado uma a uma: o `merge_commit_sha` de cada PR existe no clone local (`git cat-file -e`). Nada a backportar desse grupo.
+- **97 mergeadas** - todas já presentes no histórico do Oblivion. Verificado uma a uma por ancestralidade: `git merge-base --is-ancestor <merge_commit_sha> master` retorna 0 para as 97 (existência do objeto sozinha não bastaria). Nada a backportar desse grupo.
 - **33 fechadas sem merge** - analisadas abaixo (detalhes via API: tamanho, arquivos, corpo).
 - **0 abertas**.
 
@@ -52,6 +52,7 @@ Repositório de referência: https://github.com/Whiskey-Station/Whiskey-Station-
 
 ## Próximos passos
 
+- [ ] Triar as 15 PRs marcadas como "a avaliar": atribuir prioridade ALTA/MÉDIA/BAIXA ou registrar o descarte, comparando cada uma com o estado atual do Oblivion.
 - [ ] Para cada PR de prioridade ALTA/MÉDIA: ler o diff completo, verificar se a funcionalidade já existe no Trauma e avaliar backport caso a caso.
 - [ ] Registrar justificativa para as descartadas.
 - [ ] Nenhuma PR foi importada ainda.
