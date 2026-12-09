@@ -1,10 +1,5 @@
 <Project>
   <Import Project="RobustToolbox/Directory.Packages.props" />
-  <PropertyGroup>
-    <!-- Necessário para o override do ImageSharp valer também nos projetos que só a
-         recebem transitivamente via ProjectReference. -->
-    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
-  </PropertyGroup>
   <ItemGroup>
     <!--
     Remove EF Core packages from Robust. They're only used by Robust.Benchmarks anyways.
@@ -29,7 +24,9 @@
     <PackageVersion Include="Veldrid" Version="4.8.0" />
     <PackageVersion Include="Veldrid.SPIRV" Version="1.0.15" />
     <!-- Sobrescreve a versão do engine (RobustToolbox): 3.1.12 tem vulnerabilidades
-         conhecidas (NU1903/GHSA-j3p4-wp97-rph4 e outras). 3.2.1 é a última 3.x. -->
-    <PackageVersion Update="SixLabors.ImageSharp" Version="3.2.1" />
+         conhecidas (NU1903/GHSA-j3p4-wp97-rph4 e outras). 3.2.1 é a última 3.x,
+         sob a mesma licença Six Labors Split License. -->
+    <PackageVersion Remove="SixLabors.ImageSharp" />
+    <PackageVersion Include="SixLabors.ImageSharp" Version="3.2.1" />
   </ItemGroup>
 </Project>
