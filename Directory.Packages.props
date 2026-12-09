@@ -23,5 +23,8 @@
     <PackageVersion Include="OpenTK" Version="4.9.4" />
     <PackageVersion Include="Veldrid" Version="4.8.0" />
     <PackageVersion Include="Veldrid.SPIRV" Version="1.0.15" />
+    <!-- Sobrescreve a versão do engine (RobustToolbox): 3.1.12 tem vulnerabilidades
+         conhecidas (NU1903/GHSA-j3p4-wp97-rph4 e outras). 3.2.1 é a última 3.x. -->
+    <PackageVersion Update="SixLabors.ImageSharp" Version="3.2.1" />
   </ItemGroup>
 </Project>
