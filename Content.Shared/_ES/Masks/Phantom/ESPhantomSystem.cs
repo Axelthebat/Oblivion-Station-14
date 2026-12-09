@@ -3,6 +3,7 @@ using Content.Shared._ES.Interaction.HoldToFace;
 using Content.Shared._ES.Masks.Phantom.Components;
 using Content.Shared.Actions;
 using Content.Shared.Damage.Systems;
+using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Physics;
 using Content.Shared.Popups;
