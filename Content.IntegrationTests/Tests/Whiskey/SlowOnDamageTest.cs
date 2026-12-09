@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Whiskey Station Contributors
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+#nullable enable
 using Content.IntegrationTests.Fixtures;
 using Content.Medical.Common.Targeting;
 using Content.Shared.Damage;
