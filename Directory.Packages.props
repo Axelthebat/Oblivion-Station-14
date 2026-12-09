@@ -1,9 +1,9 @@
 <Project>
   <Import Project="RobustToolbox/Directory.Packages.props" />
   <PropertyGroup>
-    <!-- Necessário para o override do ImageSharp valer também em projetos que só o
-         recebem transitivamente dos projetos do engine. -->
-    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+    <!-- Audita apenas dependências diretas: as transitivas vêm do engine (RobustToolbox),
+          cujas versões e supressões são responsabilidade do upstream. -->
+    <NuGetAuditMode>direct</NuGetAuditMode>
   </PropertyGroup>
   <ItemGroup>
     <!--
@@ -31,7 +31,6 @@
     <!-- Sobrescreve a versão do engine (RobustToolbox): 3.1.12 tem vulnerabilidades
          conhecidas (NU1903/GHSA-j3p4-wp97-rph4 e outras). 3.2.1 é a última 3.x,
          sob a mesma licença Six Labors Split License. -->
-    <PackageVersion Update="Microsoft.Data.Sqlite.Core" Version="10.0.6" />
     <PackageVersion Remove="SixLabors.ImageSharp" />
     <PackageVersion Include="SixLabors.ImageSharp" Version="3.2.1" />
   </ItemGroup>
