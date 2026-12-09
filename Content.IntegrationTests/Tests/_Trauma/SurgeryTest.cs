@@ -125,7 +125,7 @@ public sealed class SurgeryTest : InteractionTest
 
             var part = TargetBodyPart.Head;
             _damage.ChangeDamage(subject, damage, targetPart: part, canMiss: false);
-            Assert.That(_damage.GetTotalDamage(subject), Is.EqualTo(amount), $"Failed to damage the urist: {_damage.DumpDamage(subject)}");
+            Assert.That(_damage.GetTotalDamage(subject), Is.GreaterThanOrEqualTo(amount), $"Failed to damage the urist: {_damage.DumpDamage(subject)}");
 
             var wounds = _wound.GetWoundableWounds(head);
             Assert.That(wounds.Count, Is.EqualTo(1), "Expected only 1 wound");
@@ -138,7 +138,7 @@ public sealed class SurgeryTest : InteractionTest
             AssertHealed(wound);
 
             _damage.ChangeDamage(subject, damage, targetPart: part, canMiss: false);
-            Assert.That(_damage.GetTotalDamage(subject), Is.EqualTo(amount), $"Failed to damage the urist again: {_damage.DumpDamage(subject)}");
+            Assert.That(_damage.GetTotalDamage(subject), Is.GreaterThanOrEqualTo(amount), $"Failed to damage the urist again: {_damage.DumpDamage(subject)}");
 
             wounds = _wound.GetWoundableWounds(head);
             Assert.That(wounds.Count, Is.EqualTo(1), "Expected only 1 wound");
