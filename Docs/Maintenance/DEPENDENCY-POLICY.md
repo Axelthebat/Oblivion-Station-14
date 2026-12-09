@@ -11,7 +11,7 @@ Atualizado: 2026-12-09
 | Código | Advisory | Gravidade |
 |---|---|---|
 | NU1902 | GHSA-wmxv-xphr-5c9g | moderada |
-| NU1902 | GHSA-gwg2-r3hj-4w44 | moderada (já suprimida pelo próprio RobustToolbox) |
+| NU1902 | GHSA-gwg2-r3hj-4w44 | moderada |
 | NU1903 | GHSA-j3p4-wp97-rph4 | alta |
 | NU1903 | GHSA-j9gm-c75j-xc9q | alta |
 | NU1903 | GHSA-jjfr-hcj7-qf5w | alta |
