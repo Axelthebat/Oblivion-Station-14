@@ -1,5 +1,10 @@
 <Project>
   <Import Project="RobustToolbox/Directory.Packages.props" />
+  <PropertyGroup>
+    <!-- Necessário para o override do ImageSharp valer também nos projetos que só a
+         recebem transitivamente via ProjectReference. -->
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
   <ItemGroup>
     <!--
     Remove EF Core packages from Robust. They're only used by Robust.Benchmarks anyways.
