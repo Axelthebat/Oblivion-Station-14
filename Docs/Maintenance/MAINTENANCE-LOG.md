@@ -17,3 +17,12 @@
 - Configurar CodeRabbit v3 (`.coderabbit.yaml`) e instalar o app no GitHub (ação do usuário).
 - Primeira execução controlada da CI (requer push autorizado).
 - Fase 2: auditoria de issues/PRs do Whiskey.
+
+## 2026-12-09 - Fase 2 iniciada
+
+- Inventário completo do Whiskey via API: **3 issues**, **130 PRs** (97 mergeadas, 33 fechadas sem merge, 0 abertas).
+- As 97 PRs mergeadas já estão todas no histórico local (verificado pelo `merge_commit_sha` com `git cat-file -e`).
+- `PULL-REQUESTS-AUDIT.md` e `ISSUES-AUDIT.md` preenchidos com o inventário.
+- Dados brutos: `/home/axel/.local/share/oblivion-station/whiskey/` (issues-all.json, pulls-all.json, closed-details.json).
+- PRs prioritárias para análise: #50 (jogo de cartas), #106 (CodeRabbit), #53 (build), #100 (engine), #49 (engine client/server).
+- Issue com correção imediata: #116 (7 arquivos temporários de tradução no master - ainda presentes).
