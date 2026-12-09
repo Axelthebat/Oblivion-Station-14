@@ -94,9 +94,12 @@ public sealed partial class ESPhantomSystem : EntitySystem
         }
 
         // Drop anything picked up
-        foreach (var hand in _hands.EnumerateHands(ent.Owner))
+        if (TryComp<HandsComponent>(ent, out var hands))
         {
-            _hands.DoDrop(ent.Owner, hand);
+            foreach (var hand in _hands.EnumerateHands((ent.Owner, hands)))
+            {
+                _hands.DoDrop((ent.Owner, hands), hand);
+            }
         }
 
         EnsureComp<ESBlockInteractionComponent>(ent);
