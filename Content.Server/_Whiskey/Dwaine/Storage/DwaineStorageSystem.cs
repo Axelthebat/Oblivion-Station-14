@@ -254,7 +254,13 @@ public sealed partial class DwaineStorageSystem : EntitySystem
         {
             var media = Spawn(ent.Comp.StartingMedia[slot], Transform(ent).Coordinates);
             if (!TryInsert(ent, media, slot).Succeeded)
+            {
                 QueueDel(media);
+                continue;
+            }
+
+            if (TryComp<DwaineStorageRuntimeComponent>(ent, out var storage))
+                storage.StartingMedia.Add(media);
         }
     }
 
@@ -340,6 +346,9 @@ public sealed partial class DwaineStorageSystem : EntitySystem
         DetachAllVolumes(ent.Owner, ent.Comp);
         foreach (var media in ent.Comp.SlotByMedia.Keys.ToArray())
         {
+            if (TerminatingOrDeleted(ent) && ent.Comp.StartingMedia.Contains(media))
+                continue;
+
             if (TryComp<DwaineStorageMediaRuntimeComponent>(media, out var mediaRuntime))
             {
                 TryEjectPhysical(ent.Owner, media, mediaRuntime.Slot, true);
@@ -357,9 +366,19 @@ public sealed partial class DwaineStorageSystem : EntitySystem
             return;
 
         DetachAllVolumes(ent.Owner, storage);
-        // Não ejetar a mídia aqui: ela vive nos ContainerSlot do próprio mainframe e o
-        // shutdown do container do engine a deleta junto com a entidade. Ejetá-la
-        // deixaria drives soltos no mapa ao destruir a máquina.
+        foreach (var media in storage.SlotByMedia.Keys.ToArray())
+        {
+            // Mídia inicial da máquina permanece no ContainerSlot: o shutdown do
+            // container do engine a deleta junto com o mainframe, sem deixar sobras.
+            if (storage.StartingMedia.Contains(media))
+                continue;
+
+            if (!TryComp<DwaineStorageMediaRuntimeComponent>(media, out var mediaRuntime))
+                continue;
+
+            TryEjectPhysical(ent.Owner, media, mediaRuntime.Slot, true);
+            RemoveInsertion(storage, media, mediaRuntime);
+        }
     }
 
     private void OnMediaRuntimeShutdown(Entity<DwaineStorageMediaRuntimeComponent> ent, ref ComponentShutdown args)
@@ -372,6 +391,7 @@ public sealed partial class DwaineStorageSystem : EntitySystem
         {
             storage.InsertedBySlot.Remove(ent.Comp.Slot);
             storage.SlotByMedia.Remove(ent.Owner);
+            storage.StartingMedia.Remove(ent.Owner);
         }
 
         ClearMount(ent.Comp);
@@ -395,6 +415,7 @@ public sealed partial class DwaineStorageSystem : EntitySystem
         {
             storage.InsertedBySlot.Remove(ent.Comp.Slot);
             storage.SlotByMedia.Remove(ent.Owner);
+            storage.StartingMedia.Remove(ent.Owner);
         }
 
         ClearMount(ent.Comp);

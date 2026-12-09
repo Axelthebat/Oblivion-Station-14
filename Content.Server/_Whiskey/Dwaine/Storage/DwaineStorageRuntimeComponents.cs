@@ -10,6 +10,7 @@ public sealed partial class DwaineStorageRuntimeComponent : Component
 {
     internal readonly Dictionary<int, EntityUid> InsertedBySlot = new();
     internal readonly Dictionary<EntityUid, int> SlotByMedia = new();
+    internal readonly HashSet<EntityUid> StartingMedia = new();
     public bool Online;
     public ulong BootGeneration;
 }
