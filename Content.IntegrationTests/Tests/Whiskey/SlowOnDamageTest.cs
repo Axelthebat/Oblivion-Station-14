@@ -27,6 +27,7 @@ public sealed class SlowOnDamageTest : GameTest
         var mapa = await pair.CreateTestMap();
 
         EntityUid pessoa = default;
+        DamageSpecifier? danoAplicado = null;
 
         await server.WaitPost(() =>
         {
@@ -58,17 +59,20 @@ public sealed class SlowOnDamageTest : GameTest
             // somando os tipos convertidos). O que importa para este teste é que o
             // dano foi aplicado e o slowdown entrou; a cura abaixo volta ao zero.
             var danoTotal = server.System<DamageableSystem>().GetTotalDamage(pessoa);
+            danoAplicado = server.System<DamageableSystem>().GetAllDamage(pessoa);
             Assert.That(danoTotal,
                 Is.GreaterThan(FixedPoint2.Zero),
-                $"dano total={danoTotal}, detalhe={server.System<DamageableSystem>().GetAllDamage(pessoa)}");
+                $"dano total={danoTotal}, detalhe={danoAplicado}");
             Assert.That(movimento.WalkSpeedModifier, Is.LessThan(caminhadaBase));
             Assert.That(movimento.SprintSpeedModifier, Is.LessThan(corridaBase));
         });
 
+        // Cura exatamente o que foi aplicado (ja convertido), nao o -100 do grupo:
+        // a conversao medica nao e simetrica para o valor cru do grupo.
         await server.WaitPost(() =>
             server.System<DamageableSystem>().ChangeDamage(
                 pessoa,
-                -dano,
+                -danoAplicado!,
                 ignoreResistances: true,
                 targetPart: TargetBodyPart.Head,
                 canMiss: false));
