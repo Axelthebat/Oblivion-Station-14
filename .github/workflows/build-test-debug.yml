@@ -263,7 +263,9 @@ jobs:
     needs: [build, build-release, test-unit, test-main, test-operative-hidden, test-maps, test-gamerules, test-map-render]
     # </Trauma>
     runs-on: ubuntu-latest
-    if: always()
+    # Não roda em PR draft: os jobs acima são pulados de propósito e o agregador
+    # não deve marcar falha quando tudo foi pulado.
+    if: always() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
     steps:
       - name: CI succeeded
         run: |
