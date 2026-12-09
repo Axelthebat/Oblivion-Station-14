@@ -13,7 +13,7 @@
 #   whiskey.translation.url = "http://127.0.0.1:8080"
 
 [Unit]
-Description=Serviço de tradução do Whiskey
+Description=Serviço de tradução do Oblivion
 After=network-online.target
 
 [Service]

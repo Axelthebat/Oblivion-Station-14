@@ -42,7 +42,7 @@ Não tocar no status de fork do GitHub, na origem do repositório, no histórico
 
 1. [x] README reescrito como Oblivion Station 14.
 2. [x] Varredura `.ftl` concluída (ver abaixo).
-3. [ ] Revisar as demais superfícies (`.xaml`, configs de servidor, `*.service`, YAML/mapas) das 331 referências restantes.
+3. [x] Revisão das demais superfícies concluída (ver abaixo): `.xaml`, `*.service`, YAML, JSON e Markdown classificados; só apresentação do produto foi substituída.
 4. [ ] Gerar nova identidade visual (banner/avatar) quando houver assets.
 5. [ ] Validar por CI e revisão manual.
 
