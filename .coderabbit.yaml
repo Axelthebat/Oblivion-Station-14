@@ -1,0 +1,31 @@
+# CodeRabbit v3 - revisão automatizada de pull requests
+# Referência: https://docs.coderabbit.ai/reference/configuration-v3
+# Requisitos (ação do dono do repositório):
+#   1. Habilitar o acesso ao V3 (early access) na conta CodeRabbit / interface web.
+#   2. Instalar o app CodeRabbit no repositório Axelthebat/Oblivion-Station-14.
+# O V3 é um preview limitado: apenas `version: 3` não concede acesso.
+version: 3
+language: en-US
+inheritance: false
+reviews:
+  behavior:
+    profile: assertive
+    path_filters:
+      - "!**/bin/**"
+      - "!**/obj/**"
+      - "!**/node_modules/**"
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - "^master$"
+  tools:
+    yamllint:
+      enabled: true
+    actionlint:
+      enabled: true
+    markdownlint:
+      enabled: true
+fun:
+  art: false
+  in_progress_fortune: false
