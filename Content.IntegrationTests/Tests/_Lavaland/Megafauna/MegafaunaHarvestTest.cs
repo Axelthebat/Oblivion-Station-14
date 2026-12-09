@@ -910,6 +910,7 @@ public sealed class MegafaunaHarvestTest : GameTest
         EntityUid canceller = default;
         EntityUid drinker = default;
         Vector2 originalPosition = default;
+        FixedPoint2 danoDoSnapshot = FixedPoint2.Zero;
 
         await server.WaitPost(() =>
         {
@@ -925,6 +926,9 @@ public sealed class MegafaunaHarvestTest : GameTest
                 ignoreResistances: true,
                 ignoreBlockers: true,
                 canMiss: false);
+            // O dano passa pela conversão médica por tipo/parte, então o total real
+            // raramente é exatamente 10; o rewind deve restaurar este valor capturado.
+            danoDoSnapshot = damage.GetTotalDamage(user);
             entities.GetComponent<MercuryParadoxCancellerComponent>(canceller).RewindTime = TimeSpan.FromSeconds(0.1);
             entities.GetComponent<MercuryEtherDrinkerComponent>(drinker).MaxStrikes = 1;
             originalPosition = transform.GetWorldPosition(user);
@@ -966,7 +970,8 @@ public sealed class MegafaunaHarvestTest : GameTest
         await server.WaitAssertion(() =>
         {
             Assert.That(transform.GetWorldPosition(user), Is.EqualTo(originalPosition));
-            Assert.That(damage.GetTotalDamage(user), Is.EqualTo(FixedPoint2.New(10)));
+            Assert.That(damage.GetTotalDamage(user), Is.EqualTo(danoDoSnapshot),
+                $"rewind deve restaurar o dano do snapshot ({danoDoSnapshot})");
             Assert.That(entities.GetComponent<MercuryParadoxCancellerComponent>(canceller).RewindAt, Is.Null);
         });
     }
