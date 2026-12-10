@@ -41,7 +41,7 @@ public sealed partial class ESMaskSystem : ESSharedMaskSystem
         SubscribeLocalEvent<RulePlayerJobsAssignedEvent>(OnRulePlayerJobsAssigned);
     }
 
-    private void OnRoundEndTextAppend(RoundEndTextAppendEvent ev)
+    private void OnRoundEndTextAppend(ref RoundEndTextAppendEvent ev)
     {
         var troupes = GetOrderedTroupes();
 
