@@ -8,6 +8,7 @@ using Content.Shared.Tag;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Random;
 using Robust.Shared.Map;
+using Content.Shared.Spawners.Components;
 
 namespace Content.Server._Starlight.Shadekin;
 

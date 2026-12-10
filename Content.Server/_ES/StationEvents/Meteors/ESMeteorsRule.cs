@@ -12,6 +12,7 @@ using Robust.Server.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Random;
+using Content.Shared.Station.Components;
 
 namespace Content.Server._ES.StationEvents.Meteors;
 
@@ -69,8 +70,8 @@ public sealed partial class ESMeteorsRule : StationEventSystem<ESMeteorsRuleComp
             return;
         component.NextWaveTime += RobustRandom.Next(component.MinWaveDelay, component.MaxWaveDelay);
 
-        if (!TryGetRandomStation(out var station) ||
-            StationSystem.GetLargestGrid(station.Value) is not { } grid)
+        if (!Station.TryGetRandomStation<StationEventEligibleComponent>(out var station) ||
+            Station.GetLargestGrid(station.AsNullable()) is not { } grid)
             return;
 
         var xform = Transform(grid);

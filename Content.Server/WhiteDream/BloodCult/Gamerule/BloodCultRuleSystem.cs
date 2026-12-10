@@ -148,7 +148,7 @@ public sealed partial class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleCo
     private void OnNarsieSummon(BloodCultNarsieSummoned ev)
     {
         var rulesQuery = QueryActiveRules();
-        while (rulesQuery.MoveNext(out _, out var cult, out _))
+        while (rulesQuery.MoveNext(out _, out var cult, out _, out _))
         {
             cult.WinCondition = CultWinCondition.Win;
 
@@ -183,7 +183,7 @@ public sealed partial class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleCo
         _language.AddLanguage(cultist.Owner, cultist.Comp.CultLanguageId);
 
         var query = QueryActiveRules();
-        while (query.MoveNext(out _, out var cult, out _))
+        while (query.MoveNext(out _, out var cult, out _, out _))
         {
             cult.Cultists.Add(cultist);
             cult.PeakCultists = Math.Max(cult.PeakCultists, cult.Cultists.Count);
@@ -214,7 +214,7 @@ public sealed partial class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleCo
     private void OnCultistComponentRemoved(Entity<BloodCultistComponent> cultist, ref ComponentRemove args)
     {
         var query = QueryActiveRules();
-        while (query.MoveNext(out _, out var cult, out _))
+        while (query.MoveNext(out _, out var cult, out _, out _))
             cult.Cultists.Remove(cultist);
 
         CheckWinCondition();
@@ -250,7 +250,7 @@ public sealed partial class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleCo
     {
         args.Append(Loc.GetString("blood-cult-role-briefing-short"));
         var rulesQuery = QueryActiveRules();
-        while (rulesQuery.MoveNext(out _, out var rule, out _))
+        while (rulesQuery.MoveNext(out _, out var rule, out _, out _))
         {
             if (!rule.EmergencyMarkersMode)
                 continue;
@@ -262,7 +262,7 @@ public sealed partial class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleCo
 
         // WhiteDream - beacon-picked sites go in the briefing too.
         var siteQuery = QueryActiveRules();
-        while (siteQuery.MoveNext(out _, out var siteRule, out _))
+        while (siteQuery.MoveNext(out _, out var siteRule, out _, out _))
         {
             foreach (var site in GetAvailableRendingSites(siteRule))
                 args.Append(Loc.GetString("blood-cult-role-briefing-rending-site", ("location", site.Name)));
@@ -311,7 +311,7 @@ public sealed partial class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleCo
     public bool IsObjectiveFinished()
     {
         var query = QueryActiveRules();
-        while (query.MoveNext(out _, out var rule, out _))
+        while (query.MoveNext(out _, out var rule, out _, out _))
             return rule.OfferingSacrificed;
 
         return false;
@@ -323,7 +323,7 @@ public sealed partial class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleCo
     public void MarkOfferingSacrificed(EntityUid target)
     {
         var query = QueryActiveRules();
-        while (query.MoveNext(out _, out var rule, out _))
+        while (query.MoveNext(out _, out var rule, out _, out _))
         {
             if (rule.OfferingTarget != target || rule.OfferingSacrificed)
                 continue;
@@ -342,7 +342,7 @@ public sealed partial class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleCo
     public EntityUid? GetTarget()
     {
         var query = QueryActiveRules();
-        while (query.MoveNext(out _, out var bloodCultRule, out _))
+        while (query.MoveNext(out _, out var bloodCultRule, out _, out _))
             if (bloodCultRule.OfferingTarget.HasValue)
                 return bloodCultRule.OfferingTarget.Value;
 
@@ -352,7 +352,7 @@ public sealed partial class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleCo
     public bool IsTarget(EntityUid entityUid)
     {
         var query = QueryActiveRules();
-        while (query.MoveNext(out _, out var rule, out _))
+        while (query.MoveNext(out _, out var rule, out _, out _))
             return entityUid == rule.OfferingTarget;
 
         return false;
@@ -365,7 +365,7 @@ public sealed partial class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleCo
     public int GetProgressionCrewCount()
     {
         var query = QueryActiveRules();
-        while (query.MoveNext(out _, out var rule, out _))
+        while (query.MoveNext(out _, out var rule, out _, out _))
             return rule.ProgressionCrewCount;
 
         return 0;
@@ -384,7 +384,7 @@ public sealed partial class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleCo
     public int GetTotalCultists()
     {
         var query = QueryActiveRules();
-        while (query.MoveNext(out _, out var rule, out _))
+        while (query.MoveNext(out _, out var rule, out _, out _))
             // Conversion thresholds describe the share of the crew that joined the cult.
             // Constructs are tracked separately and must not make the rending rune appear early.
             return rule.Cultists.Count;
@@ -408,7 +408,7 @@ public sealed partial class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleCo
     public bool CanDrawRendingRune(EntityUid user)
     {
         var ruleQuery = QueryActiveRules();
-        while (ruleQuery.MoveNext(out _, out var rule, out _))
+        while (ruleQuery.MoveNext(out _, out var rule, out _, out _))
         {
             if (rule is { EmergencyMarkersMode: true, EmergencyMarkersCount: > 0 })
                 return true;
@@ -483,7 +483,7 @@ public sealed partial class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleCo
     public bool TryConsumeNearestMarker(EntityUid user)
     {
         var ruleQuery = QueryActiveRules();
-        while (ruleQuery.MoveNext(out _, out var rule, out _))
+        while (ruleQuery.MoveNext(out _, out var rule, out _, out _))
         {
             if (rule is { EmergencyMarkersMode: true, EmergencyMarkersCount: > 0 })
             {
@@ -520,7 +520,7 @@ public sealed partial class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleCo
     private void CheckWinCondition()
     {
         var query = QueryActiveRules();
-        while (query.MoveNext(out _, out var cult, out _))
+        while (query.MoveNext(out _, out var cult, out _, out _))
         {
             // Whiskey - she came through, so nothing that happens to the cult afterwards is a loss.
             // Harvesting gibs every cultist, which emptied the list and flipped a won round to

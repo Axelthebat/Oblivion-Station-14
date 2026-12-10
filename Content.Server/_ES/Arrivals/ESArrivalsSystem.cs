@@ -35,6 +35,9 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Content.Shared.Station.Systems;
+using Content.Shared.Spawners.Components;
+using Content.Shared.Spawners.EntitySystems;
+using Content.Shared.GameTicking;
 
 namespace Content.Server._ES.Arrivals;
 
@@ -127,7 +130,7 @@ public sealed partial class ESArrivalsSystem : EntitySystem
             SourceTime = TimeSpan.FromSeconds(_flightTime),
         };
 
-        _deviceNetwork.SendPacket(ent, null, ref payload, netComp.TransmitFrequency);
+        _deviceNetwork.SendPacket(ent.Owner, null, ref payload, netComp.TransmitFrequency);
     }
 
     private void HandlePlayerSpawning(PlayerSpawningEvent ev)

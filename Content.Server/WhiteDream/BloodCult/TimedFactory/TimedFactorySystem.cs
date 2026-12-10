@@ -75,7 +75,7 @@ public sealed partial class TimedFactorySystem : EntitySystem
         if (entry?.Prototype is not { } prototype)
             return;
 
-        var amount = Math.Max(1, entry.Amount);
+        var amount = Math.Max(1, entry.Value.Amount);
         for (var i = 0; i < amount; i++)
         {
             var product = Spawn(prototype, Transform(args.Actor).Coordinates);

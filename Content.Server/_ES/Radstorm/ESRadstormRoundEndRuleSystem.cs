@@ -26,6 +26,7 @@ using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using Content.Shared.GameTicking.Rules;
+using Content.Shared.GameTicking;
 
 namespace Content.Server._ES.Radstorm;
 
@@ -226,7 +227,7 @@ public sealed partial class ESRadstormRoundEndRuleSystem : GameRuleSystem<ESRads
             Time = newTime,
         };
 
-        _devicenet.SendPacket(ent, null, ref payload, netComp.TransmitFrequency);
+        _devicenet.SendPacket(ent.Owner, null, ref payload, netComp.TransmitFrequency);
     }
 
     private float GetRadstormSpeedMultiplier()

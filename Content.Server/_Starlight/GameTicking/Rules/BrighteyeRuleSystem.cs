@@ -14,6 +14,7 @@ using Content.Shared.Tag;
 using Robust.Shared.Prototypes;
 using Content.Shared.GameTicking.Rules;
 using Content.Shared.Antag;
+using Content.Shared.Spawners.Components;
 
 namespace Content.Server._Starlight.GameTicking.Rules;
 

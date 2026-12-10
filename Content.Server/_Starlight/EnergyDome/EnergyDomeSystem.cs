@@ -15,6 +15,7 @@ using Content.Shared.Timing.Systems;
 using Content.Shared.Toggleable;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
+using Content.Shared.Timing.Components;
 
 namespace Content.Server.EnergyDome;
 
@@ -134,8 +135,8 @@ public sealed partial class EnergyDomeSystem : EntitySystem
             return;
 
         _audio.PlayPvs(generator.Comp.EnergyOutSound, generator);
-        if (TryComp<UseDelayComponent>(generator, out var useDelay))
-            _useDelay.TryResetDelay((generator, useDelay));
+        if (TryComp<UseDelayComponent>(generator.Owner, out _))
+            _useDelay.TryResetDelay(generator.Owner);
     }
 
     private EntityUid GetProtectedEntity(EntityUid entity)

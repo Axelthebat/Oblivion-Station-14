@@ -33,7 +33,7 @@ public sealed partial class BloodCultRuleSystem
         args.Handled = true;
 
         var query = QueryActiveRules();
-        while (query.MoveNext(out _, out var rule, out _))
+        while (query.MoveNext(out _, out var rule, out _, out _))
         {
             // Three blocks, three weights - same shape funky uses, so it reads as a report and not a
             // wall of chat.

@@ -247,7 +247,7 @@ public sealed partial class ESWarpDriveSystem : GameRuleSystem<ESWarpDriveGameRu
             Content = DVScreenContent.Text,
         };
 
-        _devicenet.SendPacket(ent, null, ref payload, netComp.TransmitFrequency);
+        _devicenet.SendPacket(ent.Owner, null, ref payload, netComp.TransmitFrequency);
     }
 
     private void IncrementTeleportedEntitiesCount()

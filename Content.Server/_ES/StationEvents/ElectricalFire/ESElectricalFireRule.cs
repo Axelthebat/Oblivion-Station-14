@@ -19,7 +19,7 @@ public sealed partial class ESElectricalFireRule : StationEventSystem<ESElectric
         GameRuleComponent gameRule,
         GameRuleAddedEvent args)
     {
-        if (TryFindRandomTile(out _, out _, out var grid, out var coords))
+        if (Station.TryFindRandomTile(out _, out _, out var grid, out var coords))
         {
             component.TargetCoordinates = coords;
 
@@ -27,7 +27,7 @@ public sealed partial class ESElectricalFireRule : StationEventSystem<ESElectric
             {
                 stationEvent.StartAnnouncement = Loc.GetString(
                     "es-station-event-electrical-fire-start-announcement",
-                    ("location", Name(grid)));
+                    ("location", Name(grid!.Value.Owner)));
             }
         }
 
