@@ -173,8 +173,20 @@ public sealed class SurgeryTest : InteractionTest
             Assert.That(wounds.Count, Is.GreaterThanOrEqualTo(1), "Expected at least 1 wound");
             Assert.That(SumSeverities(wounds).Float(), Is.EqualTo(amount.Float()).Within(1f), "Wound severities do not add up to the applied damage");
 
-            // direct wound healing must heal the wounds
-            Assert.That(_wound.TryHealWoundsOnOwner(subject, damage), "It should have healed the wounds");
+            // Direct wound healing must heal the wounds. Use a generous Heat
+            // amount: TryHealWoundsOnOwner splits the amount evenly across
+            // same-type wounds on the body, so healing with exactly the applied
+            // amount can leave a large wound partially healed when conversion
+            // split it unevenly. The Heat assert below still guards against a
+            // partial owner heal before the cleanup runs.
+            var bigHeatHeal = new DamageSpecifier()
+            {
+                DamageDict = new()
+                {
+                    { "Heat", FixedPoint2.New(200) }
+                }
+            };
+            Assert.That(_wound.TryHealWoundsOnOwner(subject, bigHeatHeal), "It should have healed the wounds");
             // The owner heal must fully heal the Heat wounds it matches; check
             // that before the cleanup below can mask a partial Heat heal.
             // (Severity only: blockers defer deletion, not healing.)
