@@ -214,7 +214,7 @@ private static FixedPoint2 SumSeverities(IEnumerable<Entity<WoundComponent>> wou
     {
         foreach (var wound in wounds)
         {
-            foreach (var trauma in _trauma.GetAllWoundTraumas(wound).ToList())
+            foreach (var trauma in _trauma.GetAllWoundTraumas(wound.Owner).ToList())
             {
                 if (TraumaSystem.TraumasBlockingHealing.Contains(trauma.Comp.TraumaType))
                     _trauma.RemoveTrauma(trauma);
