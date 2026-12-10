@@ -1,7 +1,7 @@
 es-stagehand-ui-title = Become a Stagehand?
 es-stagehand-ui-button-text-accept = Become a Stagehand
 es-stagehand-ui-button-text-deny = Stay in the Theater
-es-stagehand-ui-label-explanation = [bold]Stagehands[/bold] are a unique [italic]out-of-character[/italic] role in Whiskey Station.
+es-stagehand-ui-label-explanation = [bold]Stagehands[/bold] are a unique [italic]out-of-character[/italic] role in Oblivion Station 14.
 
     As a stagehand, your job is to create [italic]interest, conflict, and excitement[/italic] for the players on board the station.
     To accomplish this, you'll have access to a variety of votable options to affect the people on-station with.

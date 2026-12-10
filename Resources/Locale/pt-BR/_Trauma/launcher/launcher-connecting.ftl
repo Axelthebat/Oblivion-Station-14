@@ -1,1 +1,1 @@
-connecting-title-trauma = Estação Whiskey
+connecting-title-trauma = Oblivion Station 14
