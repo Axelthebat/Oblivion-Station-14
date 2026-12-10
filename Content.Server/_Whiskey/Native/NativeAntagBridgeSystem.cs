@@ -6,6 +6,7 @@ using Content.Medical.Common.Targeting;
 using Content.Server.Mind;
 using Content.Server.Zombies;
 using Content.Shared.Actions;
+using Content.Shared.Actions.Components;
 using Content.Shared.Administration.Systems;
 using Content.Shared.Chat;
 using Content.Shared.Damage;
