@@ -633,7 +633,11 @@ public sealed class OperativeHiddenTest : GameTest
                 }
             });
 
-            await server.WaitRunTicks(ticksPerStage);
+            // Sincroniza cliente e servidor: rodar apenas o servidor por ticksPerStage
+            // ticks deixa a sessão do cliente atrás do buffer de PVS do engine, que então
+            // enumera todas as entidades e loga erro para estados vazios de entidades
+            // modificadas nesse meio-tempo (falha falsa do harness).
+            await pair.RunTicksSync(ticksPerStage);
 
             await server.WaitAssertion(() =>
             {
