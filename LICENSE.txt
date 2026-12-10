@@ -2,11 +2,17 @@ Oblivion Station 14
 
 Código-fonte: GNU Affero General Public License, versão 3 ou posterior
 (AGPL-3.0-or-later). Texto completo em LICENSES/AGPL-3.0-or-later.txt.
+Arquivos provenientes de outros projetos mantêm suas licenças originais
+(cabeçalhos SPDX por arquivo prevalecem quando diferem).
 
 Assets de mídia: cada recurso mantém a licença declarada em sua origem
-(campo "license" do meta.json de cada RSI, arquivos de atribuição e
-LICENSES/). Predominam CC-BY-SA-3.0, CC-BY-NC-SA-3.0 e CC0-1.0; alguns
-assets usam licença não comercial e não podem ser usados comercialmente.
+(campo "license" do meta.json de cada RSI — e o campo "copyright" do mesmo
+arquivo, pois estados individuais podem ter termos diferentes dos do
+conjunto — arquivos de atribuição e LICENSES/). Predominam CC-BY-SA-3.0,
+CC-BY-NC-SA-3.0 e CC0-1.0; alguns assets usam licença não comercial e não
+podem ser usados comercialmente. Nem todo asset tem licença declarada:
+recursos sem campo "license" no meta.json ainda precisam de revisão de
+licença antes de qualquer redistribuição comercial.
 
 Proveniência: este projeto deriva de Space Station 14 (Space Wizards
 Federation), de Trauma Station e de Whiskey Station. Os avisos de
