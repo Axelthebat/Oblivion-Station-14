@@ -27,6 +27,6 @@
     unique: true
     difficulty: 5
     icon:
-      sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
+      sprite: WhiteDream/BloodCult/actions.rsi
       state: veiling
   - type: SummonNarsieObjective

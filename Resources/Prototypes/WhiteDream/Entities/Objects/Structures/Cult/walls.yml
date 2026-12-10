@@ -8,7 +8,7 @@
     graph: WhiteDreamCultGirder
     node: girder
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Structures/cult_girder.rsi
+    sprite: WhiteDream/BloodCult/Entities/Structures/cult_girder.rsi
     state: icon
   - type: Destructible
     thresholds:

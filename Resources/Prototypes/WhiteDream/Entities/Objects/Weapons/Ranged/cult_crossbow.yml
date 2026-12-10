@@ -8,13 +8,13 @@
   description: A cruel crossbow shaped by a daemon forge for Nar'Sie's faithful.
   components:
   - type: Sprite
-    sprite: _Whiskey/WhiteDreamBloodCult/Weapons/Crossbow/cult.rsi
+    sprite: _Whiskey/BloodCult/Weapons/Crossbow/cult.rsi
     layers:
     - state: icon
       map: [ base ]
     - state: icon-string
       map: [ string ]
-    - sprite: _Whiskey/WhiteDreamBloodCult/Weapons/Crossbow/crossbow_bolts.rsi
+    - sprite: _Whiskey/BloodCult/Weapons/Crossbow/crossbow_bolts.rsi
       state: icon-bolt
       map: [ bolt ]
       visible: false
@@ -48,8 +48,8 @@
           True: { state: icon-string-drawn }
           False: { state: icon-string }
         bolt:
-          True: { sprite: _Whiskey/WhiteDreamBloodCult/Weapons/Crossbow/crossbow_bolts.rsi, state: icon-bolt-drawn }
-          False: { sprite: _Whiskey/WhiteDreamBloodCult/Weapons/Crossbow/crossbow_bolts.rsi, state: icon-bolt }
+          True: { sprite: _Whiskey/BloodCult/Weapons/Crossbow/crossbow_bolts.rsi, state: icon-bolt-drawn }
+          False: { sprite: _Whiskey/BloodCult/Weapons/Crossbow/crossbow_bolts.rsi, state: icon-bolt }
   - type: WhiteDreamCultItem
 
 - type: entity
@@ -61,7 +61,7 @@
   - type: Item
     size: Tiny
   - type: Sprite
-    sprite: _Whiskey/WhiteDreamBloodCult/Weapons/Crossbow/crossbow_bolts.rsi
+    sprite: _Whiskey/BloodCult/Weapons/Crossbow/crossbow_bolts.rsi
     layers:
     - state: tail
       color: "#8b0000"

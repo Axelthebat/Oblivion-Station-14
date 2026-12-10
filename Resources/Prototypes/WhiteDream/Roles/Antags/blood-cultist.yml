@@ -25,7 +25,7 @@
   briefing:
     text: blood-cult-role-greeting
     color: Red
-    sound: /Audio/WhiteDream/WhiteDreamBloodCult/blood_cult_greeting.ogg
+    sound: /Audio/WhiteDream/BloodCult/blood_cult_greeting.ogg
   components:
   - type: WhiteDreamBloodCultist
   - type: BloodCultSpellsHolder
@@ -43,5 +43,5 @@
   rule: WhiteDreamBloodCult
   ruleComp: BloodCultRule # component registry name, without the 'Component' suffix
   icon:
-    sprite: /Textures/WhiteDream/WhiteDreamBloodCult/cult_hud.rsi
+    sprite: /Textures/WhiteDream/BloodCult/cult_hud.rsi
     state: cult_member

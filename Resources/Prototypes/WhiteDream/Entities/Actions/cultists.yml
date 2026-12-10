@@ -8,7 +8,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
+    sprite: WhiteDream/BloodCult/actions.rsi
     layers:
     - state: blood_spells
   - type: Action
@@ -24,7 +24,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/commune.rsi
+    sprite: WhiteDream/BloodCult/commune.rsi
     layers:
     - state: commune
   - type: Action
@@ -41,7 +41,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
+    sprite: WhiteDream/BloodCult/actions.rsi
     layers:
     - state: veiling
   - type: Action
@@ -59,7 +59,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
+    sprite: WhiteDream/BloodCult/actions.rsi
     layers:
     - state: gone
   - type: Action
@@ -75,7 +75,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
+    sprite: WhiteDream/BloodCult/actions.rsi
     layers:
     - state: stun
   - type: Action
@@ -109,7 +109,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
+    sprite: WhiteDream/BloodCult/actions.rsi
     layers:
     - state: teleport
   - type: Action
@@ -139,7 +139,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
+    sprite: WhiteDream/BloodCult/actions.rsi
     layers:
     - state: create_emp
   - type: Action
@@ -162,7 +162,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
+    sprite: WhiteDream/BloodCult/actions.rsi
     layers:
     - state: shackles
   - type: Action
@@ -194,7 +194,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
+    sprite: WhiteDream/BloodCult/actions.rsi
     layers:
     - state: transmute
   - type: Action
@@ -225,7 +225,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
+    sprite: WhiteDream/BloodCult/actions.rsi
     layers:
     - state: summon_combat_equipment
   - type: Action
@@ -254,7 +254,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
+    sprite: WhiteDream/BloodCult/actions.rsi
     layers:
     - state: summon_dagger
   - type: Action
@@ -279,7 +279,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
+    sprite: WhiteDream/BloodCult/actions.rsi
     layers:
     - state: blood_rites
   - type: Action
@@ -305,7 +305,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
+    sprite: WhiteDream/BloodCult/actions.rsi
     layers:
     - state: create_cult_floor
   - type: Action
@@ -318,7 +318,7 @@
     event: !type:CultPlaceTileEntityEvent
       tileId: WhiteDreamCultFloor
       audio: !type:SoundPathSpecifier
-        path: /Audio/WhiteDream/WhiteDreamBloodCult/curse.ogg
+        path: /Audio/WhiteDream/BloodCult/curse.ogg
   - type: SpeakOnAction
     sentence: cult-spell-chant-cult-floor
   - type: BaseCultSpell
@@ -331,7 +331,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
+    sprite: WhiteDream/BloodCult/actions.rsi
     layers:
     - state: lesser_construct
   - type: Action
@@ -344,7 +344,7 @@
     event: !type:CultPlaceTileEntityEvent
       entity: WallCult
       audio: !type:SoundPathSpecifier
-        path: /Audio/WhiteDream/WhiteDreamBloodCult/curse.ogg
+        path: /Audio/WhiteDream/BloodCult/curse.ogg
   - type: SpeakOnAction
     sentence: cult-spell-chant-cult-wall
   - type: BaseCultSpell
@@ -357,7 +357,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
+    sprite: WhiteDream/BloodCult/actions.rsi
     layers:
     - state: lesser_construct
   - type: Action
@@ -370,7 +370,7 @@
     event: !type:CultPlaceTileEntityEvent
       entity: WhiteDreamCultDoor
       audio: !type:SoundPathSpecifier
-        path: /Audio/WhiteDream/WhiteDreamBloodCult/curse.ogg
+        path: /Audio/WhiteDream/BloodCult/curse.ogg
   - type: SpeakOnAction
     sentence: cult-spell-chant-cult-door
   - type: BaseCultSpell
@@ -383,7 +383,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
+    sprite: WhiteDream/BloodCult/actions.rsi
     layers:
     - state: create_soul_stone
   - type: Action
@@ -396,7 +396,7 @@
     event: !type:CultPlaceTileEntityEvent
       entity: SoulShardGhost
       audio: !type:SoundPathSpecifier
-        path: /Audio/WhiteDream/WhiteDreamBloodCult/curse.ogg
+        path: /Audio/WhiteDream/BloodCult/curse.ogg
   - type: SpeakOnAction
     sentence: cult-spell-chant-soul-shard
   - type: BaseCultSpell
@@ -409,7 +409,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
+    sprite: WhiteDream/BloodCult/actions.rsi
     layers:
     - state: create_soul_stone
   - type: Action
@@ -422,7 +422,7 @@
     event: !type:CultPlaceTileEntityEvent
       entity: SoulShardHolyGhost
       audio: !type:SoundPathSpecifier
-        path: /Audio/WhiteDream/WhiteDreamBloodCult/curse.ogg
+        path: /Audio/WhiteDream/BloodCult/curse.ogg
   - type: SpeakOnAction
     sentence: cult-spell-chant-holy-soul-shard
   - type: BaseCultSpell
@@ -435,7 +435,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
+    sprite: WhiteDream/BloodCult/actions.rsi
     layers:
     - state: summon_force_wall
   - type: Action
@@ -459,7 +459,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
+    sprite: WhiteDream/BloodCult/actions.rsi
     layers:
     - state: phase_shift
   - type: Action
@@ -479,7 +479,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
+    sprite: WhiteDream/BloodCult/actions.rsi
     layers:
     - state: gauntlet_echo
   - type: Action
@@ -487,7 +487,7 @@
     raiseOnUser: true
     itemIconStyle: BigAction
     sound: !type:SoundPathSpecifier
-      path: /Audio/WhiteDream/WhiteDreamBloodCult/resonator_blast.ogg
+      path: /Audio/WhiteDream/BloodCult/resonator_blast.ogg
   - type: TargetAction
     checkCanAccess: false
     range: 15

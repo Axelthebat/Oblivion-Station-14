@@ -19,7 +19,7 @@
   - type: Physics
   - type: Clickable
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Runes/regular.rsi
+    sprite: WhiteDream/BloodCult/Entities/Runes/regular.rsi
     state: "offering"
   - type: CultRuneBase
   - type: Appearance
@@ -47,7 +47,7 @@
   description: One of the four runes that hold the rift open. Stand upon it and chant to drag Nar'Sie through.
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Runes/dimensional_rending.rsi
+    sprite: WhiteDream/BloodCult/Entities/Runes/dimensional_rending.rsi
     state: rune
   - type: CultRuneBase
     requiredInvokers: 1
@@ -154,7 +154,7 @@
   description: Harbinger of the end times. Only the cult leader may draw it. Grows in strength with the cult's desperation - but at the risk of... side effects. Requires 3 invokers.
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Runes/apocalypse.rsi
+    sprite: WhiteDream/BloodCult/Entities/Runes/apocalypse.rsi
     layers:
       - state: icon
         map: [ "enum.ApocalypseRuneVisuals.Layer" ]
@@ -182,7 +182,7 @@
   description: Tears apart dimensional barriers, calling forth the Geometer. The cult must gather upon the runes and chant together.
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Runes/dimensional_rending.rsi
+    sprite: WhiteDream/BloodCult/Entities/Runes/dimensional_rending.rsi
     layers:
     - state: rune
       map: [ "enum.RendingRuneVisuals.Layer" ]

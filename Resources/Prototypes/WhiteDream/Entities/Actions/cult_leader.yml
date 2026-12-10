@@ -9,7 +9,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
+    sprite: WhiteDream/BloodCult/actions.rsi
     layers:
     - state: final_reckoning
   - type: Action
@@ -35,7 +35,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
+    sprite: WhiteDream/BloodCult/actions.rsi
     layers:
     - state: cult_mark
   - type: Action
@@ -67,7 +67,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
+    sprite: WhiteDream/BloodCult/actions.rsi
     layers:
     - state: eldritch_pulse
   - type: Action

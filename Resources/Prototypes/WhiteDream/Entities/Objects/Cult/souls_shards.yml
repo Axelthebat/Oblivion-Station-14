@@ -6,7 +6,7 @@
   components:
   - type: LagCompensation
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Items/soul_stone.rsi
+    sprite: WhiteDream/BloodCult/Entities/Items/soul_stone.rsi
     layers:
     - state: soul_stone
       map: [ "enum.SoulShardVisualState.Sprite" ]

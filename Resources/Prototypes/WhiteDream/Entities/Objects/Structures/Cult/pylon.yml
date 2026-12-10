@@ -19,7 +19,7 @@
         - TabletopMachineLayer
   - type: Sprite
     noRot: true
-    sprite: _Whiskey/WhiteDreamBloodCult/Structures/bloodcollector.rsi
+    sprite: _Whiskey/BloodCult/Structures/bloodcollector.rsi
     layers:
     - state: blood_collector
       map: [ "enum.PylonVisuals.BaseLayer" ]

@@ -1,7 +1,7 @@
 ﻿- type: tile
   id: WhiteDreamCultFloor
   name: tiles-cult-floor
-  sprite: /Textures/WhiteDream/WhiteDreamBloodCult/Tiles/cult_tile/cult.png
+  sprite: /Textures/WhiteDream/BloodCult/Tiles/cult_tile/cult.png
   variants: 1
   baseTurf: Plating
   isSubfloor: false
@@ -14,7 +14,7 @@
 - type: tile
   id: WhiteDreamCultFloorConcealed
   name: tiles-steel-floor
-  sprite: /Textures/WhiteDream/WhiteDreamBloodCult/Tiles/cult_tile/concealed.png
+  sprite: /Textures/WhiteDream/BloodCult/Tiles/cult_tile/concealed.png
   variants: 3
   placementVariants:
   - 1.0

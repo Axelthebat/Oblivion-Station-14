@@ -6,7 +6,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/Effects/blood_boil.rsi
+    sprite: WhiteDream/BloodCult/Effects/blood_boil.rsi
     state: bullet
   - type: Projectile
     # WhiteDream - DamageSpecifier lost the `groups` shortcut.

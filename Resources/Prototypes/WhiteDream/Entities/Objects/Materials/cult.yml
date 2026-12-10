@@ -6,7 +6,7 @@
   suffix: Full
   components:
   - type: Sprite
-    sprite: _Whiskey/WhiteDreamBloodCult/Sheets/metal.rsi # Whiskey
+    sprite: _Whiskey/BloodCult/Sheets/metal.rsi # Whiskey
     layers:
     - state: runedmetal_3 # Whiskey
       map: [ "base" ]
@@ -27,7 +27,7 @@
   - type: Appearance
   - type: Item
     size: Small
-    sprite: _Whiskey/WhiteDreamBloodCult/Sheets/metal.rsi # Whiskey
+    sprite: _Whiskey/BloodCult/Sheets/metal.rsi # Whiskey
     heldPrefix: runedmetal # Whiskey
   - type: WhiteDreamCultItem
   - type: UserInterface

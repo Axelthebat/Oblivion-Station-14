@@ -11,7 +11,7 @@
     anchored: true
   - type: Sprite
     layers:
-    - sprite: WhiteDream/WhiteDreamBloodCult/Effects/tiles_spawn.rsi
+    - sprite: WhiteDream/BloodCult/Effects/tiles_spawn.rsi
       state: floorglow
       shader: unshaded
     netsync: false
@@ -30,7 +30,7 @@
     anchored: true
   - type: Sprite
     layers:
-    - sprite: WhiteDream/WhiteDreamBloodCult/Effects/cult_in_out.rsi
+    - sprite: WhiteDream/BloodCult/Effects/cult_in_out.rsi
       state: cult_in
       shader: unshaded
     netsync: false
@@ -49,7 +49,7 @@
     anchored: true
   - type: Sprite
     layers:
-    - sprite: WhiteDream/WhiteDreamBloodCult/Effects/cult_in_out.rsi
+    - sprite: WhiteDream/BloodCult/Effects/cult_in_out.rsi
       state: cult_out
       shader: unshaded
     netsync: false

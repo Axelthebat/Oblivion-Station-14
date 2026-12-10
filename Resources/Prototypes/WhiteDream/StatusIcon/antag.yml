@@ -6,5 +6,5 @@
   priority: 10
   locationPreference: right
   icon:
-    sprite: /Textures/WhiteDream/WhiteDreamBloodCult/cult_hud.rsi
+    sprite: /Textures/WhiteDream/BloodCult/cult_hud.rsi
     state: cult_target

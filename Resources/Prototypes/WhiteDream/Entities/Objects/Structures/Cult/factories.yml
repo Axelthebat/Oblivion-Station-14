@@ -6,7 +6,7 @@
   abstract: true
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Structures/altar.rsi
+    sprite: WhiteDream/BloodCult/Entities/Structures/altar.rsi
     layers:
     - state: icon
       map: [ "enum.GenericCultVisuals.Layer" ]
@@ -62,10 +62,10 @@
   description: A bloodstained altar dedicated to Nar'Sie.
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Structures/altar.rsi
+    sprite: WhiteDream/BloodCult/Entities/Structures/altar.rsi
   - type: WhiteDreamTimedFactory
     productionSound:
-      path: /Audio/WhiteDream/WhiteDreamBloodCult/rites.ogg
+      path: /Audio/WhiteDream/BloodCult/rites.ogg
     entries:
     - prototype: WhiteDreamConstructShell
     - prototype: WhiteDreamWhetstoneCult
@@ -80,10 +80,10 @@
   description: A forge used in crafting the unholy weapons used by the armies of Nar'Sie.
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Structures/forge.rsi
+    sprite: WhiteDream/BloodCult/Entities/Structures/forge.rsi
   - type: WhiteDreamTimedFactory
     productionSound:
-      path: /Audio/WhiteDream/WhiteDreamBloodCult/enter_blood.ogg
+      path: /Audio/WhiteDream/BloodCult/enter_blood.ogg
     entries:
     - prototype: WhiteDreamMirrorShieldCult
     - prototype: WhiteDreamEldritchLongsword
@@ -105,10 +105,10 @@
   description: A desk covered in arcane manuscripts and tomes in unknown languages. Looking at the text makes your skin crawl.
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Structures/archives.rsi
+    sprite: WhiteDream/BloodCult/Entities/Structures/archives.rsi
   - type: WhiteDreamTimedFactory
     productionSound:
-      path: /Audio/WhiteDream/WhiteDreamBloodCult/magic.ogg
+      path: /Audio/WhiteDream/BloodCult/magic.ogg
     entries:
     - prototype: WhiteDreamShuttleCurse
     - prototype: WhiteDreamClothingEyeCultBlindfold

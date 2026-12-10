@@ -28,7 +28,7 @@
     closeSound:
       path: /Audio/Effects/stonedoor_openclose.ogg
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Structures/cult_airlock.rsi
+    sprite: WhiteDream/BloodCult/Entities/Structures/cult_airlock.rsi
     layers:
     - state: closed
       map: ["enum.DoorVisualLayers.Base"]

@@ -5,7 +5,7 @@
   description: You peer within this smokey orb and glimpse terrible fates befalling the emergency escape shuttle.
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Items/shuttle_curse.rsi
+    sprite: WhiteDream/BloodCult/Entities/Items/shuttle_curse.rsi
     state: icon
   - type: WhiteDreamCultItem
   - type: WhiteDreamShuttleCurse
@@ -17,7 +17,7 @@
   description: A block, empowered by dark magic. Sharp weapons will be enhanced when used on the stone.
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Items/whetstone_cult.rsi
+    sprite: WhiteDream/BloodCult/Entities/Items/whetstone_cult.rsi
     layers:
     - state: icon
       map: [ "enum.GenericCultVisuals.Layer" ]
@@ -44,7 +44,7 @@
   description: This relic instantly teleports you, and anything you're pulling, forward by a moderate distance.
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Items/veil_shifter.rsi
+    sprite: WhiteDream/BloodCult/Entities/Items/veil_shifter.rsi
     layers:
     - state: icon
       map: [ "enum.GenericCultVisuals.Layer" ]
@@ -65,7 +65,7 @@
   description: Used by veteran cultists to instantly transport items to their needful brethren
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Items/void_torch.rsi
+    sprite: WhiteDream/BloodCult/Entities/Items/void_torch.rsi
     layers:
     - state: icon
       map: [ "enum.GenericCultVisuals.Layer" ]
@@ -142,7 +142,7 @@
     bodyIconState: body-overlay
     color: black
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
+    sprite: WhiteDream/BloodCult/actions.rsi
     state: cuff
 
 - type: entity
@@ -152,11 +152,11 @@
   description: An infamous shield used by Nar'Sien sects to confuse and disorient their enemies. Its edges are weighted for use as a throwing weapon - capable of disabling multiple foes with preternatural accuracy.
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Items/mirror_shield.rsi
+    sprite: WhiteDream/BloodCult/Entities/Items/mirror_shield.rsi
     state: icon
   - type: Item
     size: Ginormous
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Items/mirror_shield.rsi # WhiteDream - inhand
+    sprite: WhiteDream/BloodCult/Entities/Items/mirror_shield.rsi # WhiteDream - inhand
     heldPrefix: mirror
   - type: WhiteDreamCultItem
   - type: StunOnCollide

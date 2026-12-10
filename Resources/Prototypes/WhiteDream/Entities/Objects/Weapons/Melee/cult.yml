@@ -6,7 +6,7 @@
   components:
   - type: Sharp
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Items/Weapons/cult_blade.rsi
+    sprite: WhiteDream/BloodCult/Entities/Items/Weapons/cult_blade.rsi
     state: icon
   - type: MeleeWeapon
     wideAnimationRotation: -135
@@ -45,7 +45,7 @@
   description: A sickening spear composed entirely of crystallized blood.
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Items/Weapons/cult_spear.rsi
+    sprite: WhiteDream/BloodCult/Entities/Items/Weapons/cult_spear.rsi
     state: icon
   - type: EmbeddableProjectile
     offset: 0.15,0.15
@@ -82,7 +82,7 @@
       types:
         Piercing: 40
   - type: Item
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Items/Weapons/cult_spear.rsi
+    sprite: WhiteDream/BloodCult/Entities/Items/Weapons/cult_spear.rsi
     storedRotation: 44
     size: Huge
     shape:
@@ -108,10 +108,10 @@
   description: Absorbs blood from anything you touch. Touching cultists and constructs can heal them. Use in-hand to cast an advanced rite.
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Items/rites.rsi
+    sprite: WhiteDream/BloodCult/Entities/Items/rites.rsi
     state: icon
   - type: Item # WhiteDream - inhand sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Items/rites.rsi
+    sprite: WhiteDream/BloodCult/Entities/Items/rites.rsi
   - type: MeleeWeapon
     damage:
       types:
@@ -140,11 +140,11 @@
   description: A temporary invocation that unleashes twenty-five bolts of crystallized blood.
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Items/arcane_barrage.rsi
+    sprite: WhiteDream/BloodCult/Entities/Items/arcane_barrage.rsi
     state: icon
   - type: Item
     size: Ginormous
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Items/arcane_barrage.rsi
+    sprite: WhiteDream/BloodCult/Entities/Items/arcane_barrage.rsi
   - type: BasicEntityAmmoProvider
     proto: ProjectileBloodBoltBarrage
     capacity: 25
@@ -172,12 +172,12 @@
   description: A devastating rite that channels a fan of blood beams after a long invocation.
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Items/rites.rsi
+    sprite: WhiteDream/BloodCult/Entities/Items/rites.rsi
     state: icon
     color: "#ff3030"
   - type: Item
     size: Ginormous
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Items/rites.rsi
+    sprite: WhiteDream/BloodCult/Entities/Items/rites.rsi
   - type: MeleeWeapon
     damage:
       types:
@@ -205,7 +205,7 @@
     - state: gazer_beam_charge
   - type: Item
     size: Ginormous
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Items/rites.rsi
+    sprite: WhiteDream/BloodCult/Entities/Items/rites.rsi
   - type: MeleeWeapon
     damage:
       types:
@@ -251,7 +251,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Items/arcane_barrage.rsi
+    sprite: WhiteDream/BloodCult/Entities/Items/arcane_barrage.rsi
     scale: 1.35, 1.35 # Whiskey
     layers:
     - state: bullet
@@ -295,7 +295,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Items/arcane_barrage.rsi
+    sprite: WhiteDream/BloodCult/Entities/Items/arcane_barrage.rsi
     layers:
     - state: bullet
       shader: unshaded
