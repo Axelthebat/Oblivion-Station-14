@@ -298,7 +298,7 @@
     reduction: 0.88
   - type: ContainerContainer
     containers:
-      toggleable-clothing: !type:Container {}
+      toggleable-clothing: !type:ContainerSlot {}
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetDragon
   - type: Construction

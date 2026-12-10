@@ -982,8 +982,8 @@ public sealed class OperativeHiddenTest : GameTest
             server.System<SharedMapSystem>().DeleteMap(map.MapId);
         });
 
-        foreach (var dummy in population.Skip(1))
-            await server.RemoveDummySession(dummy, removeUser: true);
+        // Dummy sessions are disconnected by pair teardown; removing them here
+        // double-disconnects and trips UserDbDataManager's cached-data invariant.
     }
 
     [Test]
