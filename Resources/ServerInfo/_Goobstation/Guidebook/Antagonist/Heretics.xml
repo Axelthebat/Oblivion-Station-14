@@ -21,18 +21,18 @@
   - Recebendo automaticamente um ponto de conhecimento a cada 20 minutos.
   - Drenando influências que spawnam aleatoriamente após um sacrifício.
 
-  ## Influências Eldritch
+  ## Deslocamentos da Realidade
   <Box>
-    <GuideEntityEmbed Entity="EldritchInfluence" Caption="Influência Eldritch"/>
+    <GuideEntityEmbed Entity="EldritchInfluence" Caption="Deslocamento de Realidade"/>
   </Box>
-  Influências são a forma fácil de ganhar pontos de poder. Sempre que um Herege conclui um sacrifício, elas spawnam aleatoriamente pela estação.
+  Deslocamentos de realidade são a forma fácil de ganhar pontos de poder. Sempre que um Herege conclui um sacrifício, eles spawnam aleatoriamente pela estação. Chegar perto de um Deslocamento de Realidade concede temporariamente ao Herege a capacidade de vê-los através de paredes, facilitando localizá-los.
   Não são visíveis a olho nu para tripulantes, mas [bold]ficam[/bold] visíveis após a coleta, além de mudarem de cor repentinamente.
   Coletadas normalmente, rendem 1 ponto de conhecimento. Use [color=green]Codex Cicatrix[/color] ou [color=green]Codex Morbus[/color] para obter também um ponto paralelo.
   <Box>
-    <GuideEntityEmbed Entity="EldritchInfluenceSpent" Caption="Influência coletada. Observe o brilho."/>
+    <GuideEntityEmbed Entity="EldritchInfluenceSpent" Caption="Fratura de Realidade coletada. Observe o brilho."/>
   </Box>
 
-  Cada influência só pode ser coletada uma vez. Pegue-a antes dos outros Hereges, mesmo que precise matá-los.
+  Cada deslocamento de realidade só pode ser coletado uma vez. Pegue-os antes dos outros Hereges, mesmo que precise matá-los.
 
   ## Transmutação é a chave
   Cedo ou tarde, você precisará de magia de verdade. Para desenhar uma runa de transmutação, use uma ferramenta de escrita, como caneta ou giz de cera.
@@ -65,6 +65,7 @@
   Primeiro arraste o corpo até a runa; depois selecione o ritual clicando nela com a mão vazia. Por fim, clique com Mansus Grasp para invocar o ritual e sacrificar o corpo.
 
   Você pode rerrolar os alvos invocando o ritual [color=yellow]Batimento Implacável[/color].
+
 
   ## Mansus Grasp
 
@@ -116,6 +117,18 @@
 
 Quando a aura aparecer, não haverá como esconder o que você é. Planeje-se.
 
+  ## Ascensão Herege
+
+  A Ascensão é desbloqueada ao comprar o conhecimento final do caminho e completar o ritual final; ao concluí-lo, o Herege fica muito mais poderoso e sua habilidade passiva sobe automaticamente para o nível 3.
+
+  O ritual é diferente para cada caminho, mas sempre exige 3-4 corpos [bold]humanoides[/bold] que tiveram [color=yellow]alma[/color] em algum momento.
+
+  Note que algumas espécies (como macacos, kobolds e scurrets) [color=red]não são elegíveis[/color] como cadáveres para o ritual de ascensão.
+
+  A maioria dos caminhos exige corpos em certa condição; consulte a página específica do caminho no guia para saber mais.
+
+  Lembre que o ritual [color=yellow]Banquete das Corujas[/color] desativa a ascensão por completo.
+
   ## O Capelão
   Um inimigo poderoso: fique longe do Capelão! A Null Rod e suas variantes bloqueiam magia e causam dano sagrado enquanto você empunha equipamento herético!
 
@@ -134,6 +147,7 @@ Quando a aura aparecer, não haverá como esconder o que você é. Planeje-se.
   - O ritual de criação tem limite de lâminas: 2 na maioria dos caminhos e 4 no Caminho da Lâmina. Se repetir o ritual no limite, ele teleportará para a runa uma lâmina perdida.
   - Precisa de vômito para rituais? Gire ou dê vários flips rapidamente para vomitar.
   - Encante itens com Codex Cicatrix e a runa de Transmutação. [textlink="Para mais informações sobre encantamento, clique aqui." link="Enchanting"]
+  - O Codex tem um recurso único de "comprimir" vários itens em cartas eldritch que liberam espaço no inventário; o próprio Codex também guarda algumas cartas dentro dele.
   - Cuidado com outros Hereges. Eles adoram falsos deuses e sacrificarão você por conhecimento tão facilmente quanto qualquer profano. Você também pode sacrificá-los ao Mansus. Que vença o deus mais forte.
   - Como [color=purple]Profeta Cru[/color], [color=green]Elo do Mansus[/color] é extremamente útil para comunicação. Ao usá-lo em alguém, a pessoa ganha uma hivemind parecida com a dos Changelings e fala em privado com a tecla +m.
   - [color=purple]Influências[/color] spawnam em quase qualquer ponto, de corredores e banheiros públicos a [color=cyan]escritórios do Comando[/color] e [color=red]áreas restritas da Security[/color] na Brig. Confira toda área pública e departamental que puder acessar.

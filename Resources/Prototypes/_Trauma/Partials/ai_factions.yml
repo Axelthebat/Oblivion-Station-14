@@ -23,6 +23,7 @@
   - !Remove Wizard
   - Heretic
   - Blob
+  - BloodCult
   - Shadowling
   # <Whiskey> - removido: hostilidade automática contra insurgente
   # - Insurgent
@@ -39,6 +40,7 @@
   - Changeling
   - Heretic
   - Blob
+  - BloodCult
   - Shadowling
   - PirateFaction
   - Wraith
@@ -50,17 +52,7 @@
 
 - type: npcFaction
   id: Mouse
-  hostile: !Clear # mice shouldnt attack random pets
-  # <Whiskey> - idem
-  # - Insurgent
-  # </Whiskey>
-
-- type: npcFaction
-  id: Passive
-  hostile:
-  # <Whiskey> - idem
-  # - Insurgent
-  # </Whiskey>
+  hostile: !Clear [] # mice shouldnt attack random pets
 
 - type: npcFaction
   id: PetsNT
@@ -81,6 +73,7 @@
   - !Remove Wizard
   - Heretic
   - Blob
+  - BloodCult
   - PirateFaction
   - Lavafauna
   # <Whiskey> - idem
@@ -92,18 +85,12 @@
   - Wraith
 
 - type: npcFaction
-  id: SimpleNeutral
-  hostile:
-  # <Whiskey> - idem
-  # - Insurgent
-  # </Whiskey>
-
-- type: npcFaction
   id: Syndicate
   hostile:
   - Changeling
   - Heretic
   - Blob
+  - BloodCult
   - PirateFaction
   - Shadowling
   - Wraith
@@ -119,6 +106,7 @@
   - !Remove Wizard
   - Heretic
   - Blob
+  - BloodCult
   - PirateFaction
   - Wraith
   - Lavafauna
@@ -152,6 +140,7 @@
   - Changeling
   - Heretic
   - Blob
+  - BloodCult
   - Shadowling
   - Wizard
   - PirateFaction
@@ -170,6 +159,7 @@
   - Changeling
   - Heretic
   - Blob
+  - BloodCult
   - Shadowling
   - PirateFaction
   - Wraith
@@ -185,6 +175,7 @@
   # <Whiskey> - idem
   # - Insurgent
   # </Whiskey>
+  - BloodCult
 
 - type: npcFaction
   id: Xenoborg
@@ -193,6 +184,7 @@
   - Heretic
   - PirateFaction
   - Blob
+  - BloodCult
   - Shadowling
   # <Whiskey> - idem
   # - Insurgent

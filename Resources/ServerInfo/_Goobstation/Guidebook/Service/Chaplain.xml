@@ -3,10 +3,10 @@
 Há algo na infinidade do espaço que leva as pessoas a rezar... Ainda mais quando são jogadas nela sem traje espacial.
 
 
-Como Capelão, o ideal é pregar pelo headset qualquer religião maluca inventada para a rodada. Fora seu escritório, o crematório infernal ao lado e o necrotério raramente usado, você não tem acessos.
+Como Capelão, o ideal é pregar pelo headset qualquer religião maluca inventada para a rodada. Porém, sua estação provavelmente está sendo invadida pelo oculto e você é o único com a linha sagrada direta para derrubá-lo.
 
   <Box>
-    <GuideEntityEmbed Entity="Bible"/>
+    <GuideEntityEmbed Entity="ChaplainUndeterminedBible"/>
     <GuideEntityEmbed Entity="Nullrod"/>
     <GuideEntityEmbed Entity="ArmamentsBeacon"/>
   </Box>
@@ -14,36 +14,59 @@ Como Capelão, o ideal é pregar pelo headset qualquer religião maluca inventad
 ## Religiões:
 Você pode divulgar religiões atuais ou inventar a sua! Só não contrarie a NanoTrasen e seus valores, ou acabará na brig.
 
-## Artefatos Sagrados
+## Deveres
 
-### Farol de Armamentos
-Permite escolher um conjunto de armadura. Todos têm atributos idênticos.
+- Serviços religiosos: faça sermões e cante hinos.
+- Evangelização: a maioria da tripulação é pagã sem Deus; mostre-lhes o amor de Deus.
+- Serviços funerários: Segurança ou Medicina podem precisar cremar alguém, ou algo...; familiarize-se com sua Capela para ser rápido!
+- Investigação metafísica: a maioria não percebe as ameaças do profano; fique atento a qualquer coisa suspeita.
+- Aprovação de magia: com o poder do seu carimbo comum, você pode permitir que colegas pratiquem magia dentro do que conseguirem. Mas atenção: [color=red]você não pode permitir crime mágico; a lei sempre reconhecerá [color=purple]contrabando mágico[/color] como contrabando.[/color]
+
+## Ameaças metafísicas
+Como Capelão, você é a primeira linha de defesa contra ameaças metafísicas. Elas podem atacar a qualquer momento, então prepare-se para a guerra santa chegar à estação. Também podem não atacar nada: prepare-se para a decepção também.
 
 ### Null Rod
-A vara de obsidiana é sua defesa contra o mal. [color=blue][bold] Segurá-la deixa você completamente imune aos efeitos de magia. [/bold][/color]
+Sua Null Rod é sua principal arma contra qualquer ameaça mágica, com a capacidade de bloquear toda magia ofensiva enquanto você a segura. Golpear uma entidade profana com uma Null Rod a fulmina com força sagrada!
 
-Coloque-a num altar para transformá-la na arma sagrada escolhida!
+A Null Rod pode ser transformada numa ferramenta temática ao ser colocada num altar.
+
+### Escritura Sagrada
+Com seu farol de escrituras bluespace, você pode selecionar a escritura sagrada que quiser. Qual escolher não afeta suas habilidades. Não escolher [italic]afetará[/italic] suas habilidades.
+
+As escrituras podem curar um ser vivo ao tocá-lo, atordoar uma entidade profana ao golpeá-la, transformar água em água benta e sangue em vinho, e consagrar cadáveres. Verdadeiramente a ferramenta universal do filho favorito do seu deus.
 
 ### Velas Espirituais
-Fabrique uma vela espiritual colocando uma vela sobre um crânio. Elas são úteis contra espíritos malignos como Wraiths.
+Fabrique uma vela espiritual colocando uma vela sobre um crânio. Elas são úteis contra espíritos invisíveis como Wraiths.
 
 Acesas, revelam espíritos numa área de 12x12 tiles e ainda possuem uma função especial ao serem usadas na mão.
-Use-a [bold]quando um espírito maligno estiver dentro(!!) da sua área 12x12[/bold] para torná-lo corpóreo.
+Use-a [bold]quando um espírito invisível estiver dentro(!!) da sua área 12x12[/bold] para torná-lo corpóreo.
 
 Cada vela tem 2 cargas e [bold]só consome uma quando revela o espírito[/bold].
 
 Quando derrete, deixa o crânio para você fabricar outra.
 
-## Deveres
+### Água Benta
+Ao abençoar um recipiente com água com sua escritura, você pode transformá-la em água benta. Água benta, diferente da água comum, incendeia seres profanos. Isso não só pressiona adversários, como ajuda a descobrir quem ou o que conta como profano.
 
-- Cultos: faça sermões e cante hinos.
-- Proselitismo: a maioria da tripulação é pagã sem deus; mostre o amor divino.
-- Funerais: Segurança ou Medicina podem precisar cremar alguém, ou alguma coisa... Conheça sua Capela para agir depressa!
-- [bold] Investigação Metafísica: a tripulação desconhece as ameaças profanas; fique atento a tudo que for suspeito. [/bold]
+Em segredo: extintores podem ser esvaziados e reabastecidos com qualquer reagente, incluindo água benta. Faça com essa informação o que quiser.
 
-### Ameaças Metafísicas
-Como Capelão, você é a primeira defesa; [bold] prepare sua Null Rod — chegou a hora. [/bold]
+[color=red]Força excessiva contra alvos que você não confirmou como ameaças metafísicas pode te trazer problemas com a lei; use cautela e investigue bem.[/color]
 
-[color=red][bold] Força excessiva contra alvos que você não confirmou como ameaça metafísica pode trazer problemas com a Lei. Tenha cautela e investigue bem. [/bold][/color]
+## Encantamentos
+Como Capelão, você tem ampla oportunidade de encantar. É uma atividade paralela divertida, mais que um dever propriamente dito. Com seu conhecimento mágico inato, você pode fabricar [bold]tinta mágica aleatória[/bold] combinando uma garrafa comum com um catalisador encantado, incluindo fragmentos de alma demoníacos e cinzas sagradas.
+
+Veja a [textlink="entrada dedicada de Encantamentos no guia" link="Enchanting"/] para um guia completo de como usar tinta mágica.
+
+Encantar pode ser usado para se fortalecer para a próxima batalha, melhorar o equipamento de colegas ou só bagunçar e criar uma super barata. É uma caixa de areia de aprimoramentos mágicos!
+
+### Obtendo Cinzas Sagradas
+A maioria dos cadáveres humanoides pode ser consagrada, mas pode haver critérios extras que você desconhece, então use sua bíblia para verificar se o cadáver pode ser consagrado.
+
+Para completar uma consagração, você precisa embalsamar o cadáver injetando mais de 10u de formaldeído. O formaldeído será consumido com o tempo, então busque um valor acima de 10.
+
+Dica: se acabar o formaldeído, peça reabastecimento a químicos ou suprimentos de necrotério à Carga.
+
+Quando concluída, a consagração fará o cadáver brilhar com luz sagrada, e ele poderá ser queimado no crematório para obter cinzas sagradas, com as quais você fabrica tinta mágica.
+
 
 </Document>

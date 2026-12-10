@@ -15,13 +15,16 @@ São apenas sugestões: invente sua missão ou roube coisas. O que for mais dive
 
 Você recebe um Uplink de Espião.
 Ele parece o Uplink do Sindicato de Traidores, com diferenças:
-- Só você e outros Espiões acessam.
+- Só você e outros Espiões acessam as recompensas do seu Uplink de Espião.
 - Não precisa trancá-lo ao terminar.
 - Não compra equipamento diretamente com telecristais.
 
 Por padrão fica no PDA. Sem PDA ou após perder um, dê [bold]Clique Direito[/bold] em qualquer PDA para torná-lo seu novo uplink.
 
-Para acessar, dê [bold]Clique Direito[/bold] no PDA e selecione "Ver Recompensas".
+Para acessar, abra a aba de configurações do PDA e clique no botão "Uplink de Espião".
+
+[color=red]Importante![/color] Por padrão, quem não é Espião não acessa seu uplink, a menos que você tenha ao menos uma recompensa não coletada disponível. Ainda assim não veem a aba de recompensas, mas podem coletá-las.
+Se não houver recompensas para coletar, só Espiões veem e acessam o uplink.
 
 ## Suas Recompensas
 

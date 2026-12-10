@@ -1,13 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Client.Administration.UI.CustomControls;
 using Content.Client.UserInterface.Controls;
+using Content.Shared.Body;
 using Content.Medical.Client.Choice.UI;
 using Content.Medical.Common.Body;
 using Content.Medical.Shared.Body;
 using Content.Medical.Shared.Surgery;
 using Content.Medical.Shared.Surgery.Conditions;
-using Content.Shared.Body;
 using Robust.Client.Player;
 using Robust.Shared.Collections;
 using Robust.Shared.Timing;
@@ -123,7 +122,11 @@ public sealed partial class SurgeryWindow : FancyWindow
             label.Set(msg, null);
 
             Steps.AddChild(label);
-            Steps.AddChild(new HSeparator { Margin = new Thickness(0, 0, 0, 1) });
+            Steps.AddChild(new Separator
+            {
+                Margin = new Thickness(0, 0, 0, 1),
+                Orientation = Separator.OrientationMode.Horizontal
+            });
         }
 
         var netPart = _ent.GetNetEntity(part);
@@ -259,7 +262,7 @@ public sealed partial class SurgeryWindow : FancyWindow
             if (_system.GetSingleton(surgery) is not { } surgeryEnt)
                 continue;
 
-            var ev = new SurgeryValidEvent(_owner, part);
+            var ev = new SurgeryValidEvent(_owner, part, _player.LocalEntity!.Value);
             _ent.EventBus.RaiseLocalEvent(surgeryEnt, ref ev);
 
             if (ev.Cancelled)
@@ -367,9 +370,13 @@ public sealed partial class SurgeryWindow : FancyWindow
             else
             {
                 stepButton.Button.Modulate = Color.White;
+                stepButton.Button.ToolTip = null;
                 if (status == StepStatus.Next
                     && !_system.CanPerformStepWithHeld(player, _owner, part, stepButton.Step, false, out var popup))
-                    stepButton.ToolTip = popup;
+                {
+                    stepButton.Button.Modulate = Color.Red;
+                    stepButton.Button.ToolTip = popup;
+                }
             }
 
             i++;

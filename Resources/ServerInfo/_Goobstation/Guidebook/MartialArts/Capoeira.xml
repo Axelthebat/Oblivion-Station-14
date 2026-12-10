@@ -76,13 +76,4 @@
   Causa muito dano, derruba o oponente, rompe qualquer agarrão sobre ele, faz o usuário dar um mortal e aumenta sua velocidade de ataque. Só funciona em oponentes de pé.
   Não pode ser executado se o usuário estiver lento demais.
 
-  ### Levantada com Chute
-
-  <Box>
-    <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="disarm"/>
-    <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="disarm"/>
-  </Box>
-
-  Precisa ter o próprio usuário como alvo. Pode ser executada enquanto ele está caído, removendo o efeito de knockdown e fazendo-o levantar imediatamente.
-
 </Document>

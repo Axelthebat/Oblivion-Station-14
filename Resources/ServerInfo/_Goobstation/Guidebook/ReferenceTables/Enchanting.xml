@@ -1,24 +1,52 @@
 <Document>
 # Encantamentos
 
-Pessoas com conhecimento mágico, por anos de estudo ou dom natural, acessam a arte arcana de Encantar.
+Pessoas com conhecimento mágico, por anos de estudo ou dom natural (ou um skillchip raro), acessam a arte arcana de Encantar, para imbuir itens com atributos e propriedades adicionais.
 
 # Equipamentos
 
+Dependendo de quem ou o que você é, talvez precise de equipamento diferente para encantar.
+
+## Só capelães podem usar:
+
 <Box>
-  <GuideEntityEmbed Entity="BloodEnchanter"/>
-  <GuideEntityEmbed Entity="EnchantingRune"/>
+  <GuideEntityEmbed Entity="Bible"/>
+</Box>
+<Box>
+  <GuideEntityEmbed Entity="AltarSpaceChristian"/>
+  <GuideEntityEmbed Entity="AltarToolbox"/>
+  <GuideEntityEmbed Entity="AltarClock"/>
+  <GuideEntityEmbed Entity="AltarChaos"/>
 </Box>
 
-Uma bíblia sagrada precisa ser [bold]profanada[/bold] para encantar itens sobre uma [bold]Runa de Encantamento[/bold] gravada no chão.
+## Qualquer um pode usar:
+
+<Box>
+  <GuideEntityEmbed Entity="BloodEnchanter"/>
+</Box>
+<Box>
+  <GuideEntityEmbed Entity="EnchantingRune"/>
+  <GuideEntityEmbed Entity="AltarHeaven"/>
+  <GuideEntityEmbed Entity="AltarFangs"/>
+</Box>
+
+[color=red]A maioria dos itens mágicos é considerada [color=purple][bold]contrabando mágico altamente ilegal[/bold][/color], pelo qual a segurança pode te confinar permanentemente.[/color] Isso pode ser verificado no status de contrabando do objeto.
+
+Até formas legais de prática mágica devem ser aprovadas por um capelão, senão você corre o mesmo risco.
+
+## Palhaços podem usar:
+
+<Box>
+  <GuideEntityEmbed Entity="AltarBananium"/>
+</Box>
 
 # Encantando um item
 
-Você precisa de uma oferenda e do item a encantar. Geralmente são núcleos de anomalia, mas às vezes componentes comuns, como Diamantes.
+Você precisa de uma oferenda e do item a encantar. A oferenda pode variar de núcleos de anomalia a pergaminhos de encantamento, até diamantes.
 
 Pergaminhos podem ser escritos com tintas mágicas.
 
-Coloque item e oferenda na runa e bata no item com o tomo mágico: Grimório para magos, Bíblia ou texto religioso para Capelães, Codex Cicatrix para Hereges.
+Coloque o item sobre seu altar ao lado da oferenda e pressione o item com o tomo mágico em mãos: Grimório do Mago para magos, Bíblia ou texto religioso para Capelães, Codex Cicatrix para Hereges.
 
 Se forem compatíveis, a oferenda é consumida e o item recebe o encanto. Núcleos de anomalias críticas são mais fortes que núcleos inertes e concedem mais poder.
 
@@ -29,6 +57,8 @@ Um item aceita apenas dois tipos, a menos que você faça um ritual. Mate sobre 
 A vítima pode ser revivida, mas sofrerá os efeitos de perder a alma, como quem a vendeu a um Diabo.
 
 Sacrifícios podem elevar o limite até 10 encantamentos.
+
+Consumir almas de pessoas não é crime, porque a NanoTrasen faz isso o tempo todo. Crime feito para obter uma alma, porém, não é aprovado pela lei.
 
 # Tipos de encantamento
 
@@ -71,7 +101,9 @@ Aplicado a armaduras, causa 4 de dano Slash por nível a atacantes corpo a corpo
   ### Fortuna
 Pode aumentar o rendimento de minério de brocas e picaretas; a chance cresce com o nível. Obtido de núcleos de Anomalia do Papai Noel e diamantes.
 
-  ### Mais...
-Existem muitos outros encantamentos e maldições. Talvez criaturas do submundo possam fornecê-los?
+  ## Mais
+Existem muitos outros encantamentos e até maldições malucas obtíveis de pergaminhos inscritos com tinta mágica. A tinta mágica pode ser feita com fragmentos de alma demoníacos ou cinzas sagradas.
+
+Experimente e veja o que consegue!
 
 </Document>

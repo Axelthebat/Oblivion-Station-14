@@ -38,6 +38,7 @@
         - BulletImpassable
         - Opaque
   - type: Projectile
+    delayToAcknowledgeShooter: 5
     impactEffect: null
     deleteOnCollide: false
     penetrate: true
@@ -194,7 +195,7 @@
     emoteSounds: null
     speechSounds: null
     damageBeforeReveal: 35
-    revealDamageMultiplier: 1.5
+    revealChanceMultiplier: 0.0075
     sustainedDamageReductionRate: 1.5
     revealCooldown: 90
     forceRevealCooldown: 180

@@ -52,17 +52,22 @@ A pólvora pode ser produzida combinando os seguintes ingredientes:
 - 6 de Potássio
 - 2 de Enxofre
 - 2 de Carvão
+- Aquecer a solução a 374K
 
 ## Plástico
   <Box>
     <GuideEntityEmbed Entity="SheetPlastic" Caption="Folhas de plástico"/>
   </Box>
 
-10 unidades de Plástico podem ser produzidas combinando os seguintes ingredientes:
+O Plástico pode ser feito em um processo de 2 etapas usando Etileno.
+
+Primeiro faça etileno com estes ingredientes:
 - 10 de Óleo
 - 6 de Cinzas
 - 4 de Ácido Sulfúrico
-- Aquecer a solução até 374 graus
+- Aquecer a solução a 374K
+
+Depois combine etileno com oxigênio e aqueça até 453K; formará 5 folhas de plástico por lote.
 
 ## Tela Regenerativa
   <Box>

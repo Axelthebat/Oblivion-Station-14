@@ -2,6 +2,7 @@
   id: LobbyMusic
   files:
     # <Whiskey>
+    - /Audio/_Trauma/Lobby/race_to_evac.ogg
     - /Audio/Lobby/mod.flip-flap.ogg
     - /Audio/Lobby/singuloose.ogg
     - /Audio/Lobby/space_asshole.ogg

@@ -482,7 +482,7 @@ public abstract partial class SharedKnowledgeSystem : CommonKnowledgeSystem
             ent.Comp.Container is not { } container ||
             GetKnowledge(ent, id) is not { } unit ||
             unit.Comp.Unremoveable && !force ||
-            !_container.Remove(unit.Owner, container, force: force))
+            !_container.Remove(unit.Owner, container, reparent: false, force: force))
             return null;
 
         ent.Comp.KnowledgeDict.Remove(id);
@@ -491,7 +491,7 @@ public abstract partial class SharedKnowledgeSystem : CommonKnowledgeSystem
         var ev = new KnowledgeRemovedEvent(ent, holder);
         RaiseLocalEvent(unit, ref ev);
 
-        PredictedQueueDel(unit);
+        QueueDel(unit);
 
         SkillPopup(Loc.GetString("knowledge-unit-forgotten-popup", ("knowledge", Name(unit))), holder);
         return target;
@@ -598,7 +598,7 @@ public abstract partial class SharedKnowledgeSystem : CommonKnowledgeSystem
         {
             foreach (var entity in container.ContainedEntities)
             {
-                PredictedQueueDel(entity);
+                QueueDel(entity);
             }
         }
     }

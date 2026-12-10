@@ -1,6 +1,6 @@
 <Document>
   # Criação de Galinhas
-  O sistema da Trauma Station é quase uma cópia do ranching da Goonstation; a maior parte da wiki se aplica aqui (https://wiki.ss13.co/Rancher)
+  O sistema da Trauma Station é quase uma cópia do ranching da Goonstation; a maior parte da wiki se aplica aqui, com algumas modificações, então fique atento
 
   # Primeiros passos
   Comece chocando na incubadora da fazenda o ovo branco fornecido no seu armário.
@@ -8,12 +8,14 @@
   # Desbloqueando todas as galinhas
   Siga este guia. A maioria surge ao alimentar a galinha anterior com algo específico; outras exigem passos mais complexos.
 
+<Box>
   <GuideEntityEmbed Entity="GuidebookRanchingGuide" Caption="Guia de campo para criação!"/>
+</Box>
 
   # Necessidades das galinhas
-  Alimente e faça carinho de tempos em tempos. Não machuque, ou os galos atacarão. Não superlote, ou ficarão irritadas. E não dê nuggets de frango!
+  Alimente e faça carinho de tempos em tempos. Não machuque, ou os galos atacarão. Não superlote, ou ficarão irritadas. Para uma galinha botar ovos, ela precisa estar suficientemente feliz e alimentada; se notar que não estão botando, faça carinho ou alimente — uma galinha infeliz o bastante não botará ovos.
+  Lembre que algumas galinhas têm efeitos especiais enquanto vivas e outras têm métodos obscuros para obtê-las; sempre priorize sua segurança.
 
   # Ovos
-  A maioria dos ovos tem efeito especial quando comida. O melhor jeito de descobrir é provar um!
-
+  Alguns ovos têm efeitos especiais quando comidos. Nem todos têm efeito; só teste por conta própria e veja o que cada ovo faz.
 </Document>

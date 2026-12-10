@@ -12,6 +12,39 @@
   id: AirlockAssembly # Used for airlock assemblies so that heretic void conduit can damage them
 
 - type: Tag
+  id: AnomalyCoreBluespace # Construction: reactive teleport armor
+
+- type: Tag
+  id: AnomalyCoreElectricity # Construction: reactive tesla armor
+
+- type: Tag
+  id: AnomalyCoreFlesh # Construction: reactive aberration armor
+
+- type: Tag
+  id: AnomalyCoreFlora # Construction: reactive hallucinating armor
+
+- type: Tag
+  id: AnomalyCoreGravity # Construction: reactive repulsive armor
+
+- type: Tag
+  id: AnomalyCoreIce # Construction: reactive cryogenic armor
+
+- type: Tag
+  id: AnomalyCoreLiquid # Construction: reactive healing armor
+
+- type: Tag
+  id: AnomalyCorePyroclastic # Construction: reactive incendiary armor
+
+- type: Tag
+  id: AnomalyCoreRock # Construction: reactive rock armor
+
+- type: Tag
+  id: AnomalyCoreShadow # Construction: reactive stealth armor
+
+- type: Tag
+  id: AnomalyCoreTech # Construction: reactive table armor
+
+- type: Tag
   id: AnvilTop # Construction: Anvil, added to AnvilTop after cooling it down
 
 - type: Tag
@@ -62,6 +95,9 @@
   id: BalloonMelon
 
 - type: Tag
+  id: CableDet # Storage whitelist: XenoborgModuleConstruction
+
+- type: Tag
   id: CartridgeGaussgun # Ammo whitelist: BaseMagazineGaussgun
 
 - type: Tag
@@ -98,6 +134,9 @@
 
 - type: Tag
   id: DemonEssense
+
+- type: Tag
+  id: Detonator # Detonator caps, [wired] and [empty], whitelisted in XenoborgModuleConstruction detonator/trigger slot.
 
 - type: Tag
   id: DrillHead # for drills durability repair whitelist
@@ -211,6 +250,9 @@
 
 - type: Tag
   id: MimicToolbox # Emote: Tweak
+
+- type: Tag
+  id: Mimana # For ranching, Used by clown hens to produce mime eggs
 
 - type: Tag
   id: MagicMushroom

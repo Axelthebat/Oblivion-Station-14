@@ -15,6 +15,7 @@
 - type: npcFaction
   id: Balloon
   # Balloons can't attack
+  hostile: []
 
 - type: npcFaction
   id: Monkey

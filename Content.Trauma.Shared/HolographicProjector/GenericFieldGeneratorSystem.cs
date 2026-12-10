@@ -75,14 +75,10 @@ public sealed partial class GenericFieldGeneratorSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnAnchorChanged(Entity<GenericFieldGeneratorComponent> ent, ref AnchorStateChangedEvent args)
     {
-        if (!args.Anchored && !args.Detaching)
+        if (args.Anchored)
+            GridCheck(ent);
+        else if (!args.Detaching)
             RemoveConnections(ent);
-    }
-
-    [SubscribeLocalEvent]
-    private void OnReAnchor(Entity<GenericFieldGeneratorComponent> ent, ref ReAnchorEvent args)
-    {
-        GridCheck(ent);
     }
 
     [SubscribeLocalEvent]
@@ -331,8 +327,8 @@ public sealed partial class GenericFieldGeneratorSystem : EntitySystem
         _audio.PlayPredicted(state ? ent.Comp.ActivationSound : ent.Comp.DeactivationSound, ent, user);
         if (HasComp<DeviceLinkSourceComponent>(ent))
         {
-            _signal.SendSignal(ent, ent.Comp.ConnectionStatusPort, state);
-            _signal.InvokePort(ent, state ? ent.Comp.FieldConnectedPort : ent.Comp.FieldDisconnectedPort);
+            _signal.SendSignal(ent.Owner, ent.Comp.ConnectionStatusPort, state);
+            _signal.InvokePort(ent.Owner, state ? ent.Comp.FieldConnectedPort : ent.Comp.FieldDisconnectedPort);
         }
         Dirty(ent, ent.Comp);
     }
@@ -345,10 +341,8 @@ public sealed partial class GenericFieldGeneratorSystem : EntitySystem
         if (ent.Comp.ConnectedGenerator is not { } pair)
             return;
 
-        var xFormQuery = GetEntityQuery<TransformComponent>();
-
-        var gen1ParentGrid = xFormQuery.GetComponent(ent).GridUid;
-        var gent2ParentGrid = xFormQuery.GetComponent(pair).GridUid;
+        var gen1ParentGrid = Transform(ent).GridUid;
+        var gent2ParentGrid = Transform(pair).GridUid;
 
         if (gen1ParentGrid != gent2ParentGrid)
             RemoveConnections(ent);
