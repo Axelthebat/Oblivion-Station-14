@@ -131,8 +131,8 @@ public sealed class SurgeryTest : InteractionTest
             // The converted damage can split into more than one wound, so assert on
             // the summed severity rather than an exact wound count.
             // GetWoundableWounds returns a reused scratch list (do not store it),
-            // so snapshot with ToArray before any healing can repopulate it.
-            var wounds = _wound.GetWoundableWounds(head).ToArray();
+            // so snapshot a copy before any healing can repopulate it.
+            var wounds = new List<Entity<WoundComponent>>(_wound.GetWoundableWounds(head));
             Assert.That(wounds.Count, Is.GreaterThanOrEqualTo(1), "Expected at least 1 wound");
             Assert.That(SumSeverities(wounds), Is.EqualTo(amount), "Wound severities do not add up to the applied damage");
             var wound = wounds[0];
@@ -146,7 +146,7 @@ public sealed class SurgeryTest : InteractionTest
             _damage.ChangeDamage(subject, damage, targetPart: part, canMiss: false);
             Assert.That(_damage.GetTotalDamage(subject), Is.GreaterThanOrEqualTo(amount), $"Failed to damage the urist again: {_damage.DumpDamage(subject)}");
 
-            wounds = _wound.GetWoundableWounds(head).ToArray();
+            wounds = new List<Entity<WoundComponent>>(_wound.GetWoundableWounds(head));
             Assert.That(wounds.Count, Is.GreaterThanOrEqualTo(1), "Expected at least 1 wound");
             Assert.That(SumSeverities(wounds), Is.EqualTo(amount), "Wound severities do not add up to the applied damage");
 
