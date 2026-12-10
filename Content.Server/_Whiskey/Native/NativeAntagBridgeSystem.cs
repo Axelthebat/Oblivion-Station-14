@@ -6,6 +6,7 @@ using Content.Medical.Common.Targeting;
 using Content.Server.Mind;
 using Content.Server.Zombies;
 using Content.Shared.Actions;
+using Content.Shared.Actions.Components;
 using Content.Shared.Administration.Systems;
 using Content.Shared.Chat;
 using Content.Shared.Damage;
@@ -138,8 +139,12 @@ public sealed partial class NativeAntagBridgeSystem : EntitySystem
 
     private void OnShutdown(Entity<NativeAntagComponent> ent, ref ComponentShutdown args)
     {
-        foreach (var action in ent.Comp.ActionEntities.Values)
-            _actions.RemoveAction(ent.Owner, action);
+        foreach (var action in ent.Comp.ActionEntities.Values.ToArray())
+        {
+            if (TryComp<ActionComponent>(action, out var actionComp) && actionComp.AttachedEntity == ent.Owner)
+                _actions.RemoveAction(ent.Owner, action);
+        }
+
         ent.Comp.ActionEntities.Clear();
         StopAudio(ent.Comp, 0);
         foreach (var stream in ent.Comp.PatientSpeechStreams.Values)
@@ -234,8 +239,17 @@ public sealed partial class NativeAntagBridgeSystem : EntitySystem
 
     private void OnPatientShutdown(Entity<NativeAntagPatientComponent> ent, ref ComponentShutdown args)
     {
-        foreach (var action in ent.Comp.ActionEntities)
-            _actions.RemoveAction(ent.Owner, action);
+        // Removing the component bundle takes the declared ActionsContainer
+        // down as well, and its shutdown deletes the contained actions before
+        // (or after) this handler runs depending on component order. Only
+        // detach actions that are still attached to this entity; the rest are
+        // already gone with the container.
+        foreach (var action in ent.Comp.ActionEntities.ToArray())
+        {
+            if (TryComp<ActionComponent>(action, out var actionComp) && actionComp.AttachedEntity == ent.Owner)
+                _actions.RemoveAction(ent.Owner, action);
+        }
+
         ent.Comp.ActionEntities.Clear();
 
         if (!Valid(ent.Comp.Master) || !TryComp<NativeAntagComponent>(ent.Comp.Master, out var owner))

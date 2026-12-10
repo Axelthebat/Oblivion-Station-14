@@ -258,6 +258,13 @@ public partial class ChatBox : UIWidget
 
         if (!disposing) return;
         _controller.UnregisterChat(this);
+        // The controller event subscriptions must go too: without this, a late
+        // chat message still invokes OnMessageAdded/OnHighlightsUpdated on the
+        // disposed widget (Control.AddChild throws), which surfaces as the
+        // intermittent WelderCausesEyeDamageTest failure when a test pair's
+        // client is recycled while packets are still in flight.
+        _controller.MessageAdded -= OnMessageAdded;
+        _controller.HighlightsUpdated -= OnHighlightsUpdated;
         ChatInput.Input.OnTextEntered -= OnTextEntered;
         ChatInput.Input.OnKeyBindDown -= OnInputKeyBindDown;
         ChatInput.Input.OnTextChanged -= OnTextChanged;
