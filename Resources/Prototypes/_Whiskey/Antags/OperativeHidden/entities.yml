@@ -138,10 +138,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: LanguageSpeaker
-    speaks:
-    - TauCetiBasic
-    understands:
-    - TauCetiBasic
+    currentLanguage: TauCetiBasic
   - type: Zombie
     forcedLanguage: TauCetiBasic
     nameModifier: operative-hidden-patient-name-prefix
@@ -188,6 +185,7 @@
   id: OperativeHiddenPatientComponents
   categories: [ HideSpawnMenu ]
   components:
+  - type: Actions
   - type: NativeAntagPatient
     speechSoundToken: 2
     actionJumpId: ZombieJump
