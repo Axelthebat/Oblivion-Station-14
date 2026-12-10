@@ -911,6 +911,7 @@ public sealed class MegafaunaHarvestTest : GameTest
         EntityUid drinker = default;
         Vector2 originalPosition = default;
         FixedPoint2 danoDoSnapshot = FixedPoint2.Zero;
+        DamageSpecifier? danoDoSnapshotPorTipo = null;
         FixedPoint2 danoAposSegundoGolpe = FixedPoint2.Zero;
 
         await server.WaitPost(() =>
@@ -930,6 +931,7 @@ public sealed class MegafaunaHarvestTest : GameTest
             // O dano passa pela conversão médica por tipo/parte, então o total real
             // raramente é exatamente 10; o rewind deve restaurar este valor capturado.
             danoDoSnapshot = damage.GetTotalDamage(user);
+            danoDoSnapshotPorTipo = damage.GetAllDamage(user);
             entities.GetComponent<MercuryParadoxCancellerComponent>(canceller).RewindTime = TimeSpan.FromSeconds(1);
             entities.GetComponent<MercuryEtherDrinkerComponent>(drinker).MaxStrikes = 1;
             originalPosition = transform.GetWorldPosition(user);
@@ -988,7 +990,7 @@ public sealed class MegafaunaHarvestTest : GameTest
             // application leaves the post-hit amounts in place and fails here,
             // even though position and RewindAt look fine.
             var danoFinalPorTipo = damage.GetAllDamage(user);
-            foreach (var (tipo, salvo) in danoDoSnapshot.DamageDict)
+            foreach (var (tipo, salvo) in danoDoSnapshotPorTipo!.DamageDict)
             {
                 var atual = danoFinalPorTipo.DamageDict.TryGetValue(tipo, out var v) ? v : FixedPoint2.Zero;
                 Assert.That(atual, Is.GreaterThanOrEqualTo(salvo * 1.5f),
