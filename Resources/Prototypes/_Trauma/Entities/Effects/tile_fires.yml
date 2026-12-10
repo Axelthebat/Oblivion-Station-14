@@ -54,6 +54,9 @@
     basicFireSpread: true
   - type: Temperature
     temperature: 423.15
+    # FixturesMass (150) * SpecificHeat (3000), recalculado no spawn pelo
+    # SharedTemperatureSystem; explicito para o save nao-o-inicializado bater.
+    heatCapacity: 450000
   - type: AtmosExposed
   - type: Reactive
     # One direct extinguisher/water contact is enough for a stage-one flame.

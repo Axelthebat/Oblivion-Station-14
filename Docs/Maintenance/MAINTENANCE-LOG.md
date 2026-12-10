@@ -33,3 +33,20 @@
 - **#106** (CodeRabbit do Whiskey): regras úteis (pt-BR, tom, path_filters de forks herdados); adaptar subconjunto para o schema V3 em PR `ci/coderabbit-rules`.
 - **#50** (jogo de cartas do RMC-14): 76 arquivos, 0 sistemas de cartas no Oblivion atual; não importar diretamente - Fase 6 vem do X3R0TH com auditoria de licença.
 - Segunda revisão do CodeRabbit na PR #2 concluída: 3 achados documentais no total, todos tratados (verificação de ancestralidade com `merge-base --is-ancestor`; etapa de triagem; comparação com Oblivion no checklist).
+
+## 2026-12-10
+
+- PRs abertas a partir do trabalho de 2026-12-09: #2 (auditoria Whiskey), #5 (agregador CI em draft), #6 (ImageSharp — decisão: manter 3.1.12 com supressões documentadas, sem licença Six Labors), #7 (LICENSE raiz), #8 (rebranding), #9 (correções herdadas), #10 (jogo de cartas RMC-14), #11 (plano de sync com Trauma).
+- PR #9 absorveu a #6 (merge da branch na branch de trabalho) para quebrar a dependência circular de compilação.
+- Diagnóstico do `test-main`: job único cancelado pelo runner após ~10 min em todas as tentativas. Fatiado em `test-main-core`/`-fork`/`-whiskey` (PR #9) — os shards completam com sumário e artifacts.
+- Correções herdadas validadas por shard: BloodCultRift (guardião vazava), ESInsiderCodenames (80 strings ausentes), ESPhantomMaterialized (guarda em terminação), DWAINE (mídia inicial marcada), PVS do CorpseProcedure (`RunTicksSync`), SlowOnDamage/Mercury/Surgery (totais de dano pós-conversão), ESTileFire (coin-flip de threshold), trophy slots declarados no YAML, DWAINE `Computer.board`, WhiskeyEuforico vs SpaceDrugs, `heatCapacity` do tile fire, perfis detached do OperativeHidden.
+- Fase 6 auditada e importada em branch própria (PR #10): código MIT (RMC-14), texturas/áudios CC-BY-SA-3.0 (CM-SS13) com atribuições preservadas. Ver `CARD-GAME-INTEGRATION.md`.
+- Fase 7 medida (PR #11): 1.079 commits atrás do Trauma, 85 conflitos estimados via `merge-tree`. Execução condicionada à master saudável pós-PR #9. Ver `UPSTREAM-SYNC.md`.
+- Convenções registradas pelo mantenedor: sempre PR; merge com CI verde + CodeRabbit limpo; sem automações agendadas (watcher em background por branch); hora de referência = Cloudflare, não a do servidor; sem subagents; sem build local.
+
+### Pendências imediatas
+
+- PR #9 verde → merge; depois master nas branches #2/#5/#7/#8/#10/#11 e revalidação.
+- Encerrar a PR #6 como absorvida após o merge da #9.
+- Executar a Fase 7 (merge com Trauma) na branch dedicada.
+- Decidir os workflows herdados (`publish.yml` agendado) e gerar arte nova de banner/avatar quando houver assets.

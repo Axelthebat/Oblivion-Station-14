@@ -142,8 +142,21 @@ public sealed class WhiskeyChangelogTest : GameTest
     {
         await Client.WaitAssertion(() =>
         {
-            var caminho = "../../Tools/changelog/changelog.js";
-            Assert.That(System.IO.File.Exists(caminho), Is.True,
+            // O diretório de trabalho muda no CI (NUnit.WorkDirectory), então
+            // sobe a partir do cwd atual até achar o gerador no repo.
+            var caminho = "";
+            var dir = new System.IO.DirectoryInfo(System.IO.Directory.GetCurrentDirectory());
+            for (var i = 0; i < 6 && dir != null; i++, dir = dir.Parent)
+            {
+                var candidato = System.IO.Path.Combine(dir.FullName, "Tools/changelog/changelog.js");
+                if (System.IO.File.Exists(candidato))
+                {
+                    caminho = candidato;
+                    break;
+                }
+            }
+
+            Assert.That(caminho, Is.Not.Empty,
                 "o gerador de changelog sumiu do lugar esperado");
 
             var js = System.IO.File.ReadAllText(caminho);
