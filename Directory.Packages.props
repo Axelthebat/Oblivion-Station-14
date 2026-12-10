@@ -34,8 +34,10 @@
 
     Risco aceito porque o uso no repositório é só com assets locais e confiáveis do
     jogo (RSI/PNG do próprio conteúdo, screenshots e geração de parallax): não há
-    processamento de imagens de origem não confiável. Revisar quando o engine
-    atualizar.
+    processamento de imagens de origem não confiável em runtime. Nota: o job
+    test-map-render decodifica sprites de tiles da própria PR (inputs controlados
+    pelo autor da PR, antes de review) — o impacto nesse caminho se limita ao
+    runner de CI descartável. Revisar quando o engine atualizar.
     -->
     <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-gwg2-r3hj-4w44" />
     <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-wmxv-xphr-5c9g" />
