@@ -3,6 +3,7 @@ using Content.Shared.AlertLevel;
 using Content.Shared._DV.Screens;
 using Content.Shared.DeviceNetwork.Events;
 using Content.Shared.Station;
+using Content.Shared.Station.Systems;
 using Robust.Shared.Timing;
 
 namespace Content.Server._DV.Screens;
@@ -10,7 +11,7 @@ namespace Content.Server._DV.Screens;
 public sealed partial class DVScreenSystem : DVSharedScreenSystem
 {
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private SharedStationSystem _station = default!;
+    [Dependency] private StationSystem _station = default!;
 
     public override void Initialize()
     {

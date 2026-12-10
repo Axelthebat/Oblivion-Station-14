@@ -21,7 +21,7 @@ public sealed partial class ConstructComponent : Component, IAntagStatusIconComp
     public float TransformDelay = 1;
 
     [DataField]
-    public ProtoId<FactionIconPrototype> StatusIcon { get; set; } = "BloodCultMember";
+    public ProtoId<StatusIconPrototype> StatusIcon { get; set; } = "BloodCultMember";
 
     [DataField]
     public bool IconVisibleToGhost { get; set; } = true;

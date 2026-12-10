@@ -69,20 +69,7 @@ public sealed partial class EnsnaringComponent : Component
 /// </summary>
     [DataField]
     public SoundSpecifier? EnsnareSound = new SoundPathSpecifier("/Audio/Effects/snap.ogg");
-    /// <summary>
-    /// Goobstation
-    /// Should the ensaring entity be deleted upon removal?
-    /// </summary>
-    [DataField]
-    public bool DestroyOnRemove;
-
-    /// <summary>
-    /// WhiteDream
-    /// Anything matching this whitelist walks straight through the snare. Used by the nar'sien bola,
-    /// which is meant to be harmless to fellow cultists.
-    /// </summary>
-    [DataField]
-    public EntityWhitelist? IgnoredTargets;
+    // DestroyOnRemove / IgnoredTargets moved to EnsnaringComponent.Trauma.cs (upstream partial).
 }
 
 /// <summary>

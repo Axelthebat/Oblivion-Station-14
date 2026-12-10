@@ -8,7 +8,7 @@ namespace Content.Shared.Antag;
 
 public interface IAntagStatusIconComponent
 {
-    public ProtoId<FactionIconPrototype> StatusIcon { get; set; }
+    public ProtoId<StatusIconPrototype> StatusIcon { get; set; }
 
     public bool IconVisibleToGhost { get; set; }
 }

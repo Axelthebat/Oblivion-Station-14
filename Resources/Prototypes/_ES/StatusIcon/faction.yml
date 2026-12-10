@@ -1,11 +1,11 @@
-- type: factionIcon
+- type: statusIcon
   id: ESCrew
   locationPreference: Right
   icon:
     sprite: /Textures/Interface/Misc/job_icons.rsi
     state: Nanotrasen
 
-- type: factionIcon
+- type: statusIcon
   id: ESTraitor
   locationPreference: Right
   icon:

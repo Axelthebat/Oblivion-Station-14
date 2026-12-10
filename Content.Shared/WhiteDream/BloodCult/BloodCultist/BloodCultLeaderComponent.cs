@@ -13,7 +13,7 @@ namespace Content.Shared.WhiteDream.BloodCult.BloodCultist;
 public sealed partial class BloodCultLeaderComponent : Component, IAntagStatusIconComponent
 {
     [DataField]
-    public ProtoId<FactionIconPrototype> StatusIcon { get; set; } = "BloodCultLeader";
+    public ProtoId<StatusIconPrototype> StatusIcon { get; set; } = "BloodCultLeader";
 
     [DataField]
     public bool IconVisibleToGhost { get; set; } = true;

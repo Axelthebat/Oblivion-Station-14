@@ -20,6 +20,7 @@ using Robust.Shared.Timing;
 using Robust.Shared.Prototypes;
 using Content.Shared.Actions;
 using Content.Shared.Station;
+using Content.Shared.Station.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Body;
 using Content.Shared.Body.Components;
@@ -60,7 +61,7 @@ public sealed partial class ShadekinSystem : EntitySystem
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private MovementSpeedModifierSystem _speed = default!;
     [Dependency] private SharedActionsSystem _actionsSystem = default!;
-    [Dependency] private SharedStationSystem _station = default!;
+    [Dependency] private StationSystem _station = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private HumanoidProfileSystem _humanoidProfile = default!;
     [Dependency] private BodySystem _bodySystem = default!;

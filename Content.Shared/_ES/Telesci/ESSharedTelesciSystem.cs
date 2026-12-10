@@ -5,6 +5,7 @@ using Content.Shared._ES.Telesci.Components;
 using Content.Shared.EntityTable;
 using Content.Shared.Gravity;
 using Content.Shared.Station;
+using Content.Shared.Station.Systems;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._ES.Telesci;
@@ -16,7 +17,7 @@ public abstract partial class ESSharedTelesciSystem : EntitySystem
     [Dependency] protected EntityTableSystem EntityTable = default!;
     [Dependency] private SharedGravitySystem _gravity = default!;
     [Dependency] private ESSharedObjectiveSystem _objective = default!;
-    [Dependency] protected SharedStationSystem Station = default!;
+    [Dependency] protected StationSystem Station = default!;
     [Dependency] private SharedUserInterfaceSystem _userInterface = default!;
 
     /// <inheritdoc/>
