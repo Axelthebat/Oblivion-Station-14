@@ -71,7 +71,7 @@ public sealed partial class ESMeteorsRule : StationEventSystem<ESMeteorsRuleComp
         component.NextWaveTime += RobustRandom.Next(component.MinWaveDelay, component.MaxWaveDelay);
 
         if (!Station.TryGetRandomStation<StationEventEligibleComponent>(out var station) ||
-            Station.GetLargestGrid(station.AsNullable()) is not { } grid)
+            Station.GetLargestGrid(station.Value.AsNullable()) is not { } grid)
             return;
 
         var xform = Transform(grid);

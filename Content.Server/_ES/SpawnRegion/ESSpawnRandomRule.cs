@@ -26,10 +26,10 @@ public sealed partial class ESSpawnRandomRule : GameRuleSystem<ESSpawnRandomRule
 
         foreach (var spawn in _entityTable.GetSpawns(component.Table))
         {
-            if (!_spawnRegion.TryGetRandomCoords(station.AsNullable(), out var coords, checkPlayerLOS: false, minPlayerDistance: 5f))
+            if (!_spawnRegion.TryGetRandomCoords(station.Value.AsNullable(), out var coords, checkPlayerLOS: false, minPlayerDistance: 5f))
                 continue;
 
-            SpawnAtPosition(spawn, coords.Value);
+            SpawnAtPosition(spawn, coords!.Value);
         }
     }
 }
