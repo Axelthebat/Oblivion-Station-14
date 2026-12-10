@@ -6,6 +6,7 @@ using Content.Medical.Common.Targeting;
 using Content.Server.Mind;
 using Content.Server.Zombies;
 using Content.Shared.Actions;
+using Content.Shared.Actions.Components;
 using Content.Shared.Administration.Systems;
 using Content.Shared.Chat;
 using Content.Shared.Damage;
@@ -138,8 +139,12 @@ public sealed partial class NativeAntagBridgeSystem : EntitySystem
 
     private void OnShutdown(Entity<NativeAntagComponent> ent, ref ComponentShutdown args)
     {
-        foreach (var action in ent.Comp.ActionEntities.Values)
-            _actions.RemoveAction(ent.Owner, action);
+        if (TryComp<ActionsContainerComponent>(ent.Owner, out _))
+        {
+            foreach (var action in ent.Comp.ActionEntities.Values)
+                _actions.RemoveAction(ent.Owner, action);
+        }
+
         ent.Comp.ActionEntities.Clear();
         StopAudio(ent.Comp, 0);
         foreach (var stream in ent.Comp.PatientSpeechStreams.Values)
@@ -234,8 +239,17 @@ public sealed partial class NativeAntagBridgeSystem : EntitySystem
 
     private void OnPatientShutdown(Entity<NativeAntagPatientComponent> ent, ref ComponentShutdown args)
     {
-        foreach (var action in ent.Comp.ActionEntities)
-            _actions.RemoveAction(ent.Owner, action);
+        // Actions declares an ActionsContainer in the prototype, and removing
+        // the full component bundle removes the container before this shutdown
+        // runs. Removing actions from an entity whose container is already gone
+        // logs an error (and the actions are deleted with the container anyway),
+        // so only detach while the container still exists.
+        if (TryComp<ActionsContainerComponent>(ent.Owner, out _))
+        {
+            foreach (var action in ent.Comp.ActionEntities)
+                _actions.RemoveAction(ent.Owner, action);
+        }
+
         ent.Comp.ActionEntities.Clear();
 
         if (!Valid(ent.Comp.Master) || !TryComp<NativeAntagComponent>(ent.Comp.Master, out var owner))
