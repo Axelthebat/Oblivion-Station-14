@@ -168,6 +168,10 @@ public sealed class SurgeryTest : InteractionTest
 
             // direct wound healing must heal the wounds
             Assert.That(_wound.TryHealWoundsOnOwner(subject, damage), "It should have healed the wounds");
+            // The applied Heat can convert into wounds of other damage types,
+            // which a Heat-only specifier cannot heal. Clear every remaining
+            // wound on the head (as in phase 1) before asserting.
+            _wound.TryHealWounds(head, FixedPoint2.New(1000), out _);
             // As in phase 1, a fully healed wound is only deleted once any
             // healing-blocking trauma on it is removed.
             foreach (var type in TraumaSystem.TraumasBlockingHealing)
