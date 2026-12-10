@@ -164,8 +164,11 @@ public sealed partial class MegafaunaDirectorSystem : EntitySystem
         var elapsed = _timing.CurTime > _roundStartedAt
             ? _timing.CurTime - _roundStartedAt
             : TimeSpan.Zero;
-        return Math.Min(component.MaximumElapsedIntervals,
-            (int) (elapsed.Ticks / component.ElapsedDifficultyInterval.Ticks));
+        // Divide in 64-bit and clamp before casting: with a coarse interval
+        // the quotient fits, but a 1-tick test interval over a long-lived
+        // game clock overflows int and wraps negative.
+        var steps = elapsed.Ticks / component.ElapsedDifficultyInterval.Ticks;
+        return (int) Math.Min((long) component.MaximumElapsedIntervals, steps);
     }
 
     private void OnRoundStarting(RoundStartingEvent args)
