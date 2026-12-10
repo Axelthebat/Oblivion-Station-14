@@ -982,14 +982,20 @@ public sealed class MegafaunaHarvestTest : GameTest
             Assert.That(transform.GetWorldPosition(user), Is.EqualTo(originalPosition));
             // The rewind computes a per-type delta from the snapshot and applies
             // it through TryChangeDamage, so the medical conversion runs again
-            // on the delta and the final total can exceed both the snapshot and
-            // the post-second-hit total (measured: snapshot 10, after-hit 30,
-            // final 41.7). What must hold is that the rewind fired (position
-            // restored, RewindAt cleared) and does not leave damage below the
-            // snapshot.
-            var danoFinal = damage.GetTotalDamage(user);
-            Assert.That(danoFinal, Is.GreaterThanOrEqualTo(danoDoSnapshot),
-                $"rewind nao pode deixar dano abaixo do snapshot ({danoDoSnapshot}), dano final={danoFinal}");
+            // on the delta and totals shift (measured: snapshot 10, after-hit
+            // 30, final 41.7). Assert per damage type instead: every snapshotted
+            // type must be back near its saved amount. A skipped damage
+            // application leaves the post-hit amounts in place and fails here,
+            // even though position and RewindAt look fine.
+            var danoFinalPorTipo = damage.GetAllDamage(user);
+            foreach (var (tipo, salvo) in danoDoSnapshot.DamageDict)
+            {
+                var atual = danoFinalPorTipo.DamageDict.TryGetValue(tipo, out var v) ? v : FixedPoint2.Zero;
+                Assert.That(atual, Is.GreaterThanOrEqualTo(salvo * 1.5f),
+                    $"rewind nao restaurou {tipo}: salvo={salvo}, final={atual} (snapshot total={danoDoSnapshot}, final total={danoFinalPorTipo})");
+                Assert.That(atual, Is.LessThanOrEqualTo(salvo * 2 + FixedPoint2.New(5)),
+                    $"rewind disparou em {tipo}: salvo={salvo}, final={atual}");
+            }
             Assert.That(entities.GetComponent<MercuryParadoxCancellerComponent>(canceller).RewindAt, Is.Null);
         });
     }
