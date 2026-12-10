@@ -930,7 +930,7 @@ public sealed class MegafaunaHarvestTest : GameTest
             // O dano passa pela conversão médica por tipo/parte, então o total real
             // raramente é exatamente 10; o rewind deve restaurar este valor capturado.
             danoDoSnapshot = damage.GetTotalDamage(user);
-            entities.GetComponent<MercuryParadoxCancellerComponent>(canceller).RewindTime = TimeSpan.FromSeconds(0.1);
+            entities.GetComponent<MercuryParadoxCancellerComponent>(canceller).RewindTime = TimeSpan.FromSeconds(1);
             entities.GetComponent<MercuryEtherDrinkerComponent>(drinker).MaxStrikes = 1;
             originalPosition = transform.GetWorldPosition(user);
         });
@@ -967,7 +967,10 @@ public sealed class MegafaunaHarvestTest : GameTest
             Assert.That(warnings, Is.EqualTo(2), "a full capacitor doubles its one-strike test discharge");
         });
 
-        await server.WaitRunTicks(10);
+        // Tick past the 1s rewind window so the rewind certainly ran before
+        // asserting; with the old 0.1s window it raced the second hit and the
+        // final total depended on update ordering.
+        await server.WaitRunTicks(120);
 
         await server.WaitAssertion(() =>
         {
