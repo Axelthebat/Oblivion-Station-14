@@ -970,7 +970,12 @@ public sealed class MegafaunaHarvestTest : GameTest
         // Tick past the 1s rewind window so the rewind certainly ran before
         // asserting; with the old 0.1s window it raced the second hit and the
         // final total depended on update ordering.
-        await server.WaitRunTicks(120);
+        // Sync both sides: running only the server for 120 ticks leaves the
+        // client session behind the engine PVS buffer, which then falls back
+        // to enumerating all entities and logs empty-state errors for the
+        // entities modified in the meantime (the test pair reports them as
+        // server errors). Same fix as CorpseProcedureConvertsThroughNativeBridge.
+        await Pair.RunTicksSync(120);
 
         await server.WaitAssertion(() =>
         {
