@@ -132,7 +132,7 @@ public sealed class SurgeryTest : InteractionTest
             // the summed severity rather than an exact wound count.
             var wounds = _wound.GetWoundableWounds(head);
             Assert.That(wounds.Count, Is.GreaterThanOrEqualTo(1), "Expected at least 1 wound");
-            Assert.That(wounds.Sum(w => w.Comp.WoundSeverityPoint), Is.EqualTo(amount), "Wound severities do not add up to the applied damage");
+            Assert.That(SumSeverities(wounds), Is.EqualTo(amount), "Wound severities do not add up to the applied damage");
             var wound = wounds[0];
 
             // regular healing sources must heal the wounds
@@ -146,7 +146,7 @@ public sealed class SurgeryTest : InteractionTest
 
             wounds = _wound.GetWoundableWounds(head);
             Assert.That(wounds.Count, Is.GreaterThanOrEqualTo(1), "Expected at least 1 wound");
-            Assert.That(wounds.Sum(w => w.Comp.WoundSeverityPoint), Is.EqualTo(amount), "Wound severities do not add up to the applied damage");
+            Assert.That(SumSeverities(wounds), Is.EqualTo(amount), "Wound severities do not add up to the applied damage");
 
             // direct wound healing must heal the wounds
             Assert.That(_wound.TryHealWoundsOnOwner(subject, damage), "It should have healed the wounds");
@@ -159,6 +159,14 @@ public sealed class SurgeryTest : InteractionTest
 
             SDel(subject);
         });
+    }
+
+private static FixedPoint2 SumSeverities(IEnumerable<Entity<WoundComponent>> wounds)
+    {
+        var total = FixedPoint2.Zero;
+        foreach (var w in wounds)
+            total += w.Comp.WoundSeverityPoint;
+        return total;
     }
 
     private void AssertHealed(Entity<WoundComponent> wound)
