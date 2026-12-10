@@ -148,10 +148,14 @@ public sealed class SurgeryTest : InteractionTest
             // far below the applied damage, but a wound is only deleted at exactly
             // zero severity, so residue wounds survive this phase. Assert the
             // collapse, then clear residue via the direct healing API so the
-            // direct-heal phase below starts from a known state.
+            // direct-heal phase below starts from a known state. A zero-severity
+            // wound is only deleted once healing-blocking traumas on it are gone,
+            // and the damage roll can add one intermittently.
             Assert.That(SumSeverities(wounds).Float(), Is.LessThan(amount.Float() / 4),
                 "Wounds did not collapse after regular healing");
             _wound.TryHealWounds(head, FixedPoint2.New(1000), out _);
+            foreach (var type in TraumaSystem.TraumasBlockingHealing)
+                _trauma.RemoveTraumas(head, type);
             foreach (var healed in wounds)
                 AssertHealed(healed);
 
@@ -164,6 +168,10 @@ public sealed class SurgeryTest : InteractionTest
 
             // direct wound healing must heal the wounds
             Assert.That(_wound.TryHealWoundsOnOwner(subject, damage), "It should have healed the wounds");
+            // As in phase 1, a fully healed wound is only deleted once any
+            // healing-blocking trauma on it is removed.
+            foreach (var type in TraumaSystem.TraumasBlockingHealing)
+                _trauma.RemoveTraumas(head, type);
             foreach (var healed in wounds)
                 AssertHealed(healed);
 
