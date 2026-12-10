@@ -74,7 +74,22 @@ public sealed partial class ESSparksSystem : EntitySystem
         bool cooldown = true)
     {
         // track last spark time
-        var comp = EnsureComp<ESSparkCooldownComponent>(source);
+        // On the client this can run while predicted entities are being reset
+        // (DamageChangedEvent from ComponentHandleState). Adding the cooldown
+        // component there modifies NetComponents mid-enumeration and throws.
+        // The server owns the cooldown state, so on the client just spark
+        // without tracking when the component is not present yet.
+        if (!TryComp<ESSparkCooldownComponent>(source, out var comp))
+        {
+            if (_net.IsClient)
+            {
+                DoSparks(Transform(source).Coordinates, number, sparksPrototype, user, source, tileFireChance);
+                return;
+            }
+
+            comp = EnsureComp<ESSparkCooldownComponent>(source);
+        }
+
         if (cooldown && _timing.CurTime - comp.LastSparkTime < comp.SparkDelay)
             return;
         comp.LastSparkTime = _timing.CurTime;

@@ -54,6 +54,22 @@ public sealed partial class BloodCultRiftSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<FinalSummoningRuneComponent, TryInvokeCultRuneEvent>(OnFinalRuneInvoked);
+        SubscribeLocalEvent<BloodCultRiftComponent, ComponentShutdown>(OnRiftShutdown);
+    }
+
+    /// <summary>
+    ///     The brood belongs to the rift: if it is removed, its guardians go with it so nothing
+    ///     it spawned is left behind.
+    /// </summary>
+    private void OnRiftShutdown(EntityUid uid, BloodCultRiftComponent rift, ComponentShutdown args)
+    {
+        foreach (var guardian in rift.Guardians)
+        {
+            if (!TerminatingOrDeleted(guardian))
+                QueueDel(guardian);
+        }
+
+        rift.Guardians.Clear();
     }
 
     public override void Update(float frameTime)

@@ -61,6 +61,9 @@
 # vidro, e repor exige trabalho de química de verdade.
 - type: reaction
   id: WhiskeyEuforico
+  # Acima do SpaceDrugs (mesmos Mercury/Sugar/Lithium, sem Ethanol): com Ethanol
+  # presente, esta receita consome os quatro e nao sobra reagente no beaker.
+  priority: 1
   reactants:
     Mercury:
       amount: 1

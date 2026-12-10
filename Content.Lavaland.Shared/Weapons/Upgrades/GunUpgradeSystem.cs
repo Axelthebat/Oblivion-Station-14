@@ -17,7 +17,6 @@ using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Weapons.Ranged.Systems;
 using Content.Trauma.Common.Weapons.Ranged;
 using Robust.Shared.Containers;
-using Robust.Shared.Serialization.Manager;
 using Robust.Shared.Timing;
 
 namespace Content.Lavaland.Shared.Weapons.Upgrades;
@@ -30,8 +29,6 @@ public sealed partial class GunUpgradeSystem : EntitySystem
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedEntityEffectsSystem _effects = default!;
     [Dependency] private SharedGunSystem _gun = default!;
-    [Dependency] private ItemSlotsSystem _itemSlots = default!;
-    [Dependency] private ISerializationManager _serialization = default!;
     [Dependency] private EntityQuery<GunUpgradeComponent> _upgradeQuery = default!;
 
     private HashSet<Entity<GunUpgradeComponent>> _upgrades = new();
@@ -43,8 +40,10 @@ public sealed partial class GunUpgradeSystem : EntitySystem
 
         SubscribeLocalEvent<UpgradeableWeaponComponent, EntInsertedIntoContainerMessage>(OnUpgradeInserted);
         SubscribeLocalEvent<UpgradeableWeaponComponent, ItemSlotInsertAttemptEvent>(OnItemSlotInsertAttemptEvent);
-        SubscribeLocalEvent<WeaponTrophySlotComponent, ComponentInit>(OnTrophySlotsInit);
-        SubscribeLocalEvent<WeaponTrophySlotComponent, ComponentRemove>(OnTrophySlotsRemoved);
+        // Trophy slots are declared statically in the weapon prototypes
+        // (trophy_slot_1..8 containers + item slots), so nothing is created
+        // on ComponentInit anymore. Slots added at runtime would modify the
+        // entity on spawn and break map saving (PrototypeSaveTest).
         SubscribeLocalEvent<WeaponTrophySlotComponent, ItemSlotInsertAttemptEvent>(OnTrophySlotInsertAttempt);
         SubscribeLocalEvent<UpgradeableWeaponComponent, ExaminedEvent>(OnExamine);
 
@@ -230,25 +229,6 @@ public sealed partial class GunUpgradeSystem : EntitySystem
 
         if (usedCapacity + insertedTrophy.CapacityCost > ent.Comp.MaxTrophyCapacity)
             args.Cancelled = true;
-    }
-
-    private void OnTrophySlotsInit(Entity<WeaponTrophySlotComponent> ent, ref ComponentInit args)
-    {
-        ent.Comp.RuntimeSlots.Clear();
-        for (var i = 1; i <= ent.Comp.SlotCount; i++)
-        {
-            var slot = _serialization.CreateCopy(ent.Comp.Slot, notNullableOverride: true);
-            ent.Comp.RuntimeSlots.Add(slot);
-            _itemSlots.AddItemSlot(ent.Owner, $"{ent.Comp.SlotPrefix}{i}", slot);
-        }
-    }
-
-    private void OnTrophySlotsRemoved(Entity<WeaponTrophySlotComponent> ent, ref ComponentRemove args)
-    {
-        foreach (var slot in ent.Comp.RuntimeSlots)
-            _itemSlots.RemoveItemSlot(ent.Owner, slot);
-
-        ent.Comp.RuntimeSlots.Clear();
     }
 
     /// <summary>

@@ -7,6 +7,8 @@
   name: DWAINE terminal
   description: A server-driven terminal chassis awaiting a mainframe connection.
   components:
+  - type: Computer
+    board: WhiskeyDwaineTerminalCircuitboard
   - type: DwaineComputerHardware
     kind: Terminal
   - type: DwaineHardwareRuntime
@@ -46,6 +48,8 @@
   name: DWAINE mainframe
   description: A high-capacity computer chassis for terminal sessions.
   components:
+  - type: Computer
+    board: WhiskeyDwaineMainframeCircuitboard
   - type: DwaineComputerHardware
     kind: Mainframe
   - type: DwaineHardwareRuntime
@@ -206,6 +210,8 @@
   name: DWAINE network printer
   description: A capability-gated network printer for bounded text documents.
   components:
+  - type: Computer
+    board: WhiskeyDwaineNetworkPrinterCircuitboard
   - type: DwainePrinter
     maxDocumentCharacters: 4096
   - type: DwaineNetworkConnector
