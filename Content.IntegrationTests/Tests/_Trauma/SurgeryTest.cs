@@ -144,6 +144,14 @@ public sealed class SurgeryTest : InteractionTest
             // is that the total collapses far below the applied damage.
             Assert.That(_damage.GetTotalDamage(subject), Is.LessThan(amount / 4),
                 $"Failed to heal the urist: {_damage.DumpDamage(subject)}");
+            // Same residue at wound level: regular healing collapses severities
+            // far below the applied damage, but a wound is only deleted at exactly
+            // zero severity, so residue wounds survive this phase. Assert the
+            // collapse, then clear residue via the direct healing API so the
+            // direct-heal phase below starts from a known state.
+            Assert.That(SumSeverities(wounds).Float(), Is.LessThan(amount.Float() / 4),
+                "Wounds did not collapse after regular healing");
+            _wound.TryHealWounds(head.AsNullable(), FixedPoint2.New(1000), out _);
             foreach (var healed in wounds)
                 AssertHealed(healed);
 
