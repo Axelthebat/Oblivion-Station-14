@@ -271,7 +271,7 @@ public abstract partial class ESSharedObjectiveSystem : EntitySystem
     [PublicAPI]
     public bool CanAddObjective(EntProtoId protoId, Entity<ESObjectiveHolderComponent?> holder)
     {
-        var objectiveUid = EntityManager.PredictedSpawn(protoId, MapCoordinates.Nullspace);
+        var objectiveUid = PredictedSpawn(protoId, MapCoordinates.Nullspace);
         var objectiveComp = Comp<ESObjectiveComponent>(objectiveUid);
         var objectiveEnt = (objectiveUid, objectiveComp);
 
@@ -329,7 +329,7 @@ public abstract partial class ESSharedObjectiveSystem : EntitySystem
         if (!Resolve(ent, ref ent.Comp))
             return false;
 
-        var objectiveUid = EntityManager.PredictedSpawn(protoId, MapCoordinates.Nullspace);
+        var objectiveUid = PredictedSpawn(protoId, MapCoordinates.Nullspace);
         var objectiveComp = Comp<ESObjectiveComponent>(objectiveUid);
         objective = (objectiveUid, objectiveComp);
 
