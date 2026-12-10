@@ -23,11 +23,13 @@ A correção existe a partir de 3.2.0 (linha 3.x) ou 4.1.2 (linha 4.x). Verifica
 
 Decisão do mantenedor (2026-12-09): o projeto é open source e não será adquirida licença Six Labors. Portanto permanece a 3.1.12 do engine, com os advisories suprimidos explicitamente em `Directory.Packages.props` (`NuGetAuditSuppress`).
 
+Nota sobre a alternativa gratuita: a Six Labors oferece chaves **Community** gratuitas para projetos open source (assembly-scoped, aplicáveis em `licensing.sixlabors.com`). Mesmo gratuitas, o mantenedor optou por não solicitá-las: uma chave comitada no repositório fica vinculada a este fork e à sua linhagem inteira de assemblies, e preferimos não acoplar o projeto a um programa de licenciamento externo. A decisão pode ser revista se o upstream SS14 migrar para 3.2.0+/4.1.2+.
+
 ### Avaliação de risco
 
 - Uso no repositório: processamento de imagens locais e confiáveis (RSI/PNG do próprio conteúdo, screenshots, geração de parallax em `Content.Client`, `Content.MapRenderer` e `Content.Goobstation.Shared`).
-- Não há processamento de imagens recebidas de rede ou de usuários finais nesses caminhos.
-- O upstream SS14 mantém a mesma versão e justifica que os caminhos vulneráveis são inacessíveis pelo sandbox do engine, além de já suprimir um dos advisories.
+- Não há processamento de imagens recebidas de rede ou de usuários finais nesses caminhos. O job `test-map-render` decodifica assets do próprio repositório em PRs contra `master` — ou seja, a supressão também cobre esse caminho pré-merge, mas os inputs continuam sendo assets versionados e revisados no repositório, não dados de terceiros em runtime.
+- O upstream SS14 mantém a mesma versão (3.1.12) com a mesma justificativa de escopo de uso; o sandbox do engine **não** torna os caminhos de decodificação inacessíveis (a whitelist permite `Image.Load`), então a base real deste risco aceito é somente o escopo de inputs acima.
 
 ### Critérios de revisão
 
