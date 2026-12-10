@@ -915,7 +915,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
                 foreach (var shakeTarget in targets)
                     _screenshake.Screenshake(shakeTarget, targetShake, null);
 
-                DoDamageEffect(targets, user, Transform(targets[0]));
+                DoDamageEffect(targets, user, Transform(targets.First()));
                 ResetUndamagedSwingsCount((meleeUid, component));
             }
             else

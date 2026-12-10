@@ -317,7 +317,7 @@ public abstract partial class SharedPlayingCardSystem : EntitySystem
         if (args.Handled || !args.CanReach)
             return;
 
-        if (!_useDelay.TryResetDelay(ent, checkDelayed: true))
+        if (!_useDelay.TryResetDelay(ent.Owner, checkDelayed: true))
             return;
 
         if (args.Target != null && (HasComp<PlayingCardComponent>(args.Target) || HasComp<PlayingCardHandComponent>(args.Target)))

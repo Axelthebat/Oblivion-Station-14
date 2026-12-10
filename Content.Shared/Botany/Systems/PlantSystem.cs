@@ -133,7 +133,7 @@ public sealed partial class PlantSystem : EntitySystem
         // <Whiskey> - a detached plant still needs to mutate and die normally.
         if (TryGetTray(ent.Owner, out var trayEnt))
         {
-            var plantGrow = new PlantGrowEvent(GetNetEntity(trayEnt.Owner));
+            var plantGrow = new PlantGrowEvent(trayEnt.Owner);
             RaiseLocalEvent(ent.Owner, ref plantGrow);
         }
         // </Whiskey>

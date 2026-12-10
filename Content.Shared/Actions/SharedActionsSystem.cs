@@ -428,11 +428,7 @@ public abstract partial class SharedActionsSystem : EntitySystem
 
         if (!ValidateWorldTarget(user, target, ent))
         {
-            // <Trauma>
-            var evCheck = new CheckWorldInstantActionEvent(user, provider);
-            RaiseLocalEvent(ent, ref evCheck);
-            args.Invalid |= !evCheck.Fallback;
-            // </Trauma>
+            args.Invalid = true;
             return;
         }
 

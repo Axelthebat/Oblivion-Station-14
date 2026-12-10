@@ -151,7 +151,7 @@ public sealed partial class ShadekinSystem
             bool onStation = false;
             foreach (var station in _station.GetStations()) // Lets make sure the Portal **IS ON STATION!**
             {
-                if (_station.GetLargestGrid(station) is not { } grid)
+                if (_station.GetLargestGrid(station.AsNullable()) is not { } grid)
                     continue;
 
                 if (Transform(ent).GridUid != grid)
