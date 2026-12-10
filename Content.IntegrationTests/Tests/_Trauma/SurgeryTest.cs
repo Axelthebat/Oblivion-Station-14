@@ -144,6 +144,18 @@ public sealed class SurgeryTest : InteractionTest
             // is that the total collapses far below the applied damage.
             Assert.That(_damage.GetTotalDamage(subject), Is.LessThan(amount / 4),
                 $"Failed to heal the urist: {_damage.DumpDamage(subject)}");
+            // Same residue at wound level: regular healing collapses severities
+            // far below the applied damage, but a wound is only deleted at exactly
+            // zero severity, so residue wounds survive this phase. Assert the
+            // collapse, then clear residue via the direct healing API so the
+            // direct-heal phase below starts from a known state. A zero-severity
+            // wound is only deleted once healing-blocking traumas on it are gone,
+            // and the damage roll can add one intermittently.
+            Assert.That(SumSeverities(wounds).Float(), Is.LessThan(amount.Float() / 4),
+                "Wounds did not collapse after regular healing");
+            _wound.TryHealWounds(head, FixedPoint2.New(1000), out _);
+            foreach (var type in TraumaSystem.TraumasBlockingHealing)
+                _trauma.RemoveTraumas(head, type);
             foreach (var healed in wounds)
                 AssertHealed(healed);
 
@@ -156,6 +168,22 @@ public sealed class SurgeryTest : InteractionTest
 
             // direct wound healing must heal the wounds
             Assert.That(_wound.TryHealWoundsOnOwner(subject, damage), "It should have healed the wounds");
+            // The owner heal must fully heal the Heat wounds it matches; check
+            // that before the cleanup below can mask a partial Heat heal.
+            // (Severity only: blockers defer deletion, not healing.)
+            foreach (var heatWound in wounds)
+            {
+                if (heatWound.Comp.DamageType == "Heat")
+                    Assert.That(heatWound.Comp.WoundSeverityPoint, Is.EqualTo(FixedPoint2.Zero), "Heat wound was not fully healed by TryHealWoundsOnOwner");
+            }
+            // The applied Heat can convert into wounds of other damage types,
+            // which a Heat-only specifier cannot heal. Clear every remaining
+            // wound on the head (as in phase 1) before asserting.
+            _wound.TryHealWounds(head, FixedPoint2.New(1000), out _);
+            // As in phase 1, a fully healed wound is only deleted once any
+            // healing-blocking trauma on it is removed.
+            foreach (var type in TraumaSystem.TraumasBlockingHealing)
+                _trauma.RemoveTraumas(head, type);
             foreach (var healed in wounds)
                 AssertHealed(healed);
 

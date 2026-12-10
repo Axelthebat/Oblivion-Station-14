@@ -1,4 +1,4 @@
-"""Serviço de tradução do Whiskey. Roda na vodka, o jogo consulta por HTTP.
+"""Serviço de tradução do Oblivion. Roda na vodka, o jogo consulta por HTTP.
 
 Não existe modelo direto entre português e russo, então esses pares passam pelo
 inglês no meio. Custa duas traduções em vez de uma, e medindo pelo HTTP, que é

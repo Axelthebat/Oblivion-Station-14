@@ -7,8 +7,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Whiskey Station - branded server currency
-server-currency-name-singular= Moeda de uísque
-server-currency-name-plural= Moedas de uísque
+server-currency-name-singular= Moeda Oblivion
+server-currency-name-plural= Moedas Oblivion
 
 ## Commands
 
