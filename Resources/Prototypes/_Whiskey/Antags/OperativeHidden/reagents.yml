@@ -35,7 +35,7 @@
   reactants:
     Johntonite:
       amount: 10
-    Triclor:
+    ChlorineTrifluoride:
       amount: 6
     ProcenylLazide:
       amount: 5

@@ -1,8 +1,5 @@
 
 
-    As a cultist, you have an abundance of cult magics at your disposal, something for all situations.
-    You must work with your brethren to summon an avatar of your eldritch goddess!
-    Sacrifice your marked target and tear the veil to summon Nar'Sie. Stealth is your greatest ally.
 
 blood-cult-role-briefing-short = Use the Commune action to reach your brethren anywhere on the station.
     Study the veil to see the cult's standing, your objectives and where the veil runs thin.

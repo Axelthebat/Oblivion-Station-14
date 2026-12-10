@@ -89,7 +89,7 @@
     baseWalkSpeed: 1
     baseSprintSpeed: 1
   - type: BatteryAmmoProvider
-    proto: BulletFlock
+    proto: BulletTaser
     fireCost: 50
   - type: BatterySelfRecharger
     autoRechargeRate: 50
@@ -103,7 +103,7 @@
     selectedMode: SemiAuto
     availableModes:
     - SemiAuto
-    soundGunshot: /Audio/_Goobstation/Weapons/Guns/Gunshots/TaserGoon.ogg
+    soundGunshot: /Audio/Weapons/Guns/Gunshots/taser.ogg
   - type: Destructible
     thresholds:
     - trigger:

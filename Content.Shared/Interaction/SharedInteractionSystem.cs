@@ -113,7 +113,7 @@ namespace Content.Shared.Interaction
         private static readonly ProtoId<TagPrototype> BypassInteractionRangeChecksTag = "BypassInteractionRangeChecks";
 
         // WhiteDream - Blood Cult
-        private static readonly ProtoId<TagPrototype> BloodRitesAuraTag = "BloodRitesAura";
+        private static readonly ProtoId<TagPrototype> BloodRitesAuraTag = "WhiteDreamBloodRitesAura";
         [Dependency] private EntityQuery<BloodCultistComponent> _bloodCultistQuery = default!;
 
         public delegate bool Ignored(EntityUid entity);

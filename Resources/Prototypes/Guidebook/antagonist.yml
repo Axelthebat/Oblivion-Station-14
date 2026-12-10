@@ -3,7 +3,7 @@
   name: guide-entry-antagonists
   text: "/ServerInfo/Guidebook/Antagonist/Antagonists.xml"
   children:
-  - BloodCult # WhiteDream - Blood Cult
+  - WhiteDreamBloodCult # WhiteDream - Blood Cult
   - Changelings
   - NuclearOperatives
   - Revolutionaries

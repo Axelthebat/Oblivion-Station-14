@@ -705,7 +705,6 @@
     heldPrefix: bones
   - type: Tag # imp
     tags:
-    - DroneUsable
     - RawMaterial
     - KodeEdible
 
