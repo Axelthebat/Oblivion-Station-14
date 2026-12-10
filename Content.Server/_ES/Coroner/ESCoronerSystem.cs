@@ -20,7 +20,7 @@ public sealed partial class ESCoronerSystem : ESSharedCoronerSystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private IRobustRandom _random = default!;
-    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private ServerGameTicker _gameTicker = default!;
     [Dependency] private MindSystem _mind = default!;
     [Dependency] private HumanoidProfileSystem _humanoidProfile = default!;
 

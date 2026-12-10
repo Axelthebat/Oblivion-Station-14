@@ -38,6 +38,9 @@ using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.WhiteDream.BloodCult;
 using Content.Shared.WhiteDream.BloodCult.Components;
 using Content.Shared.WhiteDream.BloodCult.BloodCultist;
+using Content.Shared.Roles;
+using Content.Shared.GameTicking;
+using Content.Shared.GameTicking.Rules;
 using Content.Shared.WhiteDream.BloodCult.Items;
 using Robust.Server.Containers;
 using Robust.Server.GameObjects;
@@ -54,7 +57,7 @@ public sealed partial class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleCo
     [Dependency] private ActionsSystem _actions = default!;
     [Dependency] private AntagSelectionSystem _antagSelection = default!;
     [Dependency] private BloodSpearSystem _bloodSpear = default!;
-    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private ServerGameTicker _gameTicker = default!;
     [Dependency] private GibbingSystem _gibbing = default!;
     [Dependency] private HumanoidProfileSystem _humanoid = default!; // Trauma
     [Dependency] private ContainerSystem _container = default!;

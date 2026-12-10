@@ -18,6 +18,7 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
 using Robust.Server.Audio;
 using Robust.Shared.Timing;
+using Content.Shared.GameTicking.Rules;
 
 namespace Content.Server._ES.Armory;
 

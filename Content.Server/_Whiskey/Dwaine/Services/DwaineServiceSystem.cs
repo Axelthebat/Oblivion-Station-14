@@ -46,8 +46,8 @@ public sealed partial class DwaineServiceSystem : EntitySystem
     [Dependency] private DwaineIdentitySystem _identities = default!;
     [Dependency] private DwaineKernelSystem _kernel = default!;
     [Dependency] private DwaineProcessSystem _processes = default!;
-    [Dependency] private StationSystem _stations = default!;
-    [Dependency] private StationJobsSystem _stationJobs = default!;
+    [Dependency] private ServerStationSystem _stations = default!;
+    [Dependency] private ServerStationJobsSystem _stationJobs = default!;
     [Dependency] private StationRecordsSystem _stationRecords = default!;
     [Dependency] private IGameTiming _timing = default!;
 

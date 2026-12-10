@@ -20,6 +20,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Toolshed;
+using Content.Shared.GameTicking.Rules;
 
 namespace Content.Server._ES.WarpDrive;
 
@@ -31,7 +32,7 @@ public sealed partial class ESWarpDriveSystem : GameRuleSystem<ESWarpDriveGameRu
 {
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ESAnnouncementSystem _chat = default!;
-    [Dependency] private GameTicker _ticker = default!;
+    [Dependency] private ServerGameTicker _ticker = default!;
     [Dependency] private EntityTableSystem _table = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private ESObjectiveSystem _objective = default!;

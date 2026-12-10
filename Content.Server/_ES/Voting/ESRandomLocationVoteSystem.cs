@@ -12,7 +12,7 @@ public sealed partial class ESRandomLocationVoteSystem : EntitySystem
 {
     [Dependency] private NavMapSystem _navMap = default!;
     [Dependency] private ESSpawnRegionSystem _spawnRegion = default!;
-    [Dependency] private StationSystem _station = default!;
+    [Dependency] private ServerStationSystem _station = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
 
     /// <inheritdoc/>

@@ -25,6 +25,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
+using Content.Shared.GameTicking.Rules;
 
 namespace Content.Server._ES.Radstorm;
 
@@ -38,7 +39,7 @@ public sealed partial class ESRadstormRoundEndRuleSystem : GameRuleSystem<ESRads
     [Dependency] private DeviceNetworkSystem _devicenet = default!;
     [Dependency] private ESAnnouncementSystem _chat = default!;
     [Dependency] private DamageableSystem _damage = default!;
-    [Dependency] private GameTicker _ticker = default!;
+    [Dependency] private ServerGameTicker _ticker = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private RoundEndSystem _roundEnd = default!;
     [Dependency] private PointLightSystem _pointlight = default!;

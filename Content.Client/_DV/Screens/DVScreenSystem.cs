@@ -1,4 +1,4 @@
-using Content.Client.GameTicking.Managers;
+using Content.Client.GameTicking;
 using Content.Shared._DV.Screens;
 using Robust.Shared.Timing;
 

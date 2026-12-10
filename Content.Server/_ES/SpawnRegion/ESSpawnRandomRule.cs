@@ -2,6 +2,7 @@ using Content.Server._ES.SpawnRegion.Components;
 using Content.Server.GameTicking.Rules;
 using Content.Shared.EntityTable;
 using Content.Shared.GameTicking.Components;
+using Content.Shared.GameTicking.Rules;
 
 namespace Content.Server._ES.SpawnRegion;
 

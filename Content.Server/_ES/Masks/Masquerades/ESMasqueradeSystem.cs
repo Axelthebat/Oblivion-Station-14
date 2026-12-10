@@ -17,6 +17,7 @@ using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
+using Content.Shared.GameTicking.Rules;
 
 namespace Content.Server._ES.Masks.Masquerades;
 

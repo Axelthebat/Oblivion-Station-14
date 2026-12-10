@@ -21,7 +21,7 @@ public sealed partial class ESWarpDriveSystem
     [Dependency] private LinkedEntitySystem _linked = default!;
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private ESSharedSpawnRegionSystem _spawnRegion = default!;
-    [Dependency] private StationSystem _station = default!;
+    [Dependency] private ServerStationSystem _station = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
 

@@ -19,7 +19,7 @@ public sealed partial class ESAnnouncementSystem : ESSharedAnnouncementSystem
 {
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private ESEntityTimerSystem _timer = default!;
-    [Dependency] private GameTicker _ticker = default!;
+    [Dependency] private ServerGameTicker _ticker = default!;
     [Dependency] private IAdminLogManager _adminLogger = default!;
     [Dependency] private IChatManager _chatManager = default!;
     [Dependency] private IGameTiming _timing = default!;

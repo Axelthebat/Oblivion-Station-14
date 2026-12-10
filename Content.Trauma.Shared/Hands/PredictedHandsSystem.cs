@@ -155,7 +155,7 @@ public sealed partial class PredictedHandsSystem : EntitySystem
             return true;
 
         // <Trauma>
-        var beforeThrownEv = new BeforeGettingThrownEvent(player);
+        var beforeThrownEv = new Content.Trauma.Common.Hands.BeforeGettingThrownEvent(player);
         RaiseLocalEvent(throwEnt.Value, ref beforeThrownEv);
         if (beforeThrownEv.Cancelled)
             return true;
@@ -180,7 +180,7 @@ public sealed partial class PredictedHandsSystem : EntitySystem
             return true;
 
         // <WhiteDream> - Blood Cult
-        var itemEv = new BeforeGettingThrownEvent(ev.ItemUid, ev.Direction, ev.ThrowSpeed, ev.PlayerUid);
+        var itemEv = new Content.Shared.Throwing.BeforeGettingThrownEvent(ev.ItemUid, ev.Direction, ev.ThrowSpeed, ev.PlayerUid);
         RaiseLocalEvent(ev.ItemUid, ref itemEv);
 
         if (itemEv.Cancelled)

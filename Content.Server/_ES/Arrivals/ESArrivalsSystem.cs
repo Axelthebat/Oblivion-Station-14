@@ -34,6 +34,7 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Content.Shared.Station.Systems;
 
 namespace Content.Server._ES.Arrivals;
 
@@ -44,12 +45,12 @@ public sealed partial class ESArrivalsSystem : EntitySystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ContainerSystem _container = default!;
     [Dependency] private DeviceNetworkSystem _deviceNetwork = default!;
-    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private ServerGameTicker _gameTicker = default!;
     [Dependency] private SatiationSystem _satiation = default!;
     [Dependency] private MapSystem _map = default!;
     [Dependency] private MapLoaderSystem _mapLoader = default!;
     [Dependency] private ShuttleSystem _shuttle = default!;
-    [Dependency] private StationSystem _station = default!;
+    [Dependency] private ServerStationSystem _station = default!;
     [Dependency] private StationSpawningSystem _stationSpawning = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
 

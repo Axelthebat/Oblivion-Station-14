@@ -13,7 +13,7 @@ namespace Content.Server._Starlight.Shadekin;
 /// </summary>
 public sealed partial class GarantirEscuridaoSystem : EntitySystem
 {
-    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private ServerGameTicker _gameTicker = default!;
 
     public override void Initialize()
     {
