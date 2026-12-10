@@ -1,6 +1,6 @@
-# Como contribuir com a Whiskey Station
+# Como contribuir com a Oblivion Station 14
 
-Este documento vale para a Whiskey. O [`CONTRIBUTING.md`](CONTRIBUTING.md) em inglês veio do Trauma e continua servindo como referência técnica detalhada, mas quando os dois discordarem, vale este.
+Este documento vale para a Oblivion Station 14. O [`CONTRIBUTING.md`](CONTRIBUTING.md) em inglês veio do Trauma e continua servindo como referência técnica detalhada, mas quando os dois discordarem, vale este.
 
 Se você é Maintainer, leia também o [Regulamento de Maintainers](REGULAMENTO-MAINTAINERS.md), que trata de responsabilidade, revisão e uso de permissão.
 
@@ -26,7 +26,7 @@ Se a tua entrega tem um sistema novo e o conteúdo que usa ele, mande em duas PR
 
 ## Onde colocar arquivo
 
-Conteúdo novo da Whiskey vai em pasta própria, `_Whiskey`. Conteúdo de outra origem vai na pasta daquela origem.
+Conteúdo novo da Oblivion vai em pasta própria, `_Whiskey` (nome histórico mantido por compatibilidade). Conteúdo de outra origem vai na pasta daquela origem.
 
 Quando precisar mexer em arquivo herdado, marque a alteração:
 

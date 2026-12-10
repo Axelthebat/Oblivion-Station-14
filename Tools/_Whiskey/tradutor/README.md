@@ -51,7 +51,7 @@ Como serviço, para subir sozinho depois de reiniciar:
 
 ```ini
 [Unit]
-Description=Serviço de tradução do Whiskey
+Description=Serviço de tradução do Oblivion
 After=network.target
 
 [Service]

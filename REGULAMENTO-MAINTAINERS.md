@@ -1,6 +1,6 @@
 # Regulamento de Maintainers
 
-Documento interno de responsabilidades, revisão, engenharia, conteúdo e manutenção da Whiskey Station 14.
+Documento interno de responsabilidades, revisão, engenharia, conteúdo e manutenção da Oblivion Station 14.
 
 Aplica-se a Maintainers, ao Lead Maintainer e a qualquer pessoa com permissão elevada no repositório. A leitura é obrigatória.
 
@@ -8,7 +8,7 @@ Para quem contribui sem ser Maintainer, veja [CONTRIBUTING.pt-BR.md](CONTRIBUTIN
 
 ## 1. Princípios gerais
 
-Ser Maintainer significa possuir responsabilidade sobre a qualidade, estabilidade, organização e direção da Whiskey Station 14.
+Ser Maintainer significa possuir responsabilidade sobre a qualidade, estabilidade, organização e direção da Oblivion Station 14.
 
 Permissão de escrita não significa liberdade irrestrita. O acesso ao repositório existe para permitir que o Maintainer cumpra suas funções.
 

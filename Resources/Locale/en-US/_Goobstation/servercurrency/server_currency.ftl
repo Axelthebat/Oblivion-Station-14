@@ -7,8 +7,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Whiskey Station - branded server currency
-server-currency-name-singular = Whiskey Coin
-server-currency-name-plural = Whiskey Coins
+server-currency-name-singular = Oblivion Coin
+server-currency-name-plural = Oblivion Coins
 
 ## Commands
 
