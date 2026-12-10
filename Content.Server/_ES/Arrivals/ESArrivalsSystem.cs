@@ -117,16 +117,16 @@ public sealed partial class ESArrivalsSystem : EntitySystem
         if (!TryComp<DeviceNetworkComponent>(ent, out var netComp))
             return;
 
-        var payload = new NetworkPayload
+        var payload = new DVScreenPayload
         {
-            [DVScreenPackets.Content] = DVScreenContent.EstimatedTimeOfArrival,
-            [ShuttleTimerMasks.ShuttleMap] = Transform(ent).MapUid,
-            [ShuttleTimerMasks.SourceMap] = args.FromMapUid,
-            [ShuttleTimerMasks.ShuttleTime] = TimeSpan.FromSeconds(_flightTime),
-            [ShuttleTimerMasks.SourceTime] = TimeSpan.FromSeconds(_flightTime),
+            Content = DVScreenContent.EstimatedTimeOfArrival,
+            ShuttleMap = Transform(ent).MapUid,
+            SourceMap = args.FromMapUid,
+            ShuttleTime = TimeSpan.FromSeconds(_flightTime),
+            SourceTime = TimeSpan.FromSeconds(_flightTime),
         };
 
-        _deviceNetwork.QueuePacket(ent, null, payload, netComp.TransmitFrequency);
+        _deviceNetwork.SendPacket(ent, null, ref payload, netComp.TransmitFrequency);
     }
 
     private void HandlePlayerSpawning(PlayerSpawningEvent ev)

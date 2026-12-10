@@ -217,14 +217,15 @@ public sealed partial class ESArmorySystem : GameRuleSystem<ESArmoryGameRuleComp
             return;
 
         (string?, string?) text = (Loc.GetString("es-armory-screen-line-1"), null);
-        var payload = new NetworkPayload
+        var payload = new DVScreenPayload
         {
-            [DVScreenPackets.Content] = DVScreenContent.GenericTargetTime,
-            [DVScreenPackets.Text] = text,
-            [DVScreenPackets.Time] = component.ArmoryCooldownTime,
+            Content = DVScreenContent.GenericTargetTime,
+            Line1 = text.Item1,
+            Line2 = text.Item2,
+            Time = component.ArmoryCooldownTime,
         };
 
-        _devicenet.QueuePacket(ruleEnt, null, payload, netComp.TransmitFrequency);
+        _devicenet.SendPacket(ruleEnt, null, ref payload, netComp.TransmitFrequency);
     }
 
     private void ResetArmoryButtonUsers()

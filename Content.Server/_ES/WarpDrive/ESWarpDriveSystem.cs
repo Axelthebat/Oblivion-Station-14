@@ -239,13 +239,14 @@ public sealed partial class ESWarpDriveSystem : GameRuleSystem<ESWarpDriveGameRu
             prefix = "es-warp-drive-screen-charged";
 
         var text = (Loc.GetString($"{prefix}-line1"), Loc.GetString($"{prefix}-line2", ("charge", (int) (charge * 100))));
-        var payload = new NetworkPayload
+        var payload = new DVScreenPayload
         {
-            [DVScreenPackets.Text] = text,
-            [DVScreenPackets.Content] = DVScreenContent.Text,
+            Line1 = text.Item1,
+            Line2 = text.Item2,
+            Content = DVScreenContent.Text,
         };
 
-        _devicenet.QueuePacket(ent, null, payload, netComp.TransmitFrequency, device: netComp);
+        _devicenet.SendPacket(ent, null, ref payload, netComp.TransmitFrequency);
     }
 
     private void IncrementTeleportedEntitiesCount()

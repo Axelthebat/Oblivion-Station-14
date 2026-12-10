@@ -276,10 +276,11 @@ namespace Content.Server.Communications
             if (msg.Length > 20)
                 msg = msg.Substring(0, 20);
 
-            var payload = new NetworkPayload
+            var payload = new DVScreenPayload
             {
-                [DVScreenPackets.Text] = (Loc.GetString("comms-console-screen-status-line1"), msg),
-                [DVScreenPackets.Content] = DVScreenContent.Text,
+                Line1 = Loc.GetString("comms-console-screen-status-line1"),
+                Line2 = msg,
+                Content = DVScreenContent.Text,
             };
 
             _deviceNetworkSystem.SendPacket(uid, null, ref payload, net.TransmitFrequency);

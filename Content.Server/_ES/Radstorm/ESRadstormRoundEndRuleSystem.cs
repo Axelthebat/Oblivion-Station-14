@@ -217,14 +217,15 @@ public sealed partial class ESRadstormRoundEndRuleSystem : GameRuleSystem<ESRads
             return;
 
         (string?, string?) text = (Loc.GetString("es-radstorm-screen-line-1"), null);
-        var payload = new NetworkPayload
+        var payload = new DVScreenPayload
         {
-            [DVScreenPackets.Text] = text,
-            [DVScreenPackets.Content] = DVScreenContent.GenericTargetTime,
-            [DVScreenPackets.Time] = newTime,
+            Line1 = text.Item1,
+            Line2 = text.Item2,
+            Content = DVScreenContent.GenericTargetTime,
+            Time = newTime,
         };
 
-        _devicenet.QueuePacket(ent, null, payload, netComp.TransmitFrequency, device: netComp);
+        _devicenet.SendPacket(ent, null, ref payload, netComp.TransmitFrequency);
     }
 
     private float GetRadstormSpeedMultiplier()
