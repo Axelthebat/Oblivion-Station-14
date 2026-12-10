@@ -1,5 +1,5 @@
 ﻿- type: entity
-  id: CultPylon
+  id: WhiteDreamCultPylon
   parent: BaseStructure
   name: blood collector
   description: Collects blood through space-time to heal cultists.
@@ -19,7 +19,7 @@
         - TabletopMachineLayer
   - type: Sprite
     noRot: true
-    sprite: _Whiskey/BloodCult/Structures/bloodcollector.rsi
+    sprite: _Whiskey/WhiteDreamBloodCult/Structures/bloodcollector.rsi
     layers:
     - state: blood_collector
       map: [ "enum.PylonVisuals.BaseLayer" ]
@@ -83,5 +83,5 @@
           True: { visible: true }
           False: { visible: false }
   - type: Construction
-    graph: CultPylon
+    graph: WhiteDreamCultPylon
     node: pylon

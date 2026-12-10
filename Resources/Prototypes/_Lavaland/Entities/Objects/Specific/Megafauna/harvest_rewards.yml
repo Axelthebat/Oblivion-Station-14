@@ -300,8 +300,7 @@
     containers:
       toggleable-clothing: !type:Container {}
   - type: ToggleableClothing
-    clothingPrototypes:
-      head: ClothingHeadHelmetDragon
+    clothingPrototype: ClothingHeadHelmetDragon
   - type: Construction
     graph: DragonArmorConstructionGraph
     node: armor

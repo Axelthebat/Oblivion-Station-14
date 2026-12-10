@@ -1,11 +1,11 @@
 - type: entity
-  id: ConstructShell
+  id: WhiteDreamConstructShell
   name: construct shell
   description: empty construct shell
   parent: BaseItem
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/Entities/Items/construct_shell.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Items/construct_shell.rsi
     state: icon
   - type: ItemSlots
   - type: WhiteDreamConstructShell
@@ -13,7 +13,7 @@
       ejectOnBreak: true
       whitelist:
         components:
-        - SoulShard
+        - WhiteDreamSoulShard
   - type: UserInterface
     interfaces:
       enum.RadialSelectorUiKey.Key:
@@ -26,7 +26,7 @@
     skipChecks: true
 
 - type: entity
-  id: ConstructBase
+  id: WhiteDreamConstructBase
   abstract: true
   categories: [ HideSpawnMenu ]
   components:
@@ -46,7 +46,7 @@
       path: /Audio/Effects/hit_kick.ogg
   - type: Sprite
     drawdepth: Mobs
-    sprite: WhiteDream/BloodCult/mobs.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/mobs.rsi
     noRot: true
   - type: Clickable
   - type: InteractionOutline
@@ -120,8 +120,8 @@
   - type: Appearance
 
 - type: entity
-  id: ConstructJuggernaut
-  parent: ConstructBase
+  id: WhiteDreamConstructJuggernaut
+  parent: WhiteDreamConstructBase
   name: juggernaut
   description: A massive, armored construct built to spearhead attacks and soak up enemy fire.
   components:
@@ -164,8 +164,8 @@
           False: { visible: true }
 
 - type: entity
-  parent: ConstructBase
-  id: ConstructArtificer
+  parent: WhiteDreamConstructBase
+  id: WhiteDreamConstructArtificer
   name: artificer
   description: A bulbous construct dedicated to building and maintaining the Cult of Nar'Sie's armies.
   components:
@@ -212,8 +212,8 @@
   - type: Pullable
 
 - type: entity
-  parent: ConstructBase
-  id: ConstructWraith
+  parent: WhiteDreamConstructBase
+  id: WhiteDreamConstructWraith
   name: wraith
   description: A wicked, clawed shell constructed to assassinate enemies and sow chaos behind enemy lines.
   components:
@@ -230,7 +230,7 @@
   - type: WhiteDreamConstruct
     # It dissipates rather than breaks.
     shatterSound:
-      path: /Audio/WhiteDream/BloodCult/wraith_phase.ogg
+      path: /Audio/WhiteDream/WhiteDreamBloodCult/wraith_phase.ogg
     actions:
     - ActionPhaseShift
   - type: MovementIgnoreGravity
@@ -261,8 +261,8 @@
   - type: Pullable
 
 - type: entity
-  id: ConstructHarvester
-  parent: ConstructBase
+  id: WhiteDreamConstructHarvester
+  parent: WhiteDreamConstructBase
   name: harvester
   description: A long, thin construct built to herald Nar'Sie's rise. It'll be all over soon.
   components:
@@ -279,7 +279,7 @@
   - type: WhiteDreamConstruct
     # The herald falling is meant to be heard across the room.
     shatterSound:
-      path: /Audio/WhiteDream/BloodCult/resonator_blast.ogg
+      path: /Audio/WhiteDream/WhiteDreamBloodCult/resonator_blast.ogg
   - type: MovementSpeedModifier
     baseWalkSpeed: 5
     baseSprintSpeed: 5
@@ -295,17 +295,17 @@
 
 - type: entity
   id: ShadeCult
-  parent: ConstructBase # It's not technically a construct but it code wise? it is.
+  parent: WhiteDreamConstructBase # It's not technically a construct but it code wise? it is.
   name: shade
   description: A bound spirit.
   components:
   - type: Sprite
-    sprite: _Whiskey/BloodCult/Mobs/constructs.rsi # Whiskey
+    sprite: _Whiskey/WhiteDreamBloodCult/Mobs/constructs.rsi # Whiskey
     state: shade # Whiskey
   - type: WhiteDreamConstruct
     # A spirit doesn't shatter, it is pulled back through the veil.
     shatterSound:
-      path: /Audio/WhiteDream/BloodCult/veilout.ogg
+      path: /Audio/WhiteDream/WhiteDreamBloodCult/veilout.ogg
   - type: MobThresholds
     thresholds:
       0: Alive
@@ -323,8 +323,8 @@
     baseSprintSpeed: 5.5
 
 - type: entity
-  id: ConstructJuggernautHoly
-  parent: ConstructJuggernaut
+  id: WhiteDreamConstructJuggernautHoly
+  parent: WhiteDreamConstructJuggernaut
   name: purified juggernaut
   components:
   - type: Sprite
@@ -344,8 +344,8 @@
           False: { visible: true }
 
 - type: entity
-  id: ConstructArtificerHoly
-  parent: ConstructArtificer
+  id: WhiteDreamConstructArtificerHoly
+  parent: WhiteDreamConstructArtificer
   name: purified artificer
   description: A bulbous construct dedicated to building and maintaining the holy armies.
   components:
@@ -369,8 +369,8 @@
           False: { visible: true }
 
 - type: entity
-  id: ConstructWraithHoly
-  parent: ConstructWraith
+  id: WhiteDreamConstructWraithHoly
+  parent: WhiteDreamConstructWraith
   name: purified wraith
   components:
   - type: Sprite
@@ -395,5 +395,5 @@
   name: purified shade
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/mobs.rsi # Whiskey - the Funky RSI only replaces the cult shade.
+    sprite: WhiteDream/WhiteDreamBloodCult/mobs.rsi # Whiskey - the Funky RSI only replaces the cult shade.
     state: shade_holy

@@ -224,10 +224,10 @@ public sealed partial class BloodCultRiftComponent : Component
     ///     What the offered cultists come back as. Nar'Sie's heralds, not soulstones.
     /// </summary>
     [DataField]
-    public EntProtoId HarvesterProto = "ConstructHarvester";
+    public EntProtoId HarvesterProto = "WhiteDreamConstructHarvester";
 
     [DataField]
-    public EntProtoId SoulShardProto = "SoulShard";
+    public EntProtoId SoulShardProto = "WhiteDreamSoulShard";
 
     [DataField]
     public EntProtoId SoulShardGhostProto = "SoulShardGhost";

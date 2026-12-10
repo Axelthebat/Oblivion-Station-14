@@ -1,11 +1,11 @@
 ﻿- type: entity
   parent: BaseObjective
-  id: KillTargetCultObjective
+  id: WhiteDreamKillTargetCultObjective
   description: This fool person should be sacrificed in the glory of our Goddess.
   categories: [ HideSpawnMenu ]
   components:
   - type: Objective
-    issuer: BloodCult
+    issuer: WhiteDreamBloodCult
     unique: true
     difficulty: 3
     icon:
@@ -23,10 +23,10 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Objective
-    issuer: BloodCult
+    issuer: WhiteDreamBloodCult
     unique: true
     difficulty: 5
     icon:
-      sprite: WhiteDream/BloodCult/actions.rsi
+      sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
       state: veiling
   - type: SummonNarsieObjective

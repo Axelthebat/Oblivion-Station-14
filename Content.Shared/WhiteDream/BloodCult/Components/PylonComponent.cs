@@ -38,10 +38,10 @@ public sealed partial class PylonComponent : Component
     public float HealingCooldown = 20;
 
     [DataField]
-    public string CultTile = "CultFloor";
+    public string CultTile = "WhiteDreamCultFloor";
 
     [DataField]
-    public EntProtoId TileCorruptEffect = "CultTileSpawnEffect";
+    public EntProtoId TileCorruptEffect = "WhiteDreamCultTileSpawnEffect";
 
     [DataField]
     public SoundSpecifier BurnHandSound = new SoundPathSpecifier("/Audio/Effects/lightburn.ogg");

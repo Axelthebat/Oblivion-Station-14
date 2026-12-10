@@ -38,10 +38,10 @@ public sealed partial class BloodCultEmpoweredComponent : Component
     public float NearbyCultTileRadius = 1f;
 
     [DataField]
-    public string CultTile = "CultFloor";
+    public string CultTile = "WhiteDreamCultFloor";
 
     [DataField]
-    public ProtoId<AlertPrototype> EmpoweredAlert = "CultEmpowered";
+    public ProtoId<AlertPrototype> EmpoweredAlert = "WhiteDreamCultEmpowered";
 
     [ViewVariables(VVAccess.ReadOnly)]
     public TimeSpan TimeRemaining = TimeSpan.Zero;

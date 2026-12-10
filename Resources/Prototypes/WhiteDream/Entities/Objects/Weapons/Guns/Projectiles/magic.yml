@@ -1,12 +1,12 @@
 ﻿- type: entity
-  id: BloodBoilProjectile
+  id: WhiteDreamBloodBoilProjectile
   parent: BaseBullet
   name: Concentrated Blood
   description: Oh no.
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/Effects/blood_boil.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/Effects/blood_boil.rsi
     state: bullet
   - type: Projectile
     # WhiteDream - DamageSpecifier lost the `groups` shortcut.

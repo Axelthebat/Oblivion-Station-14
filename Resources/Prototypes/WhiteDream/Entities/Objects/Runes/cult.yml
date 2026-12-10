@@ -19,14 +19,14 @@
   - type: Physics
   - type: Clickable
   - type: Sprite
-    sprite: WhiteDream/BloodCult/Entities/Runes/regular.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Runes/regular.rsi
     state: "offering"
   - type: CultRuneBase
   - type: Appearance
 
 - type: entity
   parent: CultRuneBase
-  id: CultRuneOffering
+  id: WhiteDreamCultRuneOffering
   name: rune of offering
   description: Offers a noncultist above it to Nar'Sie, either converting them or sacrificing them. One cultists required for dead sacrifice, two for conversion and three for living sacrifices and sacrifice targets.
   components:
@@ -47,7 +47,7 @@
   description: One of the four runes that hold the rift open. Stand upon it and chant to drag Nar'Sie through.
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/Entities/Runes/dimensional_rending.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Runes/dimensional_rending.rsi
     state: rune
   - type: CultRuneBase
     requiredInvokers: 1
@@ -58,7 +58,7 @@
 
 - type: entity
   parent: CultRuneBase
-  id: CultRuneEmpower
+  id: WhiteDreamCultRuneEmpower
   name: rune of empower
   description: Allows cultists to prepare greater amounts of blood magic at far less of a cost.
   components:
@@ -70,7 +70,7 @@
 
 - type: entity
   parent: CultRuneBase
-  id: CultRuneTeleport
+  id: WhiteDreamCultRuneTeleport
   name: rune of teleportation
   description: Warps everything above it to another chosen teleport rune
   components:
@@ -88,7 +88,7 @@
 
 - type: entity
   parent: CultRuneBase
-  id: CultRuneRevive
+  id: WhiteDreamCultRuneRevive
   name: rune of rejuvenation
   description: Requires a dead, mindless, or inactive cultist placed upon the rune. Provided there have been sufficient sacrifices, they will be given a new life.
   components:
@@ -100,7 +100,7 @@
 
 - type: entity
   parent: CultRuneBase
-  id: CultRuneBarrier
+  id: WhiteDreamCultRuneBarrier
   name: rune of barrier
   description: When invoked, makes a temporary invisible wall to block passage.
   components:
@@ -112,11 +112,11 @@
     activationDamage:
       types:
         Slash: 5
-  - type: CultRuneBarrier
+  - type: WhiteDreamCultRuneBarrier
 
 - type: entity
   parent: CultRuneBase
-  id: CultRuneSummoning
+  id: WhiteDreamCultRuneSummoning
   name: rune of summoning
   description: Summons a single cultist to the rune. Requires 2 invokers.
   components:
@@ -133,7 +133,7 @@
 
 - type: entity
   parent: CultRuneBase
-  id: CultRuneBloodBoil
+  id: WhiteDreamCultRuneBloodBoil
   name: rune of boiling blood
   description: Boils the blood of non-believers who can see the rune, rapidly dealing extreme amounts of damage. Requires 3 invokers.
   components:
@@ -149,12 +149,12 @@
 
 - type: entity
   parent: CultRuneBase
-  id: CultRuneApocalypse
+  id: WhiteDreamCultRuneApocalypse
   name: rune of apocalypse
   description: Harbinger of the end times. Only the cult leader may draw it. Grows in strength with the cult's desperation - but at the risk of... side effects. Requires 3 invokers.
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/Entities/Runes/apocalypse.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Runes/apocalypse.rsi
     layers:
       - state: icon
         map: [ "enum.ApocalypseRuneVisuals.Layer" ]
@@ -177,12 +177,12 @@
 
 - type: entity
   parent: CultRuneBase
-  id: CultRuneDimensionalRending
+  id: WhiteDreamCultRuneDimensionalRending
   name: rune of dimensional rending
   description: Tears apart dimensional barriers, calling forth the Geometer. The cult must gather upon the runes and chant together.
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/Entities/Runes/dimensional_rending.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Runes/dimensional_rending.rsi
     layers:
     - state: rune
       map: [ "enum.RendingRuneVisuals.Layer" ]

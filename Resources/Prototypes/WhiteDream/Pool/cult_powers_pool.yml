@@ -1,11 +1,11 @@
 - type: cultPowerPool
   id: BloodCultPowers
   powers:
-  - ActionBloodCultStun
-  - ActionBloodCultTeleport
-  - ActionBloodCultEmp
-  - ActionBloodCultShadowShackles
-  - ActionBloodCultTwistedConstruction
+  - WhiteDreamActionBloodCultStun
+  - WhiteDreamActionBloodCultTeleport
+  - WhiteDreamActionBloodCultEmp
+  - WhiteDreamActionBloodCultShadowShackles
+  - WhiteDreamActionBloodCultTwistedConstruction
   - ActionBloodCultSummonCombatEquipment
-  - ActionBloodCultSummonRitualDagger
-  - ActionBloodCultBloodRites
+  - WhiteDreamActionBloodCultSummonRitualDagger
+  - WhiteDreamActionBloodCultBloodRites

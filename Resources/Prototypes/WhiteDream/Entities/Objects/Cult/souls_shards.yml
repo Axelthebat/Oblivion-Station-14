@@ -2,11 +2,11 @@
   name: soul shard
   description: Mysterious glowing shard.
   parent: BaseItem
-  id: SoulShard
+  id: WhiteDreamSoulShard
   components:
   - type: LagCompensation
   - type: Sprite
-    sprite: WhiteDream/BloodCult/Entities/Items/soul_stone.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Items/soul_stone.rsi
     layers:
     - state: soul_stone
       map: [ "enum.SoulShardVisualState.Sprite" ]
@@ -45,7 +45,7 @@
   - type: WhiteDreamSoulShard
 
 - type: entity
-  parent: SoulShard
+  parent: WhiteDreamSoulShard
   id: SoulShardGhost
   suffix: Ghost Role
   components:
@@ -57,7 +57,7 @@
   - type: GhostTakeoverAvailable
 
 - type: entity
-  parent: SoulShard
+  parent: WhiteDreamSoulShard
   id: SoulShardHoly
   components:
   - type: WhiteDreamSoulShard

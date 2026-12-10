@@ -1,5 +1,5 @@
 ﻿- type: entity
-  id: CultTileSpawnEffect
+  id: WhiteDreamCultTileSpawnEffect
   name: cult tile effect
   placement:
     mode: SnapgridCenter
@@ -11,7 +11,7 @@
     anchored: true
   - type: Sprite
     layers:
-    - sprite: WhiteDream/BloodCult/Effects/tiles_spawn.rsi
+    - sprite: WhiteDream/WhiteDreamBloodCult/Effects/tiles_spawn.rsi
       state: floorglow
       shader: unshaded
     netsync: false
@@ -20,7 +20,7 @@
     color: "#FF0000"
 
 - type: entity
-  id: CultTeleportInEffect
+  id: WhiteDreamCultTeleportInEffect
   name: Teleport in
   components:
   - type: TimedDespawn
@@ -30,7 +30,7 @@
     anchored: true
   - type: Sprite
     layers:
-    - sprite: WhiteDream/BloodCult/Effects/cult_in_out.rsi
+    - sprite: WhiteDream/WhiteDreamBloodCult/Effects/cult_in_out.rsi
       state: cult_in
       shader: unshaded
     netsync: false
@@ -39,7 +39,7 @@
     color: "#FF0000"
 
 - type: entity
-  id: CultTeleportOutEffect
+  id: WhiteDreamCultTeleportOutEffect
   name: Teleport out
   components:
   - type: TimedDespawn
@@ -49,7 +49,7 @@
     anchored: true
   - type: Sprite
     layers:
-    - sprite: WhiteDream/BloodCult/Effects/cult_in_out.rsi
+    - sprite: WhiteDream/WhiteDreamBloodCult/Effects/cult_in_out.rsi
       state: cult_out
       shader: unshaded
     netsync: false

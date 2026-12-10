@@ -1,35 +1,35 @@
 - type: runeSelector
-  id: CultRuneOffering
-  prototype: CultRuneOffering
+  id: WhiteDreamCultRuneOffering
+  prototype: WhiteDreamCultRuneOffering
 
 - type: runeSelector
-  id: CultRuneEmpower
-  prototype: CultRuneEmpower
+  id: WhiteDreamCultRuneEmpower
+  prototype: WhiteDreamCultRuneEmpower
 
 - type: runeSelector
-  id: CultRuneTeleport
-  prototype: CultRuneTeleport
+  id: WhiteDreamCultRuneTeleport
+  prototype: WhiteDreamCultRuneTeleport
 
 - type: runeSelector
-  id: CultRuneRevive
-  prototype: CultRuneRevive
+  id: WhiteDreamCultRuneRevive
+  prototype: WhiteDreamCultRuneRevive
 
 - type: runeSelector
-  id: CultRuneBarrier
-  prototype: CultRuneBarrier
+  id: WhiteDreamCultRuneBarrier
+  prototype: WhiteDreamCultRuneBarrier
 
 - type: runeSelector
-  id: CultRuneSummoning
-  prototype: CultRuneSummoning
+  id: WhiteDreamCultRuneSummoning
+  prototype: WhiteDreamCultRuneSummoning
 
 - type: runeSelector
-  id: CultRuneBloodBoil
-  prototype: CultRuneBloodBoil
+  id: WhiteDreamCultRuneBloodBoil
+  prototype: WhiteDreamCultRuneBloodBoil
 
 # WhiteDream - the leader's rune, and only once the veil has already been torn.
 - type: runeSelector
-  id: CultRuneApocalypse
-  prototype: CultRuneApocalypse
+  id: WhiteDreamCultRuneApocalypse
+  prototype: WhiteDreamCultRuneApocalypse
   requireLeader: true
   requireVeilWeakened: true
   drawTime: 30
@@ -39,8 +39,8 @@
 
 # WhiteDream - unlocks at the pentagram stage (BloodCultRuleComponent.PentagramThreshold), keep in sync.
 - type: runeSelector
-  id: CultRuneDimensionalRending
-  prototype: CultRuneDimensionalRending
+  id: WhiteDreamCultRuneDimensionalRending
+  prototype: WhiteDreamCultRuneDimensionalRending
   requireTargetDead: true
   # Whiskey - tearing the veil is the final stage of the cult's growth and now matches the
   # unavoidable pentagram threshold. 60 players = 12 cultists, 30 = 6, 15 = 3.

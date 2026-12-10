@@ -8,7 +8,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
     layers:
     - state: blood_spells
   - type: Action
@@ -24,7 +24,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/commune.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/commune.rsi
     layers:
     - state: commune
   - type: Action
@@ -41,7 +41,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
     layers:
     - state: veiling
   - type: Action
@@ -59,7 +59,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
     layers:
     - state: gone
   - type: Action
@@ -69,13 +69,13 @@
 
 - type: entity
   parent: BaseAction
-  id: ActionBloodCultStun
+  id: WhiteDreamActionBloodCultStun
   name: Stun
   description: Empowers your hand to stun and mute a victim on contact.
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
     layers:
     - state: stun
   - type: Action
@@ -103,13 +103,13 @@
 
 - type: entity
   parent: BaseAction
-  id: ActionBloodCultTeleport
+  id: WhiteDreamActionBloodCultTeleport
   name: Teleport
   description: Empowers your hand to teleport yourself or another cultist to a teleport rune on contact.
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
     layers:
     - state: teleport
   - type: Action
@@ -122,7 +122,7 @@
   - type: EntityTargetAction
     whitelist:
       components:
-      - BloodCultist
+      - WhiteDreamBloodCultist
     event: !type:BloodCultTeleportEvent
       speech: "Sas'so c'arta forbici"
   - type: LimitedCharges
@@ -133,13 +133,13 @@
 
 - type: entity
   parent: BaseAction
-  id: ActionBloodCultEmp
+  id: WhiteDreamActionBloodCultEmp
   name: Electromagnetic Pulse
   description: Emits a large electromagnetic pulse.
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
     layers:
     - state: create_emp
   - type: Action
@@ -156,13 +156,13 @@
 
 - type: entity
   parent: BaseAction
-  id: ActionBloodCultShadowShackles
+  id: WhiteDreamActionBloodCultShadowShackles
   name: Shadow Shackles
   description: Empowers your hand to handcuff a victim on contact, and mute them if successful.
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
     layers:
     - state: shackles
   - type: Action
@@ -187,14 +187,14 @@
 
 - type: entity
   parent: BaseAction
-  id: ActionBloodCultTwistedConstruction
+  id: WhiteDreamActionBloodCultTwistedConstruction
   name: Twisted Construction
   # Whiskey - name the material, otherwise it is guesswork which stack works.
   description: Empowers your hand to turn a stack of plasteel into runed metal on contact.
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
     layers:
     - state: transmute
   - type: Action
@@ -225,7 +225,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
     layers:
     - state: summon_combat_equipment
   - type: Action
@@ -239,7 +239,7 @@
         head: ClothingHeadHelmetCultSummoned
         shoes: ClothingShoesCultSummoned
         hand1: EldritchBlade
-        hand2: CultBola
+        hand2: WhiteDreamCultBola
   - type: LimitedCharges
     maxCharges: 1
   - type: SpeakOnAction
@@ -248,13 +248,13 @@
 
 - type: entity
   parent: BaseAction
-  id: ActionBloodCultSummonRitualDagger
+  id: WhiteDreamActionBloodCultSummonRitualDagger
   name: Summon Ritual Dagger
   description: Allows you to summon a ritual dagger, in case you've lost the dagger that was given to you.
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
     layers:
     - state: summon_dagger
   - type: Action
@@ -273,13 +273,13 @@
 
 - type: entity
   parent: BaseAction
-  id: ActionBloodCultBloodRites
+  id: WhiteDreamActionBloodCultBloodRites
   name: Blood Rites
   description: Empowers your hand to absorb blood to be used for advanced rites, or heal a cultist on contact. Use the spell in-hand to cast advanced rites
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
     layers:
     - state: blood_rites
   - type: Action
@@ -290,7 +290,7 @@
     event: !type:SummonEquipmentEvent
       speech: "Fel'th Dol Ab'orod!"
       prototypes:
-        hand1: BloodRitesAura
+        hand1: WhiteDreamBloodRitesAura
   - type: LimitedCharges
     maxCharges: 1
   - type: SpeakOnAction
@@ -305,7 +305,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
     layers:
     - state: create_cult_floor
   - type: Action
@@ -316,9 +316,9 @@
     range: 5
   - type: WorldTargetAction
     event: !type:CultPlaceTileEntityEvent
-      tileId: CultFloor
+      tileId: WhiteDreamCultFloor
       audio: !type:SoundPathSpecifier
-        path: /Audio/WhiteDream/BloodCult/curse.ogg
+        path: /Audio/WhiteDream/WhiteDreamBloodCult/curse.ogg
   - type: SpeakOnAction
     sentence: cult-spell-chant-cult-floor
   - type: BaseCultSpell
@@ -331,7 +331,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
     layers:
     - state: lesser_construct
   - type: Action
@@ -344,7 +344,7 @@
     event: !type:CultPlaceTileEntityEvent
       entity: WallCult
       audio: !type:SoundPathSpecifier
-        path: /Audio/WhiteDream/BloodCult/curse.ogg
+        path: /Audio/WhiteDream/WhiteDreamBloodCult/curse.ogg
   - type: SpeakOnAction
     sentence: cult-spell-chant-cult-wall
   - type: BaseCultSpell
@@ -357,7 +357,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
     layers:
     - state: lesser_construct
   - type: Action
@@ -368,9 +368,9 @@
     range: 5
   - type: WorldTargetAction
     event: !type:CultPlaceTileEntityEvent
-      entity: CultDoor
+      entity: WhiteDreamCultDoor
       audio: !type:SoundPathSpecifier
-        path: /Audio/WhiteDream/BloodCult/curse.ogg
+        path: /Audio/WhiteDream/WhiteDreamBloodCult/curse.ogg
   - type: SpeakOnAction
     sentence: cult-spell-chant-cult-door
   - type: BaseCultSpell
@@ -383,7 +383,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
     layers:
     - state: create_soul_stone
   - type: Action
@@ -396,7 +396,7 @@
     event: !type:CultPlaceTileEntityEvent
       entity: SoulShardGhost
       audio: !type:SoundPathSpecifier
-        path: /Audio/WhiteDream/BloodCult/curse.ogg
+        path: /Audio/WhiteDream/WhiteDreamBloodCult/curse.ogg
   - type: SpeakOnAction
     sentence: cult-spell-chant-soul-shard
   - type: BaseCultSpell
@@ -409,7 +409,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
     layers:
     - state: create_soul_stone
   - type: Action
@@ -422,7 +422,7 @@
     event: !type:CultPlaceTileEntityEvent
       entity: SoulShardHolyGhost
       audio: !type:SoundPathSpecifier
-        path: /Audio/WhiteDream/BloodCult/curse.ogg
+        path: /Audio/WhiteDream/WhiteDreamBloodCult/curse.ogg
   - type: SpeakOnAction
     sentence: cult-spell-chant-holy-soul-shard
   - type: BaseCultSpell
@@ -435,7 +435,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
     layers:
     - state: summon_force_wall
   - type: Action
@@ -445,7 +445,7 @@
       path: /Audio/Magic/forcewall.ogg
   - type: InstantAction
     event: !type:InstantSpawnSpellEvent
-      prototype: WallForceCult
+      prototype: WhiteDreamWallForceCult
       posData: !type:TargetInFront
   - type: SpeakOnAction
     sentence: cult-spell-chant-force-wall
@@ -459,7 +459,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
     layers:
     - state: phase_shift
   - type: Action
@@ -479,7 +479,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
     layers:
     - state: gauntlet_echo
   - type: Action
@@ -487,7 +487,7 @@
     raiseOnUser: true
     itemIconStyle: BigAction
     sound: !type:SoundPathSpecifier
-      path: /Audio/WhiteDream/BloodCult/resonator_blast.ogg
+      path: /Audio/WhiteDream/WhiteDreamBloodCult/resonator_blast.ogg
   - type: TargetAction
     checkCanAccess: false
     range: 15

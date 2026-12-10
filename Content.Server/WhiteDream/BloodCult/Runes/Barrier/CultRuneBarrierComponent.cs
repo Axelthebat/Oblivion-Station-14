@@ -9,5 +9,5 @@ namespace Content.Server.WhiteDream.BloodCult.Runes.Barrier;
 public sealed partial class CultRuneBarrierComponent : Component
 {
     [DataField]
-    public EntProtoId SpawnPrototype = "BloodCultBarrier";
+    public EntProtoId SpawnPrototype = "WhiteDreamBloodCultBarrier";
 }

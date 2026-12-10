@@ -1,13 +1,13 @@
 ﻿- type: entity
   parent: BaseAction
-  id: ActionBloodSpearRecall
+  id: WhiteDreamActionBloodSpearRecall
   name: Recall spear
   description: Recalls your blood spear back to your hand.
   categories: [ HideSpawnMenu ]
   components:
   # Trauma - action icons come from the Sprite component now, as a layer
   - type: Sprite
-    sprite: WhiteDream/BloodCult/Entities/Items/Weapons/cult_spear.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Items/Weapons/cult_spear.rsi
     layers:
     - state: icon
   - type: Action

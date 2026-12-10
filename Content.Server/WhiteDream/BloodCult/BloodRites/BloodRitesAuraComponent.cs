@@ -72,8 +72,8 @@ public sealed partial class BloodRitesAuraComponent : Component
     [DataField]
     public Dictionary<EntProtoId, float> Crafts = new()
     {
-        ["BloodSpear"] = 150,
-        ["BloodBoltBarrage"] = 500,
+        ["WhiteDreamBloodSpear"] = 150,
+        ["WhiteDreamBloodBoltBarrage"] = 500,
         ["BloodBeamAura"] = 300,
         ["BloodGazeAura"] = 700 // Whiskey
     };

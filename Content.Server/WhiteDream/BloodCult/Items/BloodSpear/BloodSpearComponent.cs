@@ -17,7 +17,7 @@ public sealed partial class BloodSpearComponent : Component
     public TimeSpan ParalyzeTime = TimeSpan.FromSeconds(4);
 
     [DataField]
-    public EntProtoId RecallActionId = "ActionBloodSpearRecall";
+    public EntProtoId RecallActionId = "WhiteDreamActionBloodSpearRecall";
 
     public EntityUid? RecallAction;
 

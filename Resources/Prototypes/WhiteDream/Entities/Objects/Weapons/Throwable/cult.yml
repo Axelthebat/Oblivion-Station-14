@@ -1,11 +1,11 @@
 ﻿- type: entity
   parent: [BaseBola]
-  id: CultBola
+  id: WhiteDreamCultBola
   name: nar'sien bola
   description: A strong bola, bound with dark magic that allows it to pass harmlessly through Nar'Sien cultists. Throw it to trip and slow your victim.
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/Entities/Items/bola.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Items/bola.rsi
     state: icon
   - type: WhiteDreamCultItem
   - type: Ensnaring
@@ -19,4 +19,4 @@
     destroyOnRemove: true
     ignoredTargets:
       components:
-      - BloodCultist
+      - WhiteDreamBloodCultist

@@ -18,16 +18,16 @@ public sealed partial class ConstructShellComponent : Component
     [DataField]
     public List<RadialSelectorEntry> Constructs = new()
     {
-        new() { Prototype = "ConstructJuggernaut", },
-        new() { Prototype = "ConstructArtificer", },
-        new() { Prototype = "ConstructWraith", }
+        new() { Prototype = "WhiteDreamConstructJuggernaut", },
+        new() { Prototype = "WhiteDreamConstructArtificer", },
+        new() { Prototype = "WhiteDreamConstructWraith", }
     };
 
     [DataField]
     public List<RadialSelectorEntry> PurifiedConstructs = new()
     {
-        new() { Prototype = "ConstructJuggernautHoly", },
-        new() { Prototype = "ConstructArtificerHoly", },
-        new() { Prototype = "ConstructWraithHoly", }
+        new() { Prototype = "WhiteDreamConstructJuggernautHoly", },
+        new() { Prototype = "WhiteDreamConstructArtificerHoly", },
+        new() { Prototype = "WhiteDreamConstructWraithHoly", }
     };
 }

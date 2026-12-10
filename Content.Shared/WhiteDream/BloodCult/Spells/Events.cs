@@ -82,7 +82,7 @@ public sealed partial class BloodCultEmpEvent : InstantActionEvent, ISpeakSpell
 public sealed partial class BloodCultShacklesEvent : EntityTargetActionEvent, ISpeakSpell
 {
     [DataField]
-    public EntProtoId ShacklesProto = "ShadowShackles";
+    public EntProtoId ShacklesProto = "WhiteDreamShadowShackles";
 
     [DataField]
     public TimeSpan CuffDuration = TimeSpan.FromSeconds(3);

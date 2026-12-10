@@ -1,10 +1,10 @@
 # Whiskey - whoever the leader has pointed Nar'Sie at. Higher priority than the cult icons
 # so a marked target never has it hidden behind something else.
-# (BloodCultMember/BloodCultLeader vivem em _Trauma/BloodCult/StatusIcon/antag.yml desde o sync.)
+# (BloodCultMember/BloodCultLeader vivem em _Trauma/WhiteDreamBloodCult/StatusIcon/antag.yml desde o sync.)
 - type: statusIcon
   id: BloodCultTarget
   priority: 10
   locationPreference: right
   icon:
-    sprite: /Textures/WhiteDream/BloodCult/cult_hud.rsi
+    sprite: /Textures/WhiteDream/WhiteDreamBloodCult/cult_hud.rsi
     state: cult_target

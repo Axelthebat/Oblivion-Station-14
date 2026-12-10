@@ -1,13 +1,13 @@
 - type: entity
   parent: ClothingOuterHardsuitBase
-  id: ClothingOuterCultArmor
+  id: WhiteDreamClothingOuterCultArmor
   name: true nar'sien hardened armor
   description: heavily-armored exosuit worn by warriors of the Nar'Sien cult. It can withstand hard vacuum.
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/Entities/Clothes/Outer/cult_armor.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Clothes/Outer/cult_armor.rsi
   - type: Clothing
-    sprite: WhiteDream/BloodCult/Entities/Clothes/Outer/cult_armor.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Clothes/Outer/cult_armor.rsi
   - type: PressureProtection
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000
@@ -32,22 +32,21 @@
   - type: TemperatureProtection
     coefficient: 0.001
   - type: ToggleableClothing
-    clothingPrototypes:
-      head: ClothingHeadHelmetCultArmor
+    clothingPrototype: WhiteDreamClothingHeadHelmetCultArmor
   - type: WhiteDreamCultItem
 
 - type: entity
   parent: ClothingHeadHardsuitBase
-  id: ClothingHeadHelmetCultArmor
+  id: WhiteDreamClothingHeadHelmetCultArmor
   categories: [ HideSpawnMenu ]
   name: true nar'sien hardened helmet
   description: A heavily-armored helmet worn by warriors of the Nar'Sien cult. It can withstand hard vacuum.
   components:
   - type: BreathMask
   - type: Sprite
-    sprite: WhiteDream/BloodCult/Entities/Clothes/Helmet/cult_helmet.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Clothes/Helmet/cult_helmet.rsi
   - type: Clothing
-    sprite: WhiteDream/BloodCult/Entities/Clothes/Helmet/cult_helmet.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Clothes/Helmet/cult_helmet.rsi
     equipSound: /Audio/Effects/rustle1.ogg
     unequipSound: /Audio/Effects/rustle2.ogg
   - type: PressureProtection
@@ -56,14 +55,14 @@
 
 - type: entity
   parent: ClothingOuterRobesCult
-  id: ClothingOuterRobesCultTrue
+  id: WhiteDreamClothingOuterRobesCultTrue
   name: flagellant's robe
   description: Blood-soaked robes infused with dark magic; allows the user to move at inhuman speeds, but at the cost of increased damage.
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/Entities/Clothes/Outer/cult_robe.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Clothes/Outer/cult_robe.rsi
   - type: Clothing
-    sprite: WhiteDream/BloodCult/Entities/Clothes/Outer/cult_robe.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Clothes/Outer/cult_robe.rsi
   - type: WhiteDreamCultItem
   - type: ClothingSpeedModifier
     walkModifier: 1.25
@@ -78,8 +77,7 @@
   - type: FireProtection # WhiteDream - 80% less fire damage
     reduction: 0.8
   - type: ToggleableClothing
-    clothingPrototypes:
-      head: ClothingHeadHatHoodCultHoodTrue
+    clothingPrototype: WhiteDreamClothingHeadHatHoodCultHoodTrue
     verbText: toggle-clothing-verb-hood
   - type: ContainerContainer
     containers:
@@ -87,15 +85,15 @@
 
 - type: entity
   parent: ClothingHeadHatHoodCulthood
-  id: ClothingHeadHatHoodCultHoodTrue
+  id: WhiteDreamClothingHeadHatHoodCultHoodTrue
   name: flagellant's hood
   description: A blood-soaked hood infused with dark magic.
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/Entities/Clothes/Helmet/cult_hood.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Clothes/Helmet/cult_hood.rsi
   - type: Clothing
-    sprite: WhiteDream/BloodCult/Entities/Clothes/Helmet/cult_hood.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Clothes/Helmet/cult_hood.rsi
     equipSound: /Audio/Effects/rustle1.ogg
     unequipSound: /Audio/Effects/rustle2.ogg
   - type: ClothingSpeedModifier
@@ -111,7 +109,7 @@
 
 - type: entity
   parent: ClothingEyesBase
-  id: ClothingEyeCultBlindfold
+  id: WhiteDreamClothingEyeCultBlindfold
   name: zealot's blindfold
   description: May Nar'Sie guide you through the darkness and shield you from the light
   components:
@@ -144,10 +142,10 @@
   components:
   # Funky sprites (PR #2426) so the summoned set reads apart from the acolyte armour at a glance.
   - type: Sprite
-    sprite: WhiteDream/BloodCult/Clothing/cult_robes.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/Clothing/cult_robes.rsi
     state: icon
   - type: Clothing
-    sprite: WhiteDream/BloodCult/Clothing/cult_robes.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/Clothing/cult_robes.rsi
   - type: Armor
     modifiers:
       coefficients: # 40% resist across the board
@@ -169,10 +167,10 @@
   components:
   # Funky sprites (PR #2426).
   - type: Sprite
-    sprite: WhiteDream/BloodCult/Clothing/cult_hood.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/Clothing/cult_hood.rsi
     state: icon
   - type: Clothing
-    sprite: WhiteDream/BloodCult/Clothing/cult_hood.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/Clothing/cult_hood.rsi
   - type: Armor
     modifiers:
       coefficients: # 40% resist across the board
@@ -192,8 +190,8 @@
   components:
   # Funky sprites (PR #2426).
   - type: Sprite
-    sprite: WhiteDream/BloodCult/Clothing/cult_boots.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/Clothing/cult_boots.rsi
     state: icon
   - type: Clothing
-    sprite: WhiteDream/BloodCult/Clothing/cult_boots.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/Clothing/cult_boots.rsi
   - type: WhiteDreamCultItem

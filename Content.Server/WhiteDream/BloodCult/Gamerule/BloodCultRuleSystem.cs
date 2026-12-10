@@ -287,7 +287,7 @@ public sealed partial class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleCo
     #endregion
 
     // Trauma - rule + antag specifier used when converting an existing player mid-round
-    private static readonly EntProtoId DefaultRule = "BloodCult";
+    private static readonly EntProtoId DefaultRule = "WhiteDreamBloodCult";
 
     public void Convert(EntityUid target)
     {
@@ -550,7 +550,7 @@ public sealed partial class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleCo
             SetRandomCultTarget(rule.Comp);
 
         if (rule.Comp.OfferingTarget is { } target && target != cultist)
-            _mind.TryAddObjective(mindId, mind, "KillTargetCultObjective");
+            _mind.TryAddObjective(mindId, mind, "WhiteDreamKillTargetCultObjective");
 
         // WhiteDream - the round start popup was removed: the antag briefing (chat + character menu)
         // already carries the same text, and the Study the Veil action gives live status on demand.

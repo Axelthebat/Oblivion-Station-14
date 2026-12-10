@@ -9,7 +9,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
     layers:
     - state: final_reckoning
   - type: Action
@@ -35,7 +35,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
     layers:
     - state: cult_mark
   - type: Action
@@ -67,7 +67,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/actions.rsi
     layers:
     - state: eldritch_pulse
   - type: Action
@@ -83,11 +83,11 @@
       speech: "Ver'kaas ni'ka torr!"
       whitelist:
         components:
-        - BloodCultist
+        - WhiteDreamBloodCultist
         - Construct
         - Pylon
         - TimedFactory
         - RunedDoor
-        - BloodCultBarrier
+        - WhiteDreamBloodCultBarrier
   - type: SpeakOnAction
     sentence: cult-spell-chant-eldritch-pulse

@@ -9,5 +9,5 @@
     sprite: Markers/jobs.rsi
     layers:
     - state: green
-    - sprite: WhiteDream/BloodCult/Entities/Runes/regular.rsi
+    - sprite: WhiteDream/WhiteDreamBloodCult/Entities/Runes/regular.rsi
       state: revive

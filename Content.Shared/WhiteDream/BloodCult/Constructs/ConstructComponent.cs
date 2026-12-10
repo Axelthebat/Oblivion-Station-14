@@ -37,7 +37,7 @@ public sealed partial class ConstructComponent : Component, IAntagStatusIconComp
     public bool ShattersOnDeath;
 
     [DataField]
-    public EntProtoId ShardProto = "SoulShard";
+    public EntProtoId ShardProto = "WhiteDreamSoulShard";
 
     [DataField]
     public EntProtoId ShardGhostProto = "SoulShardGhost";
@@ -49,7 +49,7 @@ public sealed partial class ConstructComponent : Component, IAntagStatusIconComp
     ///     Cosmetic debris left where the construct fell.
     /// </summary>
     [DataField]
-    public EntProtoId? ShatterEffect = "CultTileSpawnEffect";
+    public EntProtoId? ShatterEffect = "WhiteDreamCultTileSpawnEffect";
 
     #endregion
 

@@ -1,12 +1,12 @@
 ﻿- type: entity
-  id: CultFactoryBase
+  id: WhiteDreamCultFactoryBase
   parent: BaseStructure
   name: base cult factory
   description: You can make things here.
   abstract: true
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/Entities/Structures/altar.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Structures/altar.rsi
     layers:
     - state: icon
       map: [ "enum.GenericCultVisuals.Layer" ]
@@ -56,64 +56,64 @@
           False: { state: "icon_off" }
 
 - type: entity
-  id: CultFactoryAltar
-  parent: CultFactoryBase
+  id: WhiteDreamCultFactoryAltar
+  parent: WhiteDreamCultFactoryBase
   name: altar
   description: A bloodstained altar dedicated to Nar'Sie.
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/Entities/Structures/altar.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Structures/altar.rsi
   - type: WhiteDreamTimedFactory
     productionSound:
-      path: /Audio/WhiteDream/BloodCult/rites.ogg
+      path: /Audio/WhiteDream/WhiteDreamBloodCult/rites.ogg
     entries:
-    - prototype: ConstructShell
-    - prototype: WhetstoneCult
+    - prototype: WhiteDreamConstructShell
+    - prototype: WhiteDreamWhetstoneCult
   - type: Construction
-    graph: CultFactoryAltar
+    graph: WhiteDreamCultFactoryAltar
     node: altar
 
 - type: entity
-  id: CultFactoryForge
-  parent: CultFactoryBase
+  id: WhiteDreamCultFactoryForge
+  parent: WhiteDreamCultFactoryBase
   name: daemon forge
   description: A forge used in crafting the unholy weapons used by the armies of Nar'Sie.
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/Entities/Structures/forge.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Structures/forge.rsi
   - type: WhiteDreamTimedFactory
     productionSound:
-      path: /Audio/WhiteDream/BloodCult/enter_blood.ogg
+      path: /Audio/WhiteDream/WhiteDreamBloodCult/enter_blood.ogg
     entries:
-    - prototype: MirrorShieldCult
-    - prototype: EldritchLongsword
-    - prototype: ClothingOuterCultArmor
-    - prototype: ClothingOuterRobesCultTrue
+    - prototype: WhiteDreamMirrorShieldCult
+    - prototype: WhiteDreamEldritchLongsword
+    - prototype: WhiteDreamClothingOuterCultArmor
+    - prototype: WhiteDreamClothingOuterRobesCultTrue
     - prototype: CrossbowBloodCult
     - prototype: CrossbowBoltCult
       amount: 10
     - prototype: CrossbowBoltBloodDrinker
       amount: 5
   - type: Construction
-    graph: CultFactoryForge
+    graph: WhiteDreamCultFactoryForge
     node: forge
 
 - type: entity
-  id: CultFactoryArchives
-  parent: CultFactoryBase
+  id: WhiteDreamCultFactoryArchives
+  parent: WhiteDreamCultFactoryBase
   name: archives
   description: A desk covered in arcane manuscripts and tomes in unknown languages. Looking at the text makes your skin crawl.
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/Entities/Structures/archives.rsi
+    sprite: WhiteDream/WhiteDreamBloodCult/Entities/Structures/archives.rsi
   - type: WhiteDreamTimedFactory
     productionSound:
-      path: /Audio/WhiteDream/BloodCult/magic.ogg
+      path: /Audio/WhiteDream/WhiteDreamBloodCult/magic.ogg
     entries:
-    - prototype: ShuttleCurse
-    - prototype: ClothingEyeCultBlindfold
-    - prototype: VeilShifter
+    - prototype: WhiteDreamShuttleCurse
+    - prototype: WhiteDreamClothingEyeCultBlindfold
+    - prototype: WhiteDreamVeilShifter
     - prototype: VoidTorch
   - type: Construction
-    graph: CultFactoryArchives
+    graph: WhiteDreamCultFactoryArchives
     node: archives

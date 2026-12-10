@@ -1,12 +1,12 @@
 ﻿- type: entity
   parent: SheetOtherBase
-  id: RunedMetal
+  id: WhiteDreamRunedMetal
   name: runic metal
   description: An unusual sheet of metal with a pulsating rune.
   suffix: Full
   components:
   - type: Sprite
-    sprite: _Whiskey/BloodCult/Sheets/metal.rsi # Whiskey
+    sprite: _Whiskey/WhiteDreamBloodCult/Sheets/metal.rsi # Whiskey
     layers:
     - state: runedmetal_3 # Whiskey
       map: [ "base" ]
@@ -16,9 +16,9 @@
   - type: Material
   - type: PhysicalComposition
     materialComposition:
-      RunedMetal: 100
+      WhiteDreamRunedMetal: 100
   - type: Stack
-    stackType: RunedMetalSheets
+    stackType: WhiteDreamRunedMetalSheets
     baseLayer: base
     layerStates:
     - runedmetal # Whiskey
@@ -27,7 +27,7 @@
   - type: Appearance
   - type: Item
     size: Small
-    sprite: _Whiskey/BloodCult/Sheets/metal.rsi # Whiskey
+    sprite: _Whiskey/WhiteDreamBloodCult/Sheets/metal.rsi # Whiskey
     heldPrefix: runedmetal # Whiskey
   - type: WhiteDreamCultItem
   - type: UserInterface
@@ -39,16 +39,16 @@
     key: enum.BloodCultConstructionUiKey.Key
   - type: BloodCultConstruction
     entries:
-    - prototype: CultPylon
-    - prototype: CultFactoryArchives
-    - prototype: CultFactoryForge
-    - prototype: CultFactoryAltar
-    - prototype: CultGirder
-    - prototype: CultDoor
+    - prototype: WhiteDreamCultPylon
+    - prototype: WhiteDreamCultFactoryArchives
+    - prototype: WhiteDreamCultFactoryForge
+    - prototype: WhiteDreamCultFactoryAltar
+    - prototype: WhiteDreamCultGirder
+    - prototype: WhiteDreamCultDoor
 
 - type: entity
-  parent: RunedMetal
-  id: RunedMetal1
+  parent: WhiteDreamRunedMetal
+  id: WhiteDreamRunedMetal1
   suffix: Single
   components:
   - type: Sprite
@@ -57,8 +57,8 @@
     count: 1
 
 - type: entity
-  parent: RunedMetal
-  id: RunedMetal4
+  parent: WhiteDreamRunedMetal
+  id: WhiteDreamRunedMetal4
   suffix: 4
   components:
   - type: Sprite
@@ -67,8 +67,8 @@
     count: 4
 
 - type: entity
-  parent: RunedMetal
-  id: RunedMetal20
+  parent: WhiteDreamRunedMetal
+  id: WhiteDreamRunedMetal20
   suffix: 20
   components:
   - type: Sprite

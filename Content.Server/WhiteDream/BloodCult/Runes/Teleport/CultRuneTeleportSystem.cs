@@ -15,8 +15,8 @@ namespace Content.Server.WhiteDream.BloodCult.Runes.Teleport;
 public sealed partial class CultRuneTeleportSystem : EntitySystem
 {
     // WhiteDream - teleport visuals
-    private static readonly EntProtoId TeleportInEffect = "CultTeleportInEffect";
-    private static readonly EntProtoId TeleportOutEffect = "CultTeleportOutEffect";
+    private static readonly EntProtoId TeleportInEffect = "WhiteDreamCultTeleportInEffect";
+    private static readonly EntProtoId TeleportOutEffect = "WhiteDreamCultTeleportOutEffect";
 
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private CultRuneBaseSystem _cultRune = default!;

@@ -1,5 +1,5 @@
 - type: entity
-  id: BloodCult
+  id: WhiteDreamBloodCult
   parent: [ BaseGameRule, BaseRoundstartAntagRule ]
   categories: [ HideSpawnMenu ]
   components:
@@ -10,7 +10,7 @@
   - type: AntagSelection
     antags:
     - !type:LinearAntagCount
-      proto: BloodCultist
+      proto: WhiteDreamBloodCultist
       range:
         min: 2
         max: 4

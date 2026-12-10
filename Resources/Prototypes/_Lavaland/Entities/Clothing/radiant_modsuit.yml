@@ -8,11 +8,7 @@
   - type: Sprite
     sprite: _Lavaland/Clothing/Back/Modsuits/radiant.rsi
   - type: ToggleableClothing
-    clothingPrototypes:
-      head: ClothingModsuitHelmetMercuryRadiant
-      gloves: ClothingModsuitGauntletsMercuryRadiant
-      outerClothing: ClothingModsuitChestplateMercuryRadiant
-      shoes: ClothingModsuitBootsMercuryRadiant
+    clothingPrototype: ClothingModsuitHelmetMercuryRadiant
   - type: ItemSlots
     slots:
       cell_slot:

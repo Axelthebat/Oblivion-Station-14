@@ -21,7 +21,7 @@ public sealed partial class BloodCultRuleComponent : Component
     public ProtoId<NpcFactionPrototype> BloodCultFaction = "GeometerOfBlood";
 
     [DataField]
-    public EntProtoId HarvesterPrototype = "ConstructHarvester";
+    public EntProtoId HarvesterPrototype = "WhiteDreamConstructHarvester";
 
     [DataField]
     public Color EyeColor = Color.FromHex("#f80000");
