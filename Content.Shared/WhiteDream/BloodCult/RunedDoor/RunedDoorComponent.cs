@@ -4,4 +4,5 @@
 namespace Content.Shared.WhiteDream.BloodCult.RunedDoor;
 
 [RegisterComponent]
+[ComponentProtoName("WhiteDreamRunedDoor")]
 public sealed partial class RunedDoorComponent : Component;

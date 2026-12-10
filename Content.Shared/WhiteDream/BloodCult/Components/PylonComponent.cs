@@ -10,6 +10,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared.WhiteDream.BloodCult.Components;
 
 [RegisterComponent, NetworkedComponent]
+[ComponentProtoName("WhiteDreamPylon")]
 public sealed partial class PylonComponent : Component
 {
     [DataField]

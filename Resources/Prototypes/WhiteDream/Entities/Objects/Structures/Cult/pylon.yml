@@ -49,7 +49,7 @@
             min: 1
             max: 2
   - type: Appearance
-  - type: Pylon
+  - type: WhiteDreamPylon
     healingCooldown: 5 # Whiskey
     bloodRegenerationAmount: 20 # Whiskey
     # WhiteDream - DamageSpecifier lost the `groups` shortcut, so the groups are spelled out.

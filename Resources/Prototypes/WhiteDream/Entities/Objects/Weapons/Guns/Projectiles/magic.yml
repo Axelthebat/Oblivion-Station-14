@@ -21,4 +21,4 @@
     color: "#ff4300"
     radius: 2.0
     energy: 7.0
-  - type: BloodBoilProjectile
+  - type: WhiteDreamBloodBoilProjectile

@@ -5,7 +5,7 @@
   components:
   - type: GameRule
     minPlayers: 30
-  - type: BloodCultRule
+  - type: WhiteDreamBloodCultRule
   # Trauma - no IntraPlayerSpawn here; BaseRoundstartAntagRule already sets PrePlayerSpawn
   - type: AntagSelection
     antags:

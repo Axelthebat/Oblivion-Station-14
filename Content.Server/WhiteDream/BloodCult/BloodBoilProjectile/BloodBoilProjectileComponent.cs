@@ -4,6 +4,7 @@
 namespace Content.Server.WhiteDream.BloodCult.BloodBoilProjectile;
 
 [RegisterComponent]
+[ComponentProtoName("WhiteDreamBloodBoilProjectile")]
 public sealed partial class BloodBoilProjectileComponent : Component
 {
     public EntityUid Target;

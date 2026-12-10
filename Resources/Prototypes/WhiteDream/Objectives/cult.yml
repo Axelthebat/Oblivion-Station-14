@@ -11,7 +11,7 @@
     icon:
       sprite: Objects/Weapons/Melee/cult_dagger.rsi
       state: icon
-  - type: KillTargetCult
+  - type: WhiteDreamKillTargetCult
     title: blood-cult-objective-sacrifice-title
 
 # WhiteDream - the cult's shared goal, always visible alongside the sacrifice.

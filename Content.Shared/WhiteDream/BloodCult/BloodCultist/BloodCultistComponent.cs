@@ -13,6 +13,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared.WhiteDream.BloodCult.BloodCultist;
 
 [RegisterComponent, NetworkedComponent]
+[ComponentProtoName("WhiteDreamBloodCultist")]
 public sealed partial class BloodCultistComponent : Component, IAntagStatusIconComponent
 {
     [DataField]

@@ -6,6 +6,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.WhiteDream.BloodCult.Components;
 
 [RegisterComponent]
+[ComponentProtoName("WhiteDreamTwistedConstructionTarget")]
 public sealed partial class TwistedConstructionTargetComponent : Component
 {
     [DataField(required: true)]

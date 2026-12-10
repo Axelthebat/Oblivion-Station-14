@@ -29,7 +29,7 @@
     size: Small
     sprite: _Whiskey/BloodCult/Sheets/metal.rsi # Whiskey
     heldPrefix: runedmetal # Whiskey
-  - type: CultItem
+  - type: WhiteDreamCultItem
   - type: UserInterface
     interfaces:
       enum.BloodCultConstructionUiKey.Key:

@@ -7,4 +7,5 @@ using Content.Shared.Roles;
 namespace Content.Server.Roles;
 
 [RegisterComponent]
+[ComponentProtoName("WhiteDreamBloodCultistRole")]
 public sealed partial class BloodCultistRoleComponent : BaseMindRoleComponent;

@@ -6,6 +6,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.WhiteDream.BloodCult.Constructs.SoulShard;
 
 [RegisterComponent]
+[ComponentProtoName("WhiteDreamSoulShard")]
 public sealed partial class SoulShardComponent : Component
 {
     [DataField]

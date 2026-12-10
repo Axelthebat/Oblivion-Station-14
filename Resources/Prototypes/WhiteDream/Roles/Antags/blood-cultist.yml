@@ -27,7 +27,7 @@
     color: Red
     sound: /Audio/WhiteDream/BloodCult/blood_cult_greeting.ogg
   components:
-  - type: BloodCultist
+  - type: WhiteDreamBloodCultist
   - type: BloodCultSpellsHolder
   mindRoles:
   - MindRoleBloodCultist

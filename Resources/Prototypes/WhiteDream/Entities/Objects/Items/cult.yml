@@ -7,8 +7,8 @@
   - type: Sprite
     sprite: WhiteDream/BloodCult/Entities/Items/shuttle_curse.rsi
     state: icon
-  - type: CultItem
-  - type: ShuttleCurse
+  - type: WhiteDreamCultItem
+  - type: WhiteDreamShuttleCurse
 
 - type: entity
   parent: BaseItem
@@ -21,7 +21,7 @@
     layers:
     - state: icon
       map: [ "enum.GenericCultVisuals.Layer" ]
-  - type: CultItem
+  - type: WhiteDreamCultItem
   - type: Whetstone
     whitelist:
       components:
@@ -48,8 +48,8 @@
     layers:
     - state: icon
       map: [ "enum.GenericCultVisuals.Layer" ]
-  - type: CultItem
-  - type: VeilShifter
+  - type: WhiteDreamCultItem
+  - type: WhiteDreamVeilShifter
   - type: Appearance
   - type: GenericVisualizer
     visuals:
@@ -69,7 +69,7 @@
     layers:
     - state: icon
       map: [ "enum.GenericCultVisuals.Layer" ]
-  - type: CultItem
+  - type: WhiteDreamCultItem
   - type: VoidTorch
   - type: IgnitionSource
     temperature: 400
@@ -158,7 +158,7 @@
     size: Ginormous
     sprite: WhiteDream/BloodCult/Entities/Items/mirror_shield.rsi # WhiteDream - inhand
     heldPrefix: mirror
-  - type: CultItem
+  - type: WhiteDreamCultItem
   - type: StunOnCollide
     stunAmount: 3
     knockdownAmount: 3

@@ -7,6 +7,7 @@ using Content.Trauma.Common.RadialSelector;
 namespace Content.Server.WhiteDream.BloodCult.Constructs.Shell;
 
 [RegisterComponent]
+[ComponentProtoName("WhiteDreamConstructShell")]
 public sealed partial class ConstructShellComponent : Component
 {
     [DataField(required: true)]

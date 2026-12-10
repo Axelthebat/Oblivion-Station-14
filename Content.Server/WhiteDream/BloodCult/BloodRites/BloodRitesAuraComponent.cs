@@ -10,6 +10,7 @@ using Robust.Shared.Utility;
 namespace Content.Server.WhiteDream.BloodCult.BloodRites;
 
 [RegisterComponent]
+[ComponentProtoName("WhiteDreamBloodRitesAura")]
 public sealed partial class BloodRitesAuraComponent : Component
 {
     /// <summary>

@@ -11,6 +11,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.WhiteDream.BloodCult.Gamerule;
 
 [RegisterComponent]
+[ComponentProtoName("WhiteDreamBloodCultRule")]
 public sealed partial class BloodCultRuleComponent : Component
 {
     [DataField]

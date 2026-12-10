@@ -6,6 +6,7 @@ using Robust.Shared.Audio;
 namespace Content.Server.WhiteDream.BloodCult.Items.VeilShifter;
 
 [RegisterComponent]
+[ComponentProtoName("WhiteDreamVeilShifter")]
 public sealed partial class VeilShifterComponent : Component
 {
     [DataField]

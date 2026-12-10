@@ -7,6 +7,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.WhiteDream.BloodCult.Empower;
 
 [RegisterComponent]
+[ComponentProtoName("WhiteDreamBloodCultEmpowered")]
 public sealed partial class BloodCultEmpoweredComponent : Component
 {
     /// <summary>

@@ -7,4 +7,4 @@
     antagPrototype: BloodCultist
     roleType: TeamAntagonist
     subtype: role-subtype-blood-cultist
-  - type: BloodCultistRole
+  - type: WhiteDreamBloodCultistRole

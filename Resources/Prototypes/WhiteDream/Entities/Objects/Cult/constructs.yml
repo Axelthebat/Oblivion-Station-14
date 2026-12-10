@@ -8,7 +8,7 @@
     sprite: WhiteDream/BloodCult/Entities/Items/construct_shell.rsi
     state: icon
   - type: ItemSlots
-  - type: ConstructShell
+  - type: WhiteDreamConstructShell
     shardSlot:
       ejectOnBreak: true
       whitelist:
@@ -21,7 +21,7 @@
   - type: ContainerContainer
     containers:
       Shard: !type:ContainerSlot
-  - type: CultItem
+  - type: WhiteDreamCultItem
   - type: Examiner
     skipChecks: true
 
@@ -53,7 +53,7 @@
   - type: Physics
     bodyType: KinematicController
   # WhiteDream - constructs break apart when they fall and drop the soul they were carrying.
-  - type: Construct
+  - type: WhiteDreamConstruct
     shattersOnDeath: true
   - type: WeakToHoly # Mini: declare in YAML — CultWeakToHolySystem must not add it at spawn (PrototypeSaveTest)
   - type: Fixtures
@@ -135,7 +135,7 @@
     thresholds:
       0: Alive
       250: Dead
-  - type: Construct
+  - type: WhiteDreamConstruct
     # All that armour coming down at once.
     shatterSound:
       collection: MetalBreak
@@ -180,7 +180,7 @@
       map: [ "enum.ConstructVisualsState.Sprite" ]
     - state: glow_artificer_cult
       map: [ "enum.ConstructVisualsState.Glow" ]
-  - type: Construct
+  - type: WhiteDreamConstruct
     # Brittle shell, cracks like the runed metal it is made of.
     shatterSound:
       collection: GlassBreak
@@ -227,7 +227,7 @@
     thresholds:
       0: Alive
       120: Dead
-  - type: Construct
+  - type: WhiteDreamConstruct
     # It dissipates rather than breaks.
     shatterSound:
       path: /Audio/WhiteDream/BloodCult/wraith_phase.ogg
@@ -276,7 +276,7 @@
     thresholds:
       0: Alive
       200: Dead
-  - type: Construct
+  - type: WhiteDreamConstruct
     # The herald falling is meant to be heard across the room.
     shatterSound:
       path: /Audio/WhiteDream/BloodCult/resonator_blast.ogg
@@ -302,7 +302,7 @@
   - type: Sprite
     sprite: _Whiskey/BloodCult/Mobs/constructs.rsi # Whiskey
     state: shade # Whiskey
-  - type: Construct
+  - type: WhiteDreamConstruct
     # A spirit doesn't shatter, it is pulled back through the veil.
     shatterSound:
       path: /Audio/WhiteDream/BloodCult/veilout.ogg
@@ -355,7 +355,7 @@
       map: [ "enum.ConstructVisualsState.Sprite" ]
     - state: glow_artificer_holy
       map: [ "enum.ConstructVisualsState.Glow" ]
-  - type: Construct
+  - type: WhiteDreamConstruct
     actions:
     - ActionSummonSoulStoneHoly
   - type: GenericVisualizer

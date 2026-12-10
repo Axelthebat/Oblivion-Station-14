@@ -44,8 +44,8 @@
     resistance: 2
   - type: RCDDeconstructable
     deconstructable: false
-  - type: RunedDoor
-  - type: Repulse
+  - type: WhiteDreamRunedDoor
+  - type: WhiteDreamRepulse
   - type: RepulseOnTouch
   - type: PlacementReplacement
     key: walls

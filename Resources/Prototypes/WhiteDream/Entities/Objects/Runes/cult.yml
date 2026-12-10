@@ -37,7 +37,7 @@
     # WhiteDream - 1 tile meant a second cultist could only ever stand orthogonally, and even then
     # right on the edge. Conversion needs two of us, so give them room to stand.
     runeActivationRange: 1.5
-  - type: CultRuneOffering
+  - type: WhiteDreamCultRuneOffering
 
 # Funky - spawned automatically around the blood rift. Cannot be drawn by hand.
 - type: entity
@@ -66,7 +66,7 @@
     state: strength
   - type: CultRuneBase
     invokePhrase: "Qu'laris ver'don, thal'sorin mik'thar!"
-  - type: CultRuneEmpower
+  - type: WhiteDreamCultRuneEmpower
 
 - type: entity
   parent: CultRuneBase
@@ -78,7 +78,7 @@
     state: teleport
   - type: CultRuneBase
     invokePhrase: "Sas'so c'arta forbici!"
-  - type: CultRuneTeleport
+  - type: WhiteDreamCultRuneTeleport
   - type: UserInterface
     interfaces:
       enum.ListViewSelectorUiKey.Key:
@@ -96,7 +96,7 @@
     state: revive
   - type: CultRuneBase
     invokePhrase: "Pasnar val'keriam usinar. Savrae ines amutan. Yam'toth remium il'tarat!"
-  - type: CultRuneRevive
+  - type: WhiteDreamCultRuneRevive
 
 - type: entity
   parent: CultRuneBase
@@ -125,7 +125,7 @@
   - type: CultRuneBase
     requiredInvokers: 3
     invokePhrase: "N'ath reth sh'yro eth d'rekkathnor!"
-  - type: CultRuneSummon
+  - type: WhiteDreamCultRuneSummon
   - type: UserInterface
     interfaces:
       enum.ListViewSelectorUiKey.Key:
@@ -145,7 +145,7 @@
     activationDamage:
       types:
         Slash: 35
-  - type: CultRuneBloodBoil
+  - type: WhiteDreamCultRuneBloodBoil
 
 - type: entity
   parent: CultRuneBase
@@ -168,7 +168,7 @@
     activationDamage:
       types:
         Slash: 35
-  - type: CultRuneApocalypse
+  - type: WhiteDreamCultRuneApocalypse
   - type: GenericVisualizer
     visuals:
       enum.ApocalypseRuneVisuals.Used:
@@ -193,7 +193,7 @@
     invokePhrase: "TOK-LYR RQA-NAP G'OLT-ULOFT!!!"
     triggerRendingMarkers: true
     canBeErased: false
-  - type: CultRuneRending
+  - type: WhiteDreamCultRuneRending
   - type: GenericVisualizer
     visuals:
       enum.RendingRuneVisuals.Active:

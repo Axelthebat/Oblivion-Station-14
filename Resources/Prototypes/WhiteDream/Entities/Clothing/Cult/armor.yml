@@ -34,7 +34,7 @@
   - type: ToggleableClothing
     clothingPrototypes:
       head: ClothingHeadHelmetCultArmor
-  - type: CultItem
+  - type: WhiteDreamCultItem
 
 - type: entity
   parent: ClothingHeadHardsuitBase
@@ -64,7 +64,7 @@
     sprite: WhiteDream/BloodCult/Entities/Clothes/Outer/cult_robe.rsi
   - type: Clothing
     sprite: WhiteDream/BloodCult/Entities/Clothes/Outer/cult_robe.rsi
-  - type: CultItem
+  - type: WhiteDreamCultItem
   - type: ClothingSpeedModifier
     walkModifier: 1.25
     sprintModifier: 1.25
@@ -158,7 +158,7 @@
         Heat: 0.6
   - type: StaminaResistance # 25% stamina resist
     damageCoefficient: 0.75
-  - type: CultItem
+  - type: WhiteDreamCultItem
 
 # WhiteDream - summoned variant of the upstream cult helmet, original left alone.
 - type: entity
@@ -181,7 +181,7 @@
         Piercing: 0.6
         Ballistic: 0.6
         Heat: 0.6
-  - type: CultItem
+  - type: WhiteDreamCultItem
 
 # WhiteDream - summoned boots. The chapel's ClothingShoesCult is left untouched.
 - type: entity
@@ -196,4 +196,4 @@
     state: icon
   - type: Clothing
     sprite: WhiteDream/BloodCult/Clothing/cult_boots.rsi
-  - type: CultItem
+  - type: WhiteDreamCultItem

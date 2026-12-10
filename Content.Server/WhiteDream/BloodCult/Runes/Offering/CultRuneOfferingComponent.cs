@@ -9,6 +9,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.WhiteDream.BloodCult.Runes.Offering;
 
 [RegisterComponent]
+[ComponentProtoName("WhiteDreamCultRuneOffering")]
 public sealed partial class CultRuneOfferingComponent : Component
 {
     /// <summary>

@@ -42,7 +42,7 @@
     - TauCetiBasic
     - Eldritch
   - type: IsDeadIC
-  - type: SoulShard
+  - type: WhiteDreamSoulShard
 
 - type: entity
   parent: SoulShard
@@ -60,7 +60,7 @@
   parent: SoulShard
   id: SoulShardHoly
   components:
-  - type: SoulShard
+  - type: WhiteDreamSoulShard
     isBlessed: true
 
 - type: entity

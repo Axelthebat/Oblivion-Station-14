@@ -9,6 +9,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared.WhiteDream.BloodCult.Constructs;
 
 [RegisterComponent]
+[ComponentProtoName("WhiteDreamConstruct")]
 public sealed partial class ConstructComponent : Component, IAntagStatusIconComponent
 {
     [DataField]

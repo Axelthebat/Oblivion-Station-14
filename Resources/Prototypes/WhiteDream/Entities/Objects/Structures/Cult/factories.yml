@@ -41,7 +41,7 @@
         sound:
           collection: MetalBreak
   - type: Appearance
-  - type: TimedFactory
+  - type: WhiteDreamTimedFactory
   - type: UserInterface
     interfaces:
       enum.RadialSelectorUiKey.Key:
@@ -63,7 +63,7 @@
   components:
   - type: Sprite
     sprite: WhiteDream/BloodCult/Entities/Structures/altar.rsi
-  - type: TimedFactory
+  - type: WhiteDreamTimedFactory
     productionSound:
       path: /Audio/WhiteDream/BloodCult/rites.ogg
     entries:
@@ -81,7 +81,7 @@
   components:
   - type: Sprite
     sprite: WhiteDream/BloodCult/Entities/Structures/forge.rsi
-  - type: TimedFactory
+  - type: WhiteDreamTimedFactory
     productionSound:
       path: /Audio/WhiteDream/BloodCult/enter_blood.ogg
     entries:
@@ -106,7 +106,7 @@
   components:
   - type: Sprite
     sprite: WhiteDream/BloodCult/Entities/Structures/archives.rsi
-  - type: TimedFactory
+  - type: WhiteDreamTimedFactory
     productionSound:
       path: /Audio/WhiteDream/BloodCult/magic.ogg
     entries:
