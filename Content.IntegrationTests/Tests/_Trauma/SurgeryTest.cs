@@ -151,7 +151,7 @@ public sealed class SurgeryTest : InteractionTest
             // direct-heal phase below starts from a known state.
             Assert.That(SumSeverities(wounds).Float(), Is.LessThan(amount.Float() / 4),
                 "Wounds did not collapse after regular healing");
-            _wound.TryHealWounds(head.AsNullable(), FixedPoint2.New(1000), out _);
+            _wound.TryHealWounds(head, FixedPoint2.New(1000), out _);
             foreach (var healed in wounds)
                 AssertHealed(healed);
 
