@@ -25,7 +25,10 @@ Categorias `MapTests`/`GameRuleTests` seguem nos jobs próprios. Os três shards
 
 ### Observações operacionais
 
-- Intermitentes conhecidos de engine/harness: `WelderCausesEyeDamageTest` (ChatBox disposed), `RepairTest` (`ResetPredictedEntities`), download de log ocasionalmente `BlobNotFound` (usar artifacts XML do NUnit, que são arquivados por shard).
+- Intermitentes conhecidos de engine/harness:
+  - `WelderCausesEyeDamageTest`: `DebugAssertException: Control has been disposed` em `ChatBox.OnMessageAdded` / `Control.AddChild` — corrida de UI do cliente; alterna entre verde/vermelho em runs com o mesmo código (verde em `29bf778ed3`, vermelho em `a118899fa3`, `68207ab7ba`, `3fec7ee932`). Não é conteúdo do fork; acompanhar e, se persistir após o sync com o Trauma (engine mais novo), reportar ao upstream do RobustToolbox.
+  - `RepairTest`: `Collection was modified` em `ClientGameStateManager.ResetPredictedEntities` — mesma natureza de corrida no cliente.
+  - Download de log ocasionalmente `BlobNotFound` (usar artifacts XML do NUnit, arquivados por shard; atenção: o writer paralelo do NUnit pode desalinhar `fullname`↔mensagem no XML, então conferir por conteúdo).
 - 5 workflows `pull_request_target` (Labels PR/Size/Untriaged, Close PRs on master, Check Merge Conflicts) falham com `startup_failure` sem detalhe na API — aparente limitação do ambiente; registrado como pendência externa, não bloqueia o pipeline principal.
 - O passo de arquivar resultados (`if: always()`) roda nos shards; no job monolítico antigo o cancelamento do runner o pulava.
 
