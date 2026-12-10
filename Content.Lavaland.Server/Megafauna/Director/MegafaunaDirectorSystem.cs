@@ -13,6 +13,7 @@ using Content.Shared.Mobs.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Configuration;
 using Robust.Shared.Timing;
+using Content.Shared.GameTicking.Events;
 
 namespace Content.Lavaland.Server.Megafauna.Director;
 
