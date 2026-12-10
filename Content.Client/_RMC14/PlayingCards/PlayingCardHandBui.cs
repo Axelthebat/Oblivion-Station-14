@@ -62,6 +62,14 @@ public sealed partial class PlayingCardHandBui : BoundUserInterface
         if (!EntMan.TryGetComponent(Owner, out PlayingCardHandComponent? hand))
             return;
 
+        // Another player flipped the hand face down: close instead of showing
+        // faces, and never offer specific-card selection.
+        if (!hand.FaceUp)
+        {
+            Close();
+            return;
+        }
+
         _menu.Cards.Children.Clear();
 
         for (var i = 0; i < hand.Cards.Count; i++)
@@ -93,7 +101,7 @@ public sealed partial class PlayingCardHandBui : BoundUserInterface
             var cardIndex = i;
             button.OnButtonDown += _ =>
             {
-                SendPredictedMessage(new PlayingCardHandBuiMsg(cardIndex));
+                SendPredictedMessage(new PlayingCardHandBuiMsg(cardIndex, encoded));
                 Close();
             };
 

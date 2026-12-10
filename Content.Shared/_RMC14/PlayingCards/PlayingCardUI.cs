@@ -15,7 +15,8 @@ public enum PlayingCardHandUi
 }
 
 [Serializable, NetSerializable]
-public sealed class PlayingCardHandBuiMsg(int cardIndex) : BoundUserInterfaceMessage
+public sealed class PlayingCardHandBuiMsg(int cardIndex, int expectedCard) : BoundUserInterfaceMessage
 {
     public readonly int CardIndex = cardIndex;
+    public readonly int ExpectedCard = expectedCard;
 }

@@ -93,6 +93,13 @@ public abstract partial class SharedPlayingCardSystem : EntitySystem
         if (args.Actor is not { Valid: true } user)
             return;
 
+        if (!ent.Comp.FaceUp)
+            return;
+
+        if (args.CardIndex < 0 || args.CardIndex >= ent.Comp.Cards.Count ||
+            ent.Comp.Cards[args.CardIndex] != args.ExpectedCard)
+            return;
+
         DrawSpecificCard(ent, user, args.CardIndex);
     }
 
@@ -110,6 +117,16 @@ public abstract partial class SharedPlayingCardSystem : EntitySystem
     private void OnCardExamined(Entity<PlayingCardComponent> ent, ref ExaminedEvent args)
     {
         if (!ent.Comp.FaceUp)
+        {
+            args.PushMarkup(Loc.GetString("rmc-playing-card-examine-face-down"));
+            return;
+        }
+
+        // A face-up card held by someone else does not reveal its rank/suit to
+        // other examiners; mirror the hand-examine holder check.
+        if (_container.TryGetContainingContainer(ent.Owner, out var container) &&
+            container.Owner != args.Examiner &&
+            _hands.IsHolding(container.Owner, ent.Owner))
         {
             args.PushMarkup(Loc.GetString("rmc-playing-card-examine-face-down"));
             return;
@@ -366,7 +383,10 @@ public abstract partial class SharedPlayingCardSystem : EntitySystem
         foreach (var netEntity in args.Entities)
         {
             var entity = GetEntity(netEntity);
-            if (!Exists(entity))
+            // A card claimed by another pickup in the same tick is queued for
+            // deletion but still exists with its components until deletion runs.
+            // Skip anything already terminating so two decks cannot both receive it.
+            if (!Exists(entity) || TerminatingOrDeleted(entity))
                 continue;
 
             if (ent.Comp.CardOrder.Count >= ent.Comp.MaxCards)
@@ -374,12 +394,31 @@ public abstract partial class SharedPlayingCardSystem : EntitySystem
 
             if (_cardQuery.TryComp(entity, out var card))
             {
+                // Revalidate at completion time: the card may have been taken
+                // into another player's hand during the delay. Loose cards in
+                // range stay eligible; contained cards do not unless the user
+                // is the one holding them.
+                if (_container.TryGetContainingContainer(entity, out var cardContainer) &&
+                    cardContainer.Owner != args.User)
+                    continue;
+
+                if (!_interaction.InRangeUnobstructed(args.User, entity))
+                    continue;
+
                 ent.Comp.CardOrder.Add(EncodeCard(card.Suit, card.Rank));
                 QueueDel(entity);
                 added++;
             }
             else if (_handQuery.TryComp(entity, out var hand))
             {
+                // Same revalidation for whole hands being scooped up.
+                if (_container.TryGetContainingContainer(entity, out var handContainer) &&
+                    handContainer.Owner != args.User)
+                    continue;
+
+                if (!_interaction.InRangeUnobstructed(args.User, entity))
+                    continue;
+
                 var handAdded = 0;
                 for (var i = 0; i < hand.Cards.Count; i++)
                 {
