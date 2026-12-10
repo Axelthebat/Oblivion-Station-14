@@ -55,10 +55,12 @@ public sealed class ESTileFireTest : AtmosTest
                     Assert.That(entMan.HasComponent<OnFireComponent>(source), Is.True);
                 });
 
-                // Drive the component to its production spread threshold, then raise
+                // Drive the component past its production spread threshold, then raise
                 // the same edge-spreader event used by the simulation update loop.
+                // The handler re-checks the threshold with a random 0.75-1.25x factor,
+                // so sitting exactly on the minimum makes this test a coin flip.
                 tileFire.BaseSpreadChance = 1f;
-                flammable.FireStacks = tileFire.MinFirestacksToSpread;
+                flammable.FireStacks = tileFire.MinFirestacksToSpread * 1.3f;
                 break;
             }
 

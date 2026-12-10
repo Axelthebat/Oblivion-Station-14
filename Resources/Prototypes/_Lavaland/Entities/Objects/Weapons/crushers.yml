@@ -59,6 +59,14 @@
       upgrade_slot_main: !type:ContainerSlot
       upgrade_slot_blade: !type:ContainerSlot
       upgrade_slot_handle: !type:ContainerSlot
+      trophy_slot_1: !type:ContainerSlot
+      trophy_slot_2: !type:ContainerSlot
+      trophy_slot_3: !type:ContainerSlot
+      trophy_slot_4: !type:ContainerSlot
+      trophy_slot_5: !type:ContainerSlot
+      trophy_slot_6: !type:ContainerSlot
+      trophy_slot_7: !type:ContainerSlot
+      trophy_slot_8: !type:ContainerSlot
   - type: ItemSlots
     slots:
       flashlight:
@@ -101,6 +109,78 @@
         whitelist:
           tags:
           - CrusherUpgradeBlade
+      trophy_slot_1:
+        name: weapon-upgrade-slot-name-trophy
+        swap: false
+        priority: 7
+        insertDelay: 3.0
+        ejectDelay: 1.5
+        whitelist:
+          components:
+          - CrusherTrophy
+      trophy_slot_2:
+        name: weapon-upgrade-slot-name-trophy
+        swap: false
+        priority: 7
+        insertDelay: 3.0
+        ejectDelay: 1.5
+        whitelist:
+          components:
+          - CrusherTrophy
+      trophy_slot_3:
+        name: weapon-upgrade-slot-name-trophy
+        swap: false
+        priority: 7
+        insertDelay: 3.0
+        ejectDelay: 1.5
+        whitelist:
+          components:
+          - CrusherTrophy
+      trophy_slot_4:
+        name: weapon-upgrade-slot-name-trophy
+        swap: false
+        priority: 7
+        insertDelay: 3.0
+        ejectDelay: 1.5
+        whitelist:
+          components:
+          - CrusherTrophy
+      trophy_slot_5:
+        name: weapon-upgrade-slot-name-trophy
+        swap: false
+        priority: 7
+        insertDelay: 3.0
+        ejectDelay: 1.5
+        whitelist:
+          components:
+          - CrusherTrophy
+      trophy_slot_6:
+        name: weapon-upgrade-slot-name-trophy
+        swap: false
+        priority: 7
+        insertDelay: 3.0
+        ejectDelay: 1.5
+        whitelist:
+          components:
+          - CrusherTrophy
+      trophy_slot_7:
+        name: weapon-upgrade-slot-name-trophy
+        swap: false
+        priority: 7
+        insertDelay: 3.0
+        ejectDelay: 1.5
+        whitelist:
+          components:
+          - CrusherTrophy
+      trophy_slot_8:
+        name: weapon-upgrade-slot-name-trophy
+        swap: false
+        priority: 7
+        insertDelay: 3.0
+        ejectDelay: 1.5
+        whitelist:
+          components:
+          - CrusherTrophy
   - type: ItemMapper
     # Imagine if this would support displacement maps.
     # Not that important, but probably required if gun upgrades will become a major mechanic
