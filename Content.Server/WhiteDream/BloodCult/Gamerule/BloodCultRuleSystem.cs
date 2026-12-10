@@ -111,13 +111,13 @@ public sealed partial class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleCo
     }
 
     protected override void AppendRoundEndText(
-        EntityUid uid,
-        BloodCultRuleComponent component,
-        GameRuleComponent gameRule,
+        Entity<BloodCultRuleComponent> rule,
         ref RoundEndTextAppendEvent args
     )
     {
-        base.AppendRoundEndText(uid, component, gameRule, ref args);
+        base.AppendRoundEndText(rule, ref args);
+        var component = rule.Comp;
+        var uid = rule.Owner;
         var winText = Loc.GetString($"blood-cult-condition-{component.WinCondition.ToString().ToLower()}");
         args.AddLine(winText);
 
