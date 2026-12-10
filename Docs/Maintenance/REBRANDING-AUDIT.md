@@ -43,7 +43,7 @@ Não tocar no status de fork do GitHub, na origem do repositório, no histórico
 1. [x] README reescrito como Oblivion Station 14.
 2. [x] Varredura `.ftl` concluída (ver abaixo).
 3. [x] Revisão das demais superfícies concluída (ver abaixo): `.xaml`, `*.service`, YAML, JSON e Markdown classificados; só apresentação do produto foi substituída.
-4. [x] Gerar nova identidade visual (banner/avatar): `oblivion-banner.jpg`/`oblivion-avatar.jpg` originais do projeto (PIL), com atribuição atualizada em `.github/assets/attributions.yml`; arte antiga `whiskey-*.jpeg` removida da apresentação (histórico preservado no Git).
+4. [x] Gerar nova identidade visual (banner/avatar): arte oficial Oblivion fornecida pelo mantenedor (`oblivion-banner.jpg`/`oblivion-avatar.jpg`), com atribuição atualizada em `.github/assets/attributions.yml`; arte antiga `whiskey-*.jpeg` removida da apresentação (histórico preservado no Git).
 5. [ ] Validar por CI e revisão manual.
 
 ## Varredura .ftl (2026-12-09)
@@ -59,4 +59,4 @@ Não tocar no status de fork do GitHub, na origem do repositório, no histórico
 ## Superfícies restantes (2026-12-10)
 
 - `CONTRIBUTING.pt-BR.md` (título e escopo): apresentação do projeto atual, substituída para Oblivion Station 14. A pasta de conteúdo novo segue `_Whiskey` por compatibilidade (identificador técnico, não apresentação).
-- Banner/avatar e template de PR (2026-12-10): arte nova original Oblivion (`oblivion-banner.jpg`/`oblivion-avatar.jpg`, eclipse gerado via PIL) substituindo `whiskey-*.jpeg` na apresentação, com `attributions.yml` atualizado (mesma licença AGPL-3.0-or-later da arte anterior); template de PR passou a apontar para as diretrizes deste repositório. Marcadores `<Whiskey>` de sincronismo, namespaces e chaves técnicas (`whiskey.translation.*`) preservados por rastreabilidade/compatibilidade.
+- Banner/avatar e template de PR (2026-12-10): arte oficial Oblivion fornecida pelo mantenedor (`oblivion-banner.jpg`/`oblivion-avatar.jpg`) substituindo `whiskey-*.jpeg` na apresentação, com `attributions.yml` atualizado (mesma licença AGPL-3.0-or-later da arte anterior); template de PR passou a apontar para as diretrizes deste repositório. Marcadores `<Whiskey>` de sincronismo, namespaces e chaves técnicas (`whiskey.translation.*`) preservados por rastreabilidade/compatibilidade.

@@ -2,6 +2,10 @@
   <img src=".github/assets/oblivion-banner.jpg" alt="Oblivion Station 14" width="900" />
 </p>
 
+<p align="center">
+  <img src=".github/assets/oblivion-avatar.jpg" alt="Emblema da Oblivion Station 14" width="160" />
+</p>
+
 <h1 align="center">Oblivion Station 14</h1>
 
 <p align="center">
@@ -59,7 +63,7 @@ Não aceitamos contribuições de baixo esforço, produzidas em massa ou geradas
 
 O código deste repositório é distribuído sob [AGPL-3.0-or-later](LICENSES/AGPL-3.0-or-later.txt). Arquivos provenientes de outros projetos preservam suas licenças originais; os textos disponíveis estão em [LICENSES](LICENSES/).
 
-Texturas (RSI) registram licença e copyright por estado nos campos `license` e `copyright` do `meta.json` de cada sprite; confira esses campos e os arquivos de atribuição antes de reutilizar qualquer asset.
+Texturas (RSI) registram licença e copyright nos campos `license` e `copyright` do `meta.json` de cada sprite (em geral no nível do sprite, com termos que podem variar por estado no texto de copyright); confira esses campos e os arquivos de atribuição antes de reutilizar qualquer asset. RSIs sem campo de licença exigem revisão antes de redistribuição comercial.
 
 A maioria dos assets de mídia usa [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), salvo indicação diferente no arquivo de atribuição correspondente. Alguns assets usam [CC-BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) ou outra licença não comercial e precisam ser removidos antes de qualquer distribuição comercial.
 
