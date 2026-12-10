@@ -85,8 +85,6 @@
         mask: [ FullTileMask ]
         layer: [ WallLayer ]
         density: 4000
-  - type: RustRequiresPathStage
-    pathStage: 11
   - type: Penetratable
     penetrateDamage: 1
     damagePenalty: 0.1
@@ -147,8 +145,6 @@
         mask: [ FullTileMask ]
         layer: [ WallLayer ]
         density: 4000
-  - type: RustRequiresPathStage
-    pathStage: 11
   - type: Penetratable
     penetrateDamage: 1
     damagePenalty: 0.1
