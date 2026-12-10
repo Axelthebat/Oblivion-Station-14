@@ -82,6 +82,15 @@ public sealed partial class GenericFieldGeneratorSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
+    private void OnParentChanged(Entity<GenericFieldGeneratorComponent> ent, ref EntParentChangedMessage args)
+    {
+        // Current engine pin: grid transfers raise EntParentChangedMessage
+        // but not AnchorStateChangedEvent.
+        if (args.Transform.Anchored)
+            GridCheck(ent);
+    }
+
+    [SubscribeLocalEvent]
     private void OnComponentRemoved(Entity<GenericFieldGeneratorComponent> ent, ref ComponentRemove args)
     {
         RemoveConnections(ent);

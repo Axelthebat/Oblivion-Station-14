@@ -13,6 +13,7 @@ public partial class RadiationSystem
         SubscribeLocalEvent<RadiationBlockerComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<RadiationBlockerComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<RadiationBlockerComponent, AnchorStateChangedEvent>(OnAnchorChanged);
+        SubscribeLocalEvent<RadiationBlockerComponent, EntParentChangedMessage>(OnParentChanged);
 
         SubscribeLocalEvent<RadiationBlockerComponent, DoorStateChangedEvent>(OnDoorChanged);
 
@@ -43,6 +44,20 @@ public partial class RadiationSystem
         {
             RemoveTile(uid, component);
         }
+    }
+
+    private void OnParentChanged(EntityUid uid, RadiationBlockerComponent component, ref EntParentChangedMessage args)
+    {
+        // Current engine pin: grid transfers raise EntParentChangedMessage
+        // but not AnchorStateChangedEvent.
+        if (!args.Transform.Anchored)
+            return;
+
+        // probably grid was split
+        // we need to remove entity from old resistance map
+        RemoveTile(uid, component);
+        // and move it to the new one
+        AddTile(uid, component);
     }
 
     private void OnDoorChanged(EntityUid uid, RadiationBlockerComponent component, DoorStateChangedEvent args)

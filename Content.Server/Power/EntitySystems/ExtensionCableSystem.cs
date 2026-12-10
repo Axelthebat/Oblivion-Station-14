@@ -23,8 +23,10 @@ namespace Content.Server.Power.EntitySystems
 
             //Anchoring
             SubscribeLocalEvent<ExtensionCableReceiverComponent, AnchorStateChangedEvent>(OnReceiverAnchorStateChanged);
+            SubscribeLocalEvent<ExtensionCableReceiverComponent, EntParentChangedMessage>(OnReceiverParentChanged);
 
             SubscribeLocalEvent<ExtensionCableProviderComponent, AnchorStateChangedEvent>(OnProviderAnchorStateChanged);
+            SubscribeLocalEvent<ExtensionCableProviderComponent, EntParentChangedMessage>(OnProviderParentChanged);
         }
 
         #region Provider
@@ -84,6 +86,17 @@ namespace Content.Server.Power.EntitySystems
             // same as OnProviderShutdown
             provider.Comp.Connectable = false;
             ResetReceivers(provider);
+        }
+
+        private void OnProviderParentChanged(Entity<ExtensionCableProviderComponent> provider, ref EntParentChangedMessage args)
+        {
+            // Current engine pin: grid transfers raise EntParentChangedMessage
+            // but not AnchorStateChangedEvent.
+            if (!args.Transform.Anchored)
+                return;
+
+            Disconnect(provider);
+            Connect(provider);
         }
 
         private void ResetReceivers(Entity<ExtensionCableProviderComponent> provider)
@@ -193,6 +206,17 @@ namespace Content.Server.Power.EntitySystems
             {
                 Disconnect(receiver);
             }
+        }
+
+        private void OnReceiverParentChanged(Entity<ExtensionCableReceiverComponent> receiver, ref EntParentChangedMessage args)
+        {
+            // Current engine pin: grid transfers raise EntParentChangedMessage
+            // but not AnchorStateChangedEvent.
+            if (!args.Transform.Anchored)
+                return;
+
+            Disconnect(receiver);
+            Connect(receiver);
         }
 
         private void Connect(Entity<ExtensionCableReceiverComponent> receiver)

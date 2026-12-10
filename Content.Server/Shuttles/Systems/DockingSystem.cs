@@ -98,6 +98,25 @@ public sealed partial class DockingSystem : SharedDockingSystem
     }
 
     [SubscribeLocalEvent]
+    private void OnParentChanged(Entity<DockingComponent> entity, ref EntParentChangedMessage args)
+    {
+        // Current engine pin: grid transfers raise EntParentChangedMessage
+        // but not AnchorStateChangedEvent.
+        var uid = entity.Owner;
+        var component = entity.Comp;
+
+        if (!component.Docked)
+            return;
+
+        var otherDock = component.DockedWith;
+        var other = Comp<DockingComponent>(otherDock!.Value);
+
+        Undock(entity);
+        Dock((uid, component), (otherDock.Value, other));
+        _console.RefreshShuttleConsoles();
+    }
+
+    [SubscribeLocalEvent]
     private void OnRequestUndock(EntityUid uid, ShuttleConsoleComponent component, UndockRequestMessage args)
     {
         if (!TryGetEntity(args.DockEntity, out var dockEnt) ||
