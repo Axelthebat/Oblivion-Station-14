@@ -44,18 +44,19 @@ Lista completa em `/home/axel/.local/share/oblivion-station/upstream-merge-confl
 
 Ordem obrigatória: primeiro a master precisa ficar saudável com a PR #9 (supressão NU1902/NU1903 + correções de teste) e com o README rebrandeado da PR #8. Depois:
 
-0. **PR prévia só do submodule**: bump de `RobustToolbox` para o gitlink da revisão do Trauma efetivamente integrada, em PR separada tocando apenas o submodule. Motivo: `no-submodule-update.yml` reprova qualquer PR que altere o submodule junto de outros arquivos — commits separados na mesma PR não mudam o diff verificado.
-1. Branch `maintenance/upstream-sync` a partir da master nova.
-2. `git merge upstream/master` (fetch já feito; refazer antes e re-medir ahead/behind — o ponteiro do engine é o `gitlink` da revisão integrada naquele momento, não um SHA fixo).
-3. Resolver os 85 conflitos em grupos, nesta ordem:
+0. **Fixar a revisão do Trauma a integrar**: fazer fetch de `upstream` e registrar o SHA-alvo como `<upstream-rev>`, conferindo o gitlink de `RobustToolbox` presente nessa revisão. Toda a sincronização usa exatamente essa revisão — nunca a ponta móvel `upstream/master`. Se `upstream/master` avançar antes do merge, repetir este passo (e o passo 1) para a nova revisão.
+1. **PR prévia só do submodule**: bump de `RobustToolbox` para o gitlink presente em `<upstream-rev>`, em PR separada tocando apenas o submodule. Motivo: `no-submodule-update.yml` reprova qualquer PR que altere o submodule junto de outros arquivos — commits separados na mesma PR não mudam o diff verificado.
+2. Branch `maintenance/upstream-sync` a partir da master nova.
+3. `git merge <upstream-rev>` (a revisão fixada no passo 0; re-medir ahead/behind contra ela antes de mergear).
+4. Resolver os 85 conflitos em grupos, nesta ordem:
    - **Workflows (4)**: manter/adaptar os de CI nossos (build-test-debug etc. não conflitaram; os 4 do Trauma prevalecem, revisando `publish.yml` com cuidado).
-   - **Submodule**: aceitar o gitlink da revisão do Trauma integrada no passo 2 (QuietToolbox acompanha o engine deles); se a PR prévia do passo 0 já o atualizou, o merge só o confirma.
+   - **Submodule**: aceitar o gitlink de `<upstream-rev>` (QuietToolbox acompanha o engine deles); se a PR prévia do passo 1 já o atualizou, o merge só o confirma.
    - **C# core (21)**: GameTicker, Chat, SharedActions, Doors, Melee, Plant, PDA/Stealth — resolver mantendo adaptações PT-BR/Whiskey onde houver (marcadores `<Whiskey>`/`<Trauma>` ajudam a localizar).
    - **Trauma/Goob/Lavaland (10)**: upstream tende a prevalecer; preservar ports Whiskey (ex.: DWAINE não conflitou).
    - **Resources (47)**: `.yml` de protótipos manter os dois lados quando aditivo; `.xml` de mapas decidir caso a caso (mapa do Trauma × mapa do Whiskey); `.ftl` mesclar chaves.
    - **README/changelog**: prevalece a versão Oblivion (README rebrandeado na PR #8, já integrada neste ponto; changelog do Trauma entra como histórico do upstream).
-4. CI remota completa + CodeRabbit; corrigir apontamentos legítimos.
-5. Se a compilação quebrar por drift de API em código Whiskey (fora dos 85), corrigir em commits separados na mesma branch.
+5. CI remota completa + CodeRabbit; corrigir apontamentos legítimos.
+6. Se a compilação quebrar por drift de API em código Whiskey (fora dos 85), corrigir em commits separados na mesma branch.
 
 ## Mecanismo futuro de sincronização
 
