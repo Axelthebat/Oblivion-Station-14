@@ -36,6 +36,10 @@ public sealed partial class MegafaunaDirectorSystem : EntitySystem
     {
         base.Initialize();
 
+        // Game-clock based: CurTime is not unix time, so _roundStartedAt must
+        // never stay at TimeSpan.Zero once systems are running.
+        _roundStartedAt = _timing.CurTime;
+
         SubscribeLocalEvent<MegafaunaDirectorComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<MegafaunaDirectorComponent, AggressorAddedEvent>(OnAggressorAdded);
         SubscribeLocalEvent<MegafaunaDirectorComponent, MobStateChangedEvent>(OnMobStateChanged);
