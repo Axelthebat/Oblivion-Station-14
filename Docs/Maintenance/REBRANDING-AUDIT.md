@@ -1,7 +1,7 @@
 # Auditoria de rebranding
 
-Atualizado: 2026-12-09
-Estado: auditoria inicial (read-only). Nenhuma referência foi alterada ainda.
+Atualizado: 2026-12-10
+Estado: substituições de apresentação concluídas (README, `.ftl`, moeda, guias de contribuição); resta apenas a arte nova de banner/avatar quando houver assets.
 
 ## Regra de decisão (diretriz do dono + seção 5 da missão)
 
@@ -53,5 +53,9 @@ Não tocar no status de fork do GitHub, na origem do repositório, no histórico
   - `_ES/lobby/closed.ftl` (pt-BR e en-US): "Whiskey Station" → "Oblivion Station 14".
   - `_ES/theater/stagehand.ftl` (pt-BR e en-US): idem.
   - `_Trauma/launcher/launcher-connecting.ftl` (pt-BR "Estação Whiskey" e en-US "Whiskey Station") → "Oblivion Station 14".
-  - `_Goobstation/servercurrency` e `_Trauma/servercurrency`: "Whiskey Coin(s)" → "Oblivion Coin(s)" (moeda do servidor).
+  - `_Goobstation/servercurrency` e `_Trauma/servercurrency`: "Whiskey Coin(s)" → "Oblivion Coin(s)" (moeda do servidor). No pt-BR, os nomes traduzidos ("Moeda(s) de uísque") não casavam com o literal em inglês varrido; substituídos para "Moeda(s) Oblivion" para alinhar saldo e preços (2026-12-10).
 - Preservado: ids técnicos (`WhiskeyDwaine*`, armas, mood effects), conteúdo (bebidas, alfabeto fonético, dataset de nomes, barsign), lore ("Whiskey feed system") e a aba "Whiskey" do changelog (`WhiskeyChangelog.yml` é o registro histórico do fork e o `WhiskeyChangelogTest` fixa esse nome).
+
+## Superfícies restantes (2026-12-10)
+
+- `CONTRIBUTING.pt-BR.md` (título e escopo): apresentação do projeto atual, substituída para Oblivion Station 14. A pasta de conteúdo novo segue `_Whiskey` por compatibilidade (identificador técnico, não apresentação).
