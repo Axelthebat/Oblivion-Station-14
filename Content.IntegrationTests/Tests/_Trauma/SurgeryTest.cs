@@ -171,10 +171,10 @@ public sealed class SurgeryTest : InteractionTest
             // The owner heal must fully heal the Heat wounds it matches; check
             // that before the cleanup below can mask a partial Heat heal.
             // (Severity only: blockers defer deletion, not healing.)
-            foreach (var wound in wounds)
+            foreach (var heatWound in wounds)
             {
-                if (wound.Comp.DamageType == "Heat")
-                    Assert.That(wound.Comp.WoundSeverityPoint, Is.EqualTo(FixedPoint2.Zero), "Heat wound was not fully healed by TryHealWoundsOnOwner");
+                if (heatWound.Comp.DamageType == "Heat")
+                    Assert.That(heatWound.Comp.WoundSeverityPoint, Is.EqualTo(FixedPoint2.Zero), "Heat wound was not fully healed by TryHealWoundsOnOwner");
             }
             // The applied Heat can convert into wounds of other damage types,
             // which a Heat-only specifier cannot heal. Clear every remaining
