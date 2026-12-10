@@ -74,7 +74,7 @@ public sealed partial class ShadekinSystem : EntitySystem
     [Dependency] private SharedEnsnareableSystem _ensnareable = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private StatusEffectsSystem _status = default!;
-    [Dependency] private SharedGameTicker _gameTicker = default!;
+    [Dependency] private GameTicker _gameTicker = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private ExamineSystemShared _examine = default!;
     [Dependency] private CommonLanguageSystem _language = default!;
@@ -377,7 +377,7 @@ public sealed partial class ShadekinSystem : EntitySystem
                 return;
         }
         // Whiskey: iniciar regra de jogo é do GameTicker do servidor, e o
-        // SharedGameTicker daqui não expõe isso. Levantamos evento e quem
+        // GameTicker daqui não expõe isso. Levantamos evento e quem
         // resolve é o GarantirEscuridaoSystem, no lado servidor.
         var ev = new GarantirEscuridaoEvent(_theDarkMap);
         RaiseLocalEvent(ref ev);

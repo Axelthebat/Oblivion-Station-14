@@ -43,7 +43,7 @@ public sealed partial class ESJobDisplay : BoxContainer
         _visualBody = _entityManager.System<SharedVisualBodySystem>();
         _stationSpawning = _entityManager.System<SharedStationSpawningSystem>();
 
-        SetJob(SharedGameTicker.FallbackOverflowJob);
+        SetJob(GameTicker.FallbackOverflowJob);
     }
 
     public void SetJob(ProtoId<JobPrototype> job)
