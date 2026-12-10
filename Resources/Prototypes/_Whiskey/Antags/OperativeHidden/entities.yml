@@ -191,7 +191,6 @@
   save: false
   categories: [ HideSpawnMenu ]
   components:
-  - type: Actions
   - type: NativeAntagPatient
     speechSoundToken: 2
     actionJumpId: ZombieJump
