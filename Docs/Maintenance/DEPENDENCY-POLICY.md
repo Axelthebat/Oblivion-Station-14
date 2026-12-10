@@ -28,7 +28,7 @@ Nota sobre a alternativa gratuita: a Six Labors oferece chaves **Community** gra
 ### Avaliação de risco
 
 - Uso no repositório: processamento de imagens locais e confiáveis (RSI/PNG do próprio conteúdo, screenshots, geração de parallax em `Content.Client`, `Content.MapRenderer` e `Content.Goobstation.Shared`).
-- Não há processamento de imagens recebidas de rede ou de usuários finais nesses caminhos. O job `test-map-render` decodifica assets do próprio repositório em PRs contra `master` — ou seja, a supressão também cobre esse caminho pré-merge, mas os inputs continuam sendo assets versionados e revisados no repositório, não dados de terceiros em runtime.
+- Não há processamento de imagens recebidas de rede ou de usuários finais nesses caminhos. O job `test-map-render` roda em PRs não-draft contra `master` **sem gate de revisão**: ele decodifica sprites de tiles controlados pela própria PR antes de qualquer review, então a supressão também cobre esse caminho pré-merge. A distinção relevante é: são assets do próprio repositório (versionados, sujeitos a review no merge), não dados de terceiros em runtime.
 - O upstream SS14 mantém a mesma versão (3.1.12) com a mesma justificativa de escopo de uso; o sandbox do engine **não** torna os caminhos de decodificação inacessíveis (a whitelist permite `Image.Load`), então a base real deste risco aceito é somente o escopo de inputs acima.
 
 ### Critérios de revisão
