@@ -135,6 +135,9 @@
 
 - type: entity
   id: OperativeHiddenPatientZombieProfile
+  # Detached profile: o startup repovoa as linguas e o UninitializedSaveTest
+  # reprova qualquer modificacao no spawn dos componentes deste perfil.
+  save: false
   categories: [ HideSpawnMenu ]
   components:
   - type: LanguageSpeaker
@@ -183,6 +186,9 @@
     state: Zombie
 - type: entity
   id: OperativeHiddenPatientComponents
+  # Detached components bundle: aplicado em runtime pelo NativeAntagBridgeSystem,
+  # que adiciona acoes/containers; nunca e colocado em mapa.
+  save: false
   categories: [ HideSpawnMenu ]
   components:
   - type: Actions
