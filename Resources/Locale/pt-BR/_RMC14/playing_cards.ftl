@@ -16,7 +16,11 @@ rmc-playing-card-examine-face-down = A carta está virada para baixo.
 rmc-playing-card-tooltip = {$rank} de {$suit}
 
 # Ações de carta
-rmc-playing-card-flip = Você vira a carta para {$direction}.
+rmc-playing-card-flip = Você vira a carta para { $direction ->
+    [up] cima
+    [down] baixo
+   *[other] {$direction}
+}.
 rmc-playing-card-draw = Você compra o {$rank} de {$suit}.
 rmc-playing-card-draw-hidden = Você compra uma carta.
 rmc-playing-card-draw-deck = Você compra uma carta do baralho.
@@ -58,7 +62,11 @@ rmc-playing-card-hand-examine-face-up = [bold][color=cyan]Virada para cima[/colo
 rmc-playing-card-hand-examine-flip = [bold][color=cyan]Virar[/color] [color=yellow]ALT + Ativar[/color][/bold] — Vira as cartas.
 
 # Ações de mão
-rmc-playing-card-hand-flip = Você vira a mão para {$direction}.
+rmc-playing-card-hand-flip = Você vira a mão para { $direction ->
+    [up] cima
+    [down] baixo
+   *[other] {$direction}
+}.
 rmc-playing-card-hand-shuffle = Você embaralha {THE($hand)}.
 rmc-playing-card-hand-empty = A mão está vazia!
 rmc-playing-card-merge-hands = Você junta as mãos. ({$count} cartas no total)
@@ -75,10 +83,10 @@ rmc-playing-card-verb-shuffle = Embaralhar
 
 # Nomes de entidades
 ent-RMCPlayingCardBase = Carta de baralho
+    .desc = Uma carta de baralho padrão.
 ent-RMCPlayingCard = Carta de baralho
+    .desc = Uma carta de baralho padrão.
 ent-RMCPlayingCardHand = Mão de cartas
+    .desc = Uma mão de cartas de baralho.
 ent-RMCPlayingCardDeck = Baralho de cartas
-desc-RMCPlayingCardBase = Uma carta de baralho padrão.
-desc-RMCPlayingCard = Uma carta de baralho padrão.
-desc-RMCPlayingCardHand = Uma mão de cartas de baralho.
-desc-RMCPlayingCardDeck = Um baralho padrão de 52 cartas de baralho.
+    .desc = Um baralho padrão de 52 cartas de baralho.

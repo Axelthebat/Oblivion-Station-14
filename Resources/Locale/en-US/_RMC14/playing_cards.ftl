@@ -74,10 +74,10 @@ rmc-playing-card-verb-pick = Pick card
 rmc-playing-card-verb-shuffle = Shuffle
 
 ent-RMCPlayingCardBase = Playing card
+    .desc = A standard playing card.
 ent-RMCPlayingCard = Playing card
+    .desc = A standard playing card.
 ent-RMCPlayingCardHand = Hand of cards
+    .desc = A hand of playing cards.
 ent-RMCPlayingCardDeck = Deck of cards
-desc-RMCPlayingCardBase = A standard playing card.
-desc-RMCPlayingCard = A standard playing card.
-desc-RMCPlayingCardHand = A hand of playing cards.
-desc-RMCPlayingCardDeck = A standard deck of 52 playing cards.
+    .desc = A standard deck of 52 playing cards.
