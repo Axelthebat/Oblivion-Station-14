@@ -132,10 +132,12 @@ public sealed class TryAllReactionsTest : GameTest
                             {
                                 Assert.That(foundProductsMap.TryFirstOrNull(
                                     x => x.Key.Key == reagent.Prototype && x.Key.Value == quantity,
-                                    out var foundProduct));
+                                    out var foundProduct),
+                                    $"reação {reactionPrototype.ID} deixou um reagente inesperado no beaker: {reagent.Prototype} x{quantity}");
                                 foundProductsMap[foundProduct!.Value.Key] = true;
                             }
-                            Assert.That(foundProductsMap.All(x => x.Value));
+                            Assert.That(foundProductsMap.All(x => x.Value),
+                                $"reação {reactionPrototype.ID} não produziu todos os produtos esperados");
                         });
                         // </Trauma>
                     });
