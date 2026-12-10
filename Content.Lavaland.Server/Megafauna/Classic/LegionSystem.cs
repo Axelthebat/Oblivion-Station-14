@@ -322,7 +322,7 @@ public sealed partial class LegionSystem : EntitySystem
         _spawnOnDeath.TryMarkQualifyingWeapon((root, rootLoot), args.User, args.Used);
     }
 
-legion handler removed (relay in SpawnOnDeathSystem)    private void OnSplitDamageChanged(Entity<LegionSplitComponent> ent, ref DamageChangedEvent args)
+    private void OnSplitDamageChanged(Entity<LegionSplitComponent> ent, ref DamageChangedEvent args)
     {
         if (ent.Comp.RootCarcass is not { } root ||
             !TryComp<SpawnLootOnDeathComponent>(root, out var rootLoot))
