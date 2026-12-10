@@ -29,7 +29,7 @@ O projeto adapta essa base para a comunidade PT-BR, com localização em portugu
 
 - **C# / .NET 10** (`global.json` fixa o SDK 10.0.100).
 - **Robust Toolbox** como submodule (`RobustToolbox`, apontando para o QuietToolbox do Trauma).
-- **YAML** para protótipos, mapas e localização.
+- **YAML** para protótipos e mapas; **Fluent** (`.ftl`) para localização (`Resources/Locale/en-US`, canônico, e `Resources/Locale/pt-BR`, tradução).
 - **GitHub Actions** para validação (YAML, RSI, RGA, mapas, empacotamento).
 
 ## Compilação e instalação
@@ -47,6 +47,10 @@ Consulte também o [guia de desenvolvimento do SS14](https://docs.spacestation14
 3. Mantenha a alteração focada, documente decisões e rode as validações aplicáveis.
 4. Confirme a autoria e a licença de todo código, áudio, textura ou asset adicionado.
 
+### Qualidade e uso de IA
+
+Não aceitamos contribuições de baixo esforço, produzidas em massa ou geradas integralmente por IA. Ferramentas assistivas não substituem autoria nem revisão: quem contribui deve compreender, revisar, testar e assumir responsabilidade por todo o conteúdo enviado.
+
 ## Status da CI
 
 [![Build & Test Debug](https://github.com/Axelthebat/Oblivion-Station-14/actions/workflows/build-test-debug.yml/badge.svg?branch=master)](https://github.com/Axelthebat/Oblivion-Station-14/actions/workflows/build-test-debug.yml)
@@ -54,6 +58,8 @@ Consulte também o [guia de desenvolvimento do SS14](https://docs.spacestation14
 ## Licenças
 
 O código deste repositório é distribuído sob [AGPL-3.0-or-later](LICENSES/AGPL-3.0-or-later.txt). Arquivos provenientes de outros projetos preservam suas licenças originais; os textos disponíveis estão em [LICENSES](LICENSES/).
+
+Texturas (RSI) registram licença e copyright por estado nos campos `license` e `copyright` do `meta.json` de cada sprite; confira esses campos e os arquivos de atribuição antes de reutilizar qualquer asset.
 
 A maioria dos assets de mídia usa [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), salvo indicação diferente no arquivo de atribuição correspondente. Alguns assets usam [CC-BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) ou outra licença não comercial e precisam ser removidos antes de qualquer distribuição comercial.
 
