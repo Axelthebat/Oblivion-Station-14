@@ -10,7 +10,7 @@
                 <controls1:ProgressTextureRect Name="Icon" Margin="0 0 5 0" VerticalAlignment="Center"/>
                 <RichTextLabel Name="TitleLabel" HorizontalExpand="True" VerticalAlignment="Center"/>
             </BoxContainer>
-            <customControls:HSeparator/>
+            <controls1:Separator StyleClasses="LowDivider"/>
             <BoxContainer Margin="0 0 0 0" HorizontalExpand="True">
                 <RichTextLabel Name="DescriptionLabel" HorizontalExpand="True"/>
             </BoxContainer>
