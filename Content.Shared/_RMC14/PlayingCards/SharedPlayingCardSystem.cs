@@ -10,6 +10,7 @@ using Content.Shared.Timing;
 using Content.Shared.Verbs;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
+using Robust.Shared.GameObjects;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
@@ -30,6 +31,7 @@ public abstract partial class SharedPlayingCardSystem : EntitySystem
     [Dependency] private ExamineSystemShared _examine = default!;
     [Dependency] protected SharedHandsSystem _hands = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private MetaDataSystem _meta = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] protected SharedPopupSystem _popup = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -44,6 +46,7 @@ public abstract partial class SharedPlayingCardSystem : EntitySystem
 
     private static readonly VerbCategory DrawCategory = new("rmc-playing-card-verb-category-draw", (string?) null);
     private const int DrawFiveCount = 5;
+    protected const int StackThreshold = 5;
 
     private const float AreaPickupRadius = 1f;
     private const float AreaPickupDelayPerCard = 0.1f;
@@ -435,7 +438,10 @@ public abstract partial class SharedPlayingCardSystem : EntitySystem
                 if (hand.Cards.Count == 0)
                     QueueDel(entity);
                 else
+                {
                     Dirty(entity, hand);
+                    UpdateHandName((entity, hand));
+                }
             }
         }
 
@@ -626,6 +632,14 @@ public abstract partial class SharedPlayingCardSystem : EntitySystem
 
     protected virtual void CombineCards(Entity<PlayingCardComponent> card1, Entity<PlayingCardComponent> card2, EntityUid user)
     {
+    }
+
+    protected void UpdateHandName(Entity<PlayingCardHandComponent> hand)
+    {
+        var name = hand.Comp.Cards.Count > StackThreshold
+            ? Loc.GetString("rmc-playing-card-stack-name")
+            : Loc.GetString("rmc-playing-card-hand-name");
+        _meta.SetEntityName(hand, name);
     }
 
     protected virtual void AddCardToHand(Entity<PlayingCardHandComponent> hand, Entity<PlayingCardComponent> card, EntityUid user)

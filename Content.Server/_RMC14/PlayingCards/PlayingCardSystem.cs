@@ -12,14 +12,11 @@ namespace Content.Server._RMC14.PlayingCards;
 /// </summary>
 public sealed partial class PlayingCardSystem : SharedPlayingCardSystem
 {
-    [Dependency] private MetaDataSystem _meta = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
 
     private static readonly EntProtoId CardProto = "RMCPlayingCard";
     private static readonly EntProtoId CardHandProto = "RMCPlayingCardHand";
-
-    private const int StackThreshold = 5;
 
     private EntityUid SpawnCard(EntProtoId prototype, EntityUid source, CardSuit suit, CardRank rank, bool faceUp)
     {
@@ -165,6 +162,11 @@ public sealed partial class PlayingCardSystem : SharedPlayingCardSystem
 
     protected override void DrawSpecificCard(Entity<PlayingCardHandComponent> hand, EntityUid user, int index)
     {
+        // Hands already queued for deletion must not spawn more cards from
+        // messages processed in the same tick before the deletion lands.
+        if (TerminatingOrDeleted(hand.Owner))
+            return;
+
         if (hand.Comp.Cards.Count == 0)
         {
             _popup.PopupEntity(Loc.GetString("rmc-playing-card-hand-empty"), hand, user);
@@ -192,6 +194,12 @@ public sealed partial class PlayingCardSystem : SharedPlayingCardSystem
             _hands.IsHolding(user, hand, out var heldHandSlot);
             var lastCard = SpawnCard(CardProto, hand, lastSuit, lastRank, hand.Comp.FaceUp);
 
+            // Consume the remaining card before queueing the hand for deletion,
+            // so messages processed before the deletion lands cannot convert
+            // the same remaining card a second time.
+            hand.Comp.Cards.Clear();
+            Dirty(hand);
+
             _hands.TryDrop(user, hand);
             QueueDel(hand);
             _hands.TryPickup(user, lastCard, heldHandSlot);
@@ -200,14 +208,6 @@ public sealed partial class PlayingCardSystem : SharedPlayingCardSystem
             QueueDel(hand);
         else
             UpdateHandName(hand);
-    }
-
-    private void UpdateHandName(Entity<PlayingCardHandComponent> hand)
-    {
-        var name = hand.Comp.Cards.Count > StackThreshold
-            ? Loc.GetString("rmc-playing-card-stack-name")
-            : Loc.GetString("rmc-playing-card-hand-name");
-        _meta.SetEntityName(hand, name);
     }
 
     private void TryPopup(Entity<PlayingCardHandComponent> hand, string message, EntityUid user)
@@ -261,7 +261,10 @@ public sealed partial class PlayingCardSystem : SharedPlayingCardSystem
         if (hand.Comp.Cards.Count == 0)
             QueueDel(hand);
         else
+        {
             Dirty(hand);
+            UpdateHandName(hand);
+        }
 
         if (added > 0)
         {
