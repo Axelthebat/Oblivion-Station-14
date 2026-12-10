@@ -3,7 +3,7 @@
 
 # Localização PT-BR
 
-O idioma padrão da Whiskey Station é `pt-BR`. A base em inglês, em
+O idioma padrão da Oblivion Station 14 é `pt-BR`. A base em inglês, em
 `Resources/Locale/en-US`, continua sendo o fallback enquanto a cobertura não
 for total.
 

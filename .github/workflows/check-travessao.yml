@@ -11,5 +11,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
-    - name: Procura travessão no que a Whiskey escreve
+    - name: Procura travessão no que o Oblivion escreve
       run: Tools/check_travessao.py

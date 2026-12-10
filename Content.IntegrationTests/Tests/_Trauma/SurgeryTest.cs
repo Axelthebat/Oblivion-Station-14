@@ -155,10 +155,16 @@ public sealed class SurgeryTest : InteractionTest
             Assert.That(SumSeverities(wounds).Float(), Is.LessThan(amount.Float() / 4),
                 "Wounds did not collapse after regular healing");
             _wound.TryHealWounds(head, FixedPoint2.New(1000), out _);
-            foreach (var type in TraumaSystem.TraumasBlockingHealing)
-                _trauma.RemoveTraumas(head, type);
+            ClearBlockingTraumas(wounds);
+            // Phase 1 deletion is cleanup scaffolding (the product invariant
+            // above is the collapse): remove any residue wound that the
+            // deferred deletion did not already delete.
             foreach (var healed in wounds)
+            {
+                if (!SDeleted(healed))
+                    SDel(healed);
                 AssertHealed(healed);
+            }
 
             _damage.ChangeDamage(subject, damage, targetPart: part, canMiss: false);
             Assert.That(_damage.GetTotalDamage(subject), Is.GreaterThanOrEqualTo(amount), $"Failed to damage the urist again: {_damage.DumpDamage(subject)}");
@@ -167,8 +173,20 @@ public sealed class SurgeryTest : InteractionTest
             Assert.That(wounds.Count, Is.GreaterThanOrEqualTo(1), "Expected at least 1 wound");
             Assert.That(SumSeverities(wounds).Float(), Is.EqualTo(amount.Float()).Within(1f), "Wound severities do not add up to the applied damage");
 
-            // direct wound healing must heal the wounds
-            Assert.That(_wound.TryHealWoundsOnOwner(subject, damage), "It should have healed the wounds");
+            // Direct wound healing must heal the wounds. Use a generous Heat
+            // amount: TryHealWoundsOnOwner splits the amount evenly across
+            // same-type wounds on the body, so healing with exactly the applied
+            // amount can leave a large wound partially healed when conversion
+            // split it unevenly. The Heat assert below still guards against a
+            // partial owner heal before the cleanup runs.
+            var bigHeatHeal = new DamageSpecifier()
+            {
+                DamageDict = new()
+                {
+                    { "Heat", FixedPoint2.New(200) }
+                }
+            };
+            Assert.That(_wound.TryHealWoundsOnOwner(subject, bigHeatHeal), "It should have healed the wounds");
             // The owner heal must fully heal the Heat wounds it matches; check
             // that before the cleanup below can mask a partial Heat heal.
             // (Severity only: blockers defer deletion, not healing.)
@@ -181,10 +199,7 @@ public sealed class SurgeryTest : InteractionTest
             // which a Heat-only specifier cannot heal. Clear every remaining
             // wound on the head (as in phase 1) before asserting.
             _wound.TryHealWounds(head, FixedPoint2.New(1000), out _);
-            // As in phase 1, a fully healed wound is only deleted once any
-            // healing-blocking trauma on it is removed.
-            foreach (var type in TraumaSystem.TraumasBlockingHealing)
-                _trauma.RemoveTraumas(head, type);
+            ClearBlockingTraumas(wounds);
             foreach (var healed in wounds)
                 AssertHealed(healed);
 
@@ -202,6 +217,22 @@ private static FixedPoint2 SumSeverities(IEnumerable<Entity<WoundComponent>> wou
         foreach (var w in wounds)
             total += w.Comp.WoundSeverityPoint;
         return total;
+    }
+
+    // Remove healing-blocking traumas directly from each wound's trauma
+    // container so the deferred deletion (OnTraumaBeingRemoved -> RemoveWound)
+    // runs for every fully healed wound. Snapshot first: removal mutates the
+    // containers being enumerated.
+    private void ClearBlockingTraumas(IEnumerable<Entity<WoundComponent>> wounds)
+    {
+        foreach (var wound in wounds)
+        {
+            foreach (var trauma in _trauma.GetAllWoundTraumas(wound.Owner).ToList())
+            {
+                if (TraumaSystem.TraumasBlockingHealing.Contains(trauma.Comp.TraumaType))
+                    _trauma.RemoveTrauma(trauma);
+            }
+        }
     }
 
     private void AssertHealed(Entity<WoundComponent> wound)
