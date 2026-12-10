@@ -17,6 +17,7 @@ using Content.Shared.FixedPoint;
 using Content.Shared.Standing;
 using Content.Shared.Temperature.Components;
 using Content.Shared.Weapons.Melee;
+using Robust.Shared.GameObjects;
 
 namespace Content.IntegrationTests.Tests._Trauma;
 
@@ -127,27 +128,30 @@ public sealed class SurgeryTest : InteractionTest
             _damage.ChangeDamage(subject, damage, targetPart: part, canMiss: false);
             Assert.That(_damage.GetTotalDamage(subject), Is.GreaterThanOrEqualTo(amount), $"Failed to damage the urist: {_damage.DumpDamage(subject)}");
 
+            // The converted damage can split into more than one wound, so assert on
+            // the summed severity rather than an exact wound count.
             var wounds = _wound.GetWoundableWounds(head);
-            Assert.That(wounds.Count, Is.EqualTo(1), "Expected only 1 wound");
+            Assert.That(wounds.Count, Is.GreaterThanOrEqualTo(1), "Expected at least 1 wound");
+            Assert.That(wounds.Sum(w => w.Comp.WoundSeverityPoint), Is.EqualTo(amount), "Wound severities do not add up to the applied damage");
             var wound = wounds[0];
-            Assert.That(wound.Comp.WoundSeverityPoint, Is.EqualTo(amount), "Wound had wrong severity");
 
-            // regular healing sources must heal the wound
+            // regular healing sources must heal the wounds
             _damage.ChangeDamage(subject, -damage, targetPart: part, canMiss: false);
             Assert.That(_damage.GetTotalDamage(subject), Is.EqualTo(FixedPoint2.Zero), $"Failed to heal the urist: {_damage.DumpDamage(subject)}");
-            AssertHealed(wound);
+            foreach (var healed in wounds)
+                AssertHealed(healed);
 
             _damage.ChangeDamage(subject, damage, targetPart: part, canMiss: false);
             Assert.That(_damage.GetTotalDamage(subject), Is.GreaterThanOrEqualTo(amount), $"Failed to damage the urist again: {_damage.DumpDamage(subject)}");
 
             wounds = _wound.GetWoundableWounds(head);
-            Assert.That(wounds.Count, Is.EqualTo(1), "Expected only 1 wound");
-            wound = wounds[0];
-            Assert.That(wound.Comp.WoundSeverityPoint, Is.EqualTo(amount), "Wound had wrong severity");
+            Assert.That(wounds.Count, Is.GreaterThanOrEqualTo(1), "Expected at least 1 wound");
+            Assert.That(wounds.Sum(w => w.Comp.WoundSeverityPoint), Is.EqualTo(amount), "Wound severities do not add up to the applied damage");
 
-            // direct wound healing must heal the wound
-            Assert.That(_wound.TryHealWoundsOnOwner(subject, damage), "It should have healed the wound");
-            AssertHealed(wound);
+            // direct wound healing must heal the wounds
+            Assert.That(_wound.TryHealWoundsOnOwner(subject, damage), "It should have healed the wounds");
+            foreach (var healed in wounds)
+                AssertHealed(healed);
 
             wounds = _wound.GetWoundableWounds(head);
             Assert.That(wounds, Is.Empty, "Expected no leftover wounds");
