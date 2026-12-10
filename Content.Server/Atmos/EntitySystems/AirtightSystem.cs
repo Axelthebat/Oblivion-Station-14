@@ -19,7 +19,7 @@ namespace Content.Server.Atmos.EntitySystems
             SubscribeLocalEvent<AirtightComponent, ComponentInit>(OnAirtightInit);
             SubscribeLocalEvent<AirtightComponent, ComponentShutdown>(OnAirtightShutdown);
             SubscribeLocalEvent<AirtightComponent, AnchorStateChangedEvent>(OnAirtightPositionChanged);
-            SubscribeLocalEvent<AirtightComponent, ReAnchorEvent>(OnAirtightReAnchor);
+            SubscribeLocalEvent<AirtightComponent, EntParentChangedMessage>(OnAirtightParentChanged);
             SubscribeLocalEvent<AirtightComponent, MoveEvent>(OnAirtightMoved);
         }
 
@@ -56,6 +56,7 @@ namespace Content.Server.Atmos.EntitySystems
         private void OnAirtightPositionChanged(EntityUid uid, AirtightComponent airtight, ref AnchorStateChangedEvent args)
         {
             var xform = args.Transform;
+            var oldPosition = airtight.LastPosition;
 
             if (!TryComp(xform.GridUid, out MapGridComponent? grid))
                 return;
@@ -64,25 +65,34 @@ namespace Content.Server.Atmos.EntitySystems
             var coords = xform.Coordinates;
             var tilePos = _mapSystem.TileIndicesFor(gridId.Value, grid, coords);
 
+            // Recalculate before invalidating: on grid transfers this can run
+            // before OnAirtightMoved recomputes the direction from rotation.
+            airtight.CurrentAirBlockedDirection = (int) Rotate((AtmosDirection) airtight.InitialAirBlockedDirection, xform.LocalRotation);
+
             // Update and invalidate new position.
             airtight.LastPosition = (gridId.Value, tilePos);
             InvalidatePosition(gridId.Value, tilePos);
 
             var airtightEv = new AirtightChanged(uid, airtight, false, (gridId.Value, tilePos));
             RaiseLocalEvent(uid, ref airtightEv, true);
+
+            if (oldPosition != default && oldPosition != airtight.LastPosition)
+            {
+                InvalidatePosition(oldPosition.Grid, oldPosition.Tile);
+                var oldAirtightEv = new AirtightChanged(uid, airtight, false, oldPosition);
+                RaiseLocalEvent(uid, ref oldAirtightEv, true);
+            }
         }
 
-        private void OnAirtightReAnchor(EntityUid uid, AirtightComponent airtight, ref ReAnchorEvent args)
+        private void OnAirtightParentChanged(EntityUid uid, AirtightComponent airtight, ref EntParentChangedMessage args)
         {
-            foreach (var gridId in new[] { args.OldGrid, args.Grid })
-            {
-                // Update and invalidate new position.
-                airtight.LastPosition = (gridId, args.TilePos);
-                InvalidatePosition(gridId, args.TilePos);
+            // Current engine pin: grid transfers raise EntParentChangedMessage
+            // but not AnchorStateChangedEvent, so run the same position update.
+            if (!args.Transform.Anchored)
+                return;
 
-                var airtightEv = new AirtightChanged(uid, airtight, false, (gridId, args.TilePos));
-                RaiseLocalEvent(uid, ref airtightEv, true);
-            }
+            var anchorArgs = new AnchorStateChangedEvent(uid, args.Transform);
+            OnAirtightPositionChanged(uid, airtight, ref anchorArgs);
         }
 
         private void OnAirtightMoved(Entity<AirtightComponent> ent, ref MoveEvent ev)

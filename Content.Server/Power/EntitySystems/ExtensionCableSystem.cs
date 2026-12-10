@@ -23,10 +23,10 @@ namespace Content.Server.Power.EntitySystems
 
             //Anchoring
             SubscribeLocalEvent<ExtensionCableReceiverComponent, AnchorStateChangedEvent>(OnReceiverAnchorStateChanged);
-            SubscribeLocalEvent<ExtensionCableReceiverComponent, ReAnchorEvent>(OnReceiverReAnchor);
+            SubscribeLocalEvent<ExtensionCableReceiverComponent, EntParentChangedMessage>(OnReceiverParentChanged);
 
             SubscribeLocalEvent<ExtensionCableProviderComponent, AnchorStateChangedEvent>(OnProviderAnchorStateChanged);
-            SubscribeLocalEvent<ExtensionCableProviderComponent, ReAnchorEvent>(OnProviderReAnchor);
+            SubscribeLocalEvent<ExtensionCableProviderComponent, EntParentChangedMessage>(OnProviderParentChanged);
         }
 
         #region Provider
@@ -88,8 +88,13 @@ namespace Content.Server.Power.EntitySystems
             ResetReceivers(provider);
         }
 
-        private void OnProviderReAnchor(Entity<ExtensionCableProviderComponent> provider, ref ReAnchorEvent args)
+        private void OnProviderParentChanged(Entity<ExtensionCableProviderComponent> provider, ref EntParentChangedMessage args)
         {
+            // Current engine pin: grid transfers raise EntParentChangedMessage
+            // but not AnchorStateChangedEvent.
+            if (!args.Transform.Anchored)
+                return;
+
             Disconnect(provider);
             Connect(provider);
         }
@@ -203,8 +208,13 @@ namespace Content.Server.Power.EntitySystems
             }
         }
 
-        private void OnReceiverReAnchor(Entity<ExtensionCableReceiverComponent> receiver, ref ReAnchorEvent args)
+        private void OnReceiverParentChanged(Entity<ExtensionCableReceiverComponent> receiver, ref EntParentChangedMessage args)
         {
+            // Current engine pin: grid transfers raise EntParentChangedMessage
+            // but not AnchorStateChangedEvent.
+            if (!args.Transform.Anchored)
+                return;
+
             Disconnect(receiver);
             Connect(receiver);
         }

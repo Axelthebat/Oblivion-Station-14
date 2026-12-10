@@ -75,14 +75,19 @@ public sealed partial class GenericFieldGeneratorSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnAnchorChanged(Entity<GenericFieldGeneratorComponent> ent, ref AnchorStateChangedEvent args)
     {
-        if (!args.Anchored && !args.Detaching)
+        if (args.Anchored)
+            GridCheck(ent);
+        else if (!args.Detaching)
             RemoveConnections(ent);
     }
 
     [SubscribeLocalEvent]
-    private void OnReAnchor(Entity<GenericFieldGeneratorComponent> ent, ref ReAnchorEvent args)
+    private void OnParentChanged(Entity<GenericFieldGeneratorComponent> ent, ref EntParentChangedMessage args)
     {
-        GridCheck(ent);
+        // Current engine pin: grid transfers raise EntParentChangedMessage
+        // but not AnchorStateChangedEvent.
+        if (args.Transform.Anchored)
+            GridCheck(ent);
     }
 
     [SubscribeLocalEvent]
