@@ -28,7 +28,14 @@ public sealed partial class PlayingCardHandBui : BoundUserInterface
 
     private static readonly ResPath CardRsiPath = new("_RMC14/Objects/Fun/playing_cards.rsi");
 
+    /// <summary>
+    /// Cards per radial page. One ring with every card grows the radius until
+    /// buttons fall off-screen, so large hands are paginated across layers.
+    /// </summary>
+    private const int PageSize = 12;
+
     private PlayingCardHandMenu? _menu;
+    private readonly List<RadialContainer> _pageContainers = new();
 
     public PlayingCardHandBui(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
@@ -70,43 +77,106 @@ public sealed partial class PlayingCardHandBui : BoundUserInterface
             return;
         }
 
+        // Rebuild pages from scratch. Show the first layer first so adding
+        // containers below cannot trip the radial menu layer tracking when
+        // the previously active page is removed.
+        _menu.Cards.Visible = true;
         _menu.Cards.Children.Clear();
+        foreach (var container in _pageContainers)
+            _menu.RemoveChild(container);
+        _pageContainers.Clear();
 
-        for (var i = 0; i < hand.Cards.Count; i++)
+        var pageCount = Math.Max(1, (hand.Cards.Count + PageSize - 1) / PageSize);
+        var containers = new List<RadialContainer> { _menu.Cards };
+
+        for (var page = 1; page < pageCount; page++)
         {
-            var encoded = hand.Cards[i];
-            var (suit, rank) = SharedPlayingCardSystem.DecodeCard(encoded);
-            var stateName = SharedPlayingCardSystem.GetCardStateName(suit, rank);
-
-            var suitName = _cards.GetSuitDisplayName(suit);
-            var rankName = _cards.GetRankDisplayName(rank);
-
-            var button = new RadialMenuButton
+            var container = new RadialContainer
             {
-                StyleClasses = { "RadialMenuButton" },
-                SetSize = new Vector2(64, 64),
-                ToolTip = Loc.GetString("rmc-playing-card-tooltip",
-                    ("rank", FormattedMessage.RemoveMarkupPermissive(rankName)),
-                    ("suit", FormattedMessage.RemoveMarkupPermissive(suitName))),
+                Name = $"CardsPage{page}",
+                HorizontalExpand = true,
+                VerticalExpand = true,
+                Visible = false,
             };
-
-            var specifier = new SpriteSpecifier.Rsi(CardRsiPath, stateName);
-            var texture = new TextureRect
-            {
-                TextureScale = new Vector2(2f, 2f),
-                Texture = _sprite.Frame0(specifier),
-                Stretch = TextureRect.StretchMode.KeepAspectCentered,
-            };
-
-            var cardIndex = i;
-            button.OnButtonDown += _ =>
-            {
-                SendPredictedMessage(new PlayingCardHandBuiMsg(cardIndex, encoded));
-                Close();
-            };
-
-            button.AddChild(texture);
-            _menu.Cards.AddChild(button);
+            _menu.AddChild(container);
+            _pageContainers.Add(container);
+            containers.Add(container);
         }
+
+        for (var page = 0; page < pageCount; page++)
+        {
+            var container = containers[page];
+            var start = page * PageSize;
+            var end = Math.Min(start + PageSize, hand.Cards.Count);
+
+            for (var i = start; i < end; i++)
+            {
+                var encoded = hand.Cards[i];
+                var (suit, rank) = SharedPlayingCardSystem.DecodeCard(encoded);
+                var stateName = SharedPlayingCardSystem.GetCardStateName(suit, rank);
+
+                var suitName = _cards.GetSuitDisplayName(suit);
+                var rankName = _cards.GetRankDisplayName(rank);
+
+                var button = new RadialMenuButton
+                {
+                    StyleClasses = { "RadialMenuButton" },
+                    SetSize = new Vector2(64, 64),
+                    ToolTip = Loc.GetString("rmc-playing-card-tooltip",
+                        ("rank", FormattedMessage.RemoveMarkupPermissive(rankName)),
+                        ("suit", FormattedMessage.RemoveMarkupPermissive(suitName))),
+                };
+
+                var specifier = new SpriteSpecifier.Rsi(CardRsiPath, stateName);
+                var texture = new TextureRect
+                {
+                    TextureScale = new Vector2(2f, 2f),
+                    Texture = _sprite.Frame0(specifier),
+                    Stretch = TextureRect.StretchMode.KeepAspectCentered,
+                };
+
+                var cardIndex = i;
+                button.OnButtonDown += _ =>
+                {
+                    SendPredictedMessage(new PlayingCardHandBuiMsg(cardIndex, encoded));
+                    Close();
+                };
+
+                button.AddChild(texture);
+                container.AddChild(button);
+            }
+
+            if (page > 0)
+            {
+                container.AddChild(MakePagerButton(containers[page - 1], "◀",
+                    Loc.GetString("rmc-playing-card-page-prev")));
+            }
+
+            if (page < pageCount - 1)
+            {
+                container.AddChild(MakePagerButton(containers[page + 1], "▶",
+                    Loc.GetString("rmc-playing-card-page-next")));
+            }
+        }
+    }
+
+    private RadialMenuButton MakePagerButton(RadialContainer target, string text, string toolTip)
+    {
+        var button = new RadialMenuButton
+        {
+            StyleClasses = { "RadialMenuButton" },
+            SetSize = new Vector2(64, 64),
+            ToolTip = toolTip,
+            TargetLayer = target,
+        };
+
+        var label = new Label
+        {
+            Text = text,
+            HorizontalAlignment = HAlignment.Center,
+            VerticalAlignment = VAlignment.Center,
+        };
+        button.AddChild(label);
+        return button;
     }
 }

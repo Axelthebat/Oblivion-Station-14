@@ -46,6 +46,8 @@ rmc-playing-card-draw-multiple = You draw { $count ->
 # Hand of cards
 rmc-playing-card-hand-name = hand of cards
 rmc-playing-card-stack-name = stack of cards
+rmc-playing-card-page-prev = Previous page
+rmc-playing-card-page-next = Next page
 rmc-playing-card-hand-examine = A hand of {$count} cards.
 rmc-playing-card-hand-examine-hidden = A hand of {$count} cards, face down.
 rmc-playing-card-hand-card = - {$rank} of {$suit}

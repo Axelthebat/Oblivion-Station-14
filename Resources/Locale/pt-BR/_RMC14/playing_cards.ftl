@@ -50,6 +50,8 @@ rmc-playing-card-draw-multiple = Você compra { $count ->
 # Mão de cartas
 rmc-playing-card-hand-name = mão de cartas
 rmc-playing-card-stack-name = pilha de cartas
+rmc-playing-card-page-prev = Página anterior
+rmc-playing-card-page-next = Próxima página
 rmc-playing-card-hand-examine = Uma mão de {$count} cartas.
 rmc-playing-card-hand-examine-hidden = Uma mão de {$count} cartas, virada para baixo.
 rmc-playing-card-hand-card = - {$rank} de {$suit}
