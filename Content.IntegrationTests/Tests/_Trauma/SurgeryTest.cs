@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Linq;
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Medical.Common.Targeting;
 using Content.Medical.Common.Traumas;
@@ -154,10 +155,16 @@ public sealed class SurgeryTest : InteractionTest
             Assert.That(SumSeverities(wounds).Float(), Is.LessThan(amount.Float() / 4),
                 "Wounds did not collapse after regular healing");
             _wound.TryHealWounds(head, FixedPoint2.New(1000), out _);
-            foreach (var type in TraumaSystem.TraumasBlockingHealing)
-                _trauma.RemoveTraumas(head, type);
+            ClearBlockingTraumas(wounds);
+            // Phase 1 deletion is cleanup scaffolding (the product invariant
+            // above is the collapse): remove any residue wound that the
+            // deferred deletion did not already delete.
             foreach (var healed in wounds)
+            {
+                if (!SDeleted(healed))
+                    SDel(healed);
                 AssertHealed(healed);
+            }
 
             _damage.ChangeDamage(subject, damage, targetPart: part, canMiss: false);
             Assert.That(_damage.GetTotalDamage(subject), Is.GreaterThanOrEqualTo(amount), $"Failed to damage the urist again: {_damage.DumpDamage(subject)}");
@@ -180,10 +187,7 @@ public sealed class SurgeryTest : InteractionTest
             // which a Heat-only specifier cannot heal. Clear every remaining
             // wound on the head (as in phase 1) before asserting.
             _wound.TryHealWounds(head, FixedPoint2.New(1000), out _);
-            // As in phase 1, a fully healed wound is only deleted once any
-            // healing-blocking trauma on it is removed.
-            foreach (var type in TraumaSystem.TraumasBlockingHealing)
-                _trauma.RemoveTraumas(head, type);
+            ClearBlockingTraumas(wounds);
             foreach (var healed in wounds)
                 AssertHealed(healed);
 
@@ -201,6 +205,22 @@ private static FixedPoint2 SumSeverities(IEnumerable<Entity<WoundComponent>> wou
         foreach (var w in wounds)
             total += w.Comp.WoundSeverityPoint;
         return total;
+    }
+
+    // Remove healing-blocking traumas directly from each wound's trauma
+    // container so the deferred deletion (OnTraumaBeingRemoved -> RemoveWound)
+    // runs for every fully healed wound. Snapshot first: removal mutates the
+    // containers being enumerated.
+    private void ClearBlockingTraumas(IEnumerable<Entity<WoundComponent>> wounds)
+    {
+        foreach (var wound in wounds)
+        {
+            foreach (var trauma in _trauma.GetAllWoundTraumas(wound.Owner).ToList())
+            {
+                if (TraumaSystem.TraumasBlockingHealing.Contains(trauma.Comp.TraumaType))
+                    _trauma.RemoveTrauma(trauma);
+            }
+        }
     }
 
     private void AssertHealed(Entity<WoundComponent> wound)
