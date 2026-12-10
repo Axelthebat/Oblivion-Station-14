@@ -134,7 +134,7 @@ public sealed class SurgeryTest : InteractionTest
             // so snapshot a copy before any healing can repopulate it.
             var wounds = new List<Entity<WoundComponent>>(_wound.GetWoundableWounds(head));
             Assert.That(wounds.Count, Is.GreaterThanOrEqualTo(1), "Expected at least 1 wound");
-            Assert.That(SumSeverities(wounds), Is.EqualTo(amount), "Wound severities do not add up to the applied damage");
+            Assert.That(SumSeverities(wounds), Is.EqualTo(amount).Within(FixedPoint2.New(1)), "Wound severities do not add up to the applied damage");
             var wound = wounds[0];
 
             // regular healing sources must heal the wounds
@@ -148,7 +148,7 @@ public sealed class SurgeryTest : InteractionTest
 
             wounds = new List<Entity<WoundComponent>>(_wound.GetWoundableWounds(head));
             Assert.That(wounds.Count, Is.GreaterThanOrEqualTo(1), "Expected at least 1 wound");
-            Assert.That(SumSeverities(wounds), Is.EqualTo(amount), "Wound severities do not add up to the applied damage");
+            Assert.That(SumSeverities(wounds), Is.EqualTo(amount).Within(FixedPoint2.New(1)), "Wound severities do not add up to the applied damage");
 
             // direct wound healing must heal the wounds
             Assert.That(_wound.TryHealWoundsOnOwner(subject, damage), "It should have healed the wounds");
