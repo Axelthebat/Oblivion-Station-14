@@ -46,7 +46,6 @@ public sealed partial class LegionSystem : EntitySystem
         SubscribeLocalEvent<LegionBossComponent, MobStateChangedEvent>(OnBossKilled);
         SubscribeLocalEvent<LegionSplitComponent, MobStateChangedEvent>(OnSplitKilled);
         SubscribeLocalEvent<LegionSplitComponent, AttackedEvent>(OnSplitAttacked);
-        SubscribeLocalEvent<MegafaunaWeaponLooterProjectileComponent, ProjectileHitEvent>(OnSplitProjectileHit);
         SubscribeLocalEvent<LegionSplitComponent, DamageChangedEvent>(OnSplitDamageChanged,
             before: [typeof(MobThresholdSystem)]);
         SubscribeLocalEvent<LegionEncounterComponent, EntityTerminatingEvent>(OnEncounterTerminating);
@@ -323,24 +322,7 @@ public sealed partial class LegionSystem : EntitySystem
         _spawnOnDeath.TryMarkQualifyingWeapon((root, rootLoot), args.User, args.Used);
     }
 
-    private void OnSplitProjectileHit(Entity<MegafaunaWeaponLooterProjectileComponent> ent, ref ProjectileHitEvent args)
-    {
-        // GotHitByProjectileEvent (with the projectile entity) was removed upstream;
-        // ProjectileHitEvent is raised on the projectile itself, so relay from there
-        // (same pattern as SpawnOnDeathSystem.OnQualifyingProjectileHit).
-        if (!TryComp<LegionSplitComponent>(args.Target, out var split) ||
-            _mobState.IsDead(args.Target) ||
-            split.RootCarcass is not { } root ||
-            !TryComp<SpawnLootOnDeathComponent>(root, out var rootLoot) ||
-            args.Shooter is not { } shooter)
-        {
-            return;
-        }
-
-        _spawnOnDeath.TryMarkQualifyingWeapon((root, rootLoot), shooter, ent.Comp.SourceWeapon);
-    }
-
-    private void OnSplitDamageChanged(Entity<LegionSplitComponent> ent, ref DamageChangedEvent args)
+legion handler removed (relay in SpawnOnDeathSystem)    private void OnSplitDamageChanged(Entity<LegionSplitComponent> ent, ref DamageChangedEvent args)
     {
         if (ent.Comp.RootCarcass is not { } root ||
             !TryComp<SpawnLootOnDeathComponent>(root, out var rootLoot))
