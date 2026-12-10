@@ -254,7 +254,13 @@ public sealed partial class DwaineStorageSystem : EntitySystem
         {
             var media = Spawn(ent.Comp.StartingMedia[slot], Transform(ent).Coordinates);
             if (!TryInsert(ent, media, slot).Succeeded)
+            {
                 QueueDel(media);
+                continue;
+            }
+
+            if (TryComp<DwaineStorageRuntimeComponent>(ent, out var storage))
+                storage.StartingMedia.Add(media);
         }
     }
 
@@ -340,6 +346,9 @@ public sealed partial class DwaineStorageSystem : EntitySystem
         DetachAllVolumes(ent.Owner, ent.Comp);
         foreach (var media in ent.Comp.SlotByMedia.Keys.ToArray())
         {
+            if (TerminatingOrDeleted(ent) && ent.Comp.StartingMedia.Contains(media))
+                continue;
+
             if (TryComp<DwaineStorageMediaRuntimeComponent>(media, out var mediaRuntime))
             {
                 TryEjectPhysical(ent.Owner, media, mediaRuntime.Slot, true);
@@ -359,6 +368,11 @@ public sealed partial class DwaineStorageSystem : EntitySystem
         DetachAllVolumes(ent.Owner, storage);
         foreach (var media in storage.SlotByMedia.Keys.ToArray())
         {
+            // Mídia inicial da máquina permanece no ContainerSlot: o shutdown do
+            // container do engine a deleta junto com o mainframe, sem deixar sobras.
+            if (storage.StartingMedia.Contains(media))
+                continue;
+
             if (!TryComp<DwaineStorageMediaRuntimeComponent>(media, out var mediaRuntime))
                 continue;
 
@@ -377,6 +391,7 @@ public sealed partial class DwaineStorageSystem : EntitySystem
         {
             storage.InsertedBySlot.Remove(ent.Comp.Slot);
             storage.SlotByMedia.Remove(ent.Owner);
+            storage.StartingMedia.Remove(ent.Owner);
         }
 
         ClearMount(ent.Comp);
@@ -400,6 +415,7 @@ public sealed partial class DwaineStorageSystem : EntitySystem
         {
             storage.InsertedBySlot.Remove(ent.Comp.Slot);
             storage.SlotByMedia.Remove(ent.Owner);
+            storage.StartingMedia.Remove(ent.Owner);
         }
 
         ClearMount(ent.Comp);

@@ -3,6 +3,7 @@ using Content.Shared._ES.Interaction.HoldToFace;
 using Content.Shared._ES.Masks.Phantom.Components;
 using Content.Shared.Actions;
 using Content.Shared.Damage.Systems;
+using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Physics;
 using Content.Shared.Popups;
@@ -77,6 +78,11 @@ public sealed partial class ESPhantomSystem : EntitySystem
 
     private void OnRemove(Entity<ESPhantomMaterializedComponent> ent, ref ComponentRemove args)
     {
+        // Remoção como parte da deleção da entidade: não há nada a restaurar e
+        // não se pode adicionar componentes a uma entidade em terminação.
+        if (TerminatingOrDeleted(ent))
+            return;
+
         _appearance.SetData(ent, ESPhantomVisuals.Materialized, false);
 
         if (TryComp<ESPhantomComponent>(ent, out var comp))
@@ -94,9 +100,12 @@ public sealed partial class ESPhantomSystem : EntitySystem
         }
 
         // Drop anything picked up
-        foreach (var hand in _hands.EnumerateHands(ent.Owner))
+        if (TryComp<HandsComponent>(ent, out var hands))
         {
-            _hands.DoDrop(ent.Owner, hand);
+            foreach (var hand in _hands.EnumerateHands((ent.Owner, hands)))
+            {
+                _hands.DoDrop((ent.Owner, hands), hand);
+            }
         }
 
         EnsureComp<ESBlockInteractionComponent>(ent);

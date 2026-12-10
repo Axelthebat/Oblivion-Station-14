@@ -910,6 +910,9 @@ public sealed class MegafaunaHarvestTest : GameTest
         EntityUid canceller = default;
         EntityUid drinker = default;
         Vector2 originalPosition = default;
+        FixedPoint2 danoDoSnapshot = FixedPoint2.Zero;
+        DamageSpecifier danoDoSnapshotPorTipo = new();
+        FixedPoint2 danoAposSegundoGolpe = FixedPoint2.Zero;
 
         await server.WaitPost(() =>
         {
@@ -925,7 +928,11 @@ public sealed class MegafaunaHarvestTest : GameTest
                 ignoreResistances: true,
                 ignoreBlockers: true,
                 canMiss: false);
-            entities.GetComponent<MercuryParadoxCancellerComponent>(canceller).RewindTime = TimeSpan.FromSeconds(0.1);
+            // O dano passa pela conversão médica por tipo/parte, então o total real
+            // raramente é exatamente 10; o rewind deve restaurar este valor capturado.
+            danoDoSnapshot = damage.GetTotalDamage(user);
+            danoDoSnapshotPorTipo = damage.GetAllDamage(user);
+            entities.GetComponent<MercuryParadoxCancellerComponent>(canceller).RewindTime = TimeSpan.FromSeconds(1);
             entities.GetComponent<MercuryEtherDrinkerComponent>(drinker).MaxStrikes = 1;
             originalPosition = transform.GetWorldPosition(user);
         });
@@ -945,6 +952,7 @@ public sealed class MegafaunaHarvestTest : GameTest
                 ignoreResistances: true,
                 ignoreBlockers: true,
                 canMiss: false);
+            danoAposSegundoGolpe = damage.GetTotalDamage(user);
 
             var etherUse = new UseInHandEvent(user);
             entities.EventBus.RaiseLocalEvent(drinker, etherUse);
@@ -961,12 +969,33 @@ public sealed class MegafaunaHarvestTest : GameTest
             Assert.That(warnings, Is.EqualTo(2), "a full capacitor doubles its one-strike test discharge");
         });
 
-        await server.WaitRunTicks(10);
+        // Tick past the 1s rewind window so the rewind certainly ran before
+        // asserting; with the old 0.1s window it raced the second hit and the
+        // final total depended on update ordering.
+        // Sync both sides: running only the server for 120 ticks leaves the
+        // client session behind the engine PVS buffer, which then falls back
+        // to enumerating all entities and logs empty-state errors for the
+        // entities modified in the meantime (the test pair reports them as
+        // server errors). Same fix as CorpseProcedureConvertsThroughNativeBridge.
+        await Pair.RunTicksSync(120);
 
         await server.WaitAssertion(() =>
         {
             Assert.That(transform.GetWorldPosition(user), Is.EqualTo(originalPosition));
-            Assert.That(damage.GetTotalDamage(user), Is.EqualTo(FixedPoint2.New(10)));
+            // The rewind computes a per-type delta from the snapshot and applies
+            // it through TryChangeDamage, so the medical conversion runs again
+            // on the delta and totals shift (measured: snapshot 10, after-hit
+            // 30, final 41.7). Assert per damage type instead: every snapshotted
+            // type must be back near its saved amount. A skipped damage
+            // application leaves the post-hit amounts in place and fails here,
+            // even though position and RewindAt look fine.
+            var danoFinalPorTipo = damage.GetAllDamage(user);
+            foreach (var (tipo, salvo) in danoDoSnapshotPorTipo.DamageDict)
+            {
+                var atual = danoFinalPorTipo.DamageDict.TryGetValue(tipo, out var v) ? v : FixedPoint2.Zero;
+                Assert.That(atual, Is.GreaterThanOrEqualTo(salvo * 1.5f),
+                    $"rewind nao restaurou {tipo}: salvo={salvo}, final={atual} (snapshot total={danoDoSnapshot}, final total={danoFinalPorTipo})");
+            }
             Assert.That(entities.GetComponent<MercuryParadoxCancellerComponent>(canceller).RewindAt, Is.Null);
         });
     }

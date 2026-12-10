@@ -115,7 +115,11 @@ jobs:
     # never seen it fail once IDC about archiving it
 
   # Run every test that doesnt have a [Category] set
-  test-main:
+  # Sharded by namespace: the full suite in a single job gets the runner killed
+  # mid-run (step cancelled, no results archived) once enough client/server
+  # pairs are resident. Shards run in parallel and the aggregate job below
+  # requires all of them, so coverage is unchanged.
+  test-main-core:
     needs: build
     if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
@@ -126,17 +130,69 @@ jobs:
     - *submodule_update
     - *download_build
 
-    - name: Run main Content.IntegrationTests
+    - name: Run main Content.IntegrationTests (core)
       run: |
         DOTNET_gcServer=1 dotnet test bin/Content.IntegrationTests/Content.IntegrationTests.dll -- \
-          NUnit.Where="cat != MapTests && cat != GameRuleTests" \
+          NUnit.Where="cat != MapTests && cat != GameRuleTests && test !~ /Tests\._/ && test !~ /Tests\.Whiskey/" \
           NUnit.ConsoleOut=0 NUnit.MapWarningTo=Failed NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$(pwd)/test_results"
 
     - name: Archive NUnit3 test results
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: nunit3-results-main-${{ github.run_attempt }}
+        name: nunit3-results-main-core-${{ github.run_attempt }}
+        path: test_results/*
+        retention-days: 7
+        compression-level: 9
+
+  test-main-fork:
+    needs: build
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+    - *checkout
+    - *submodule
+    - *submodule_pull
+    - *submodule_update
+    - *download_build
+
+    - name: Run main Content.IntegrationTests (fork namespaces)
+      run: |
+        DOTNET_gcServer=1 dotnet test bin/Content.IntegrationTests/Content.IntegrationTests.dll -- \
+          NUnit.Where="cat != MapTests && cat != GameRuleTests && test =~ /Tests\._/" \
+          NUnit.ConsoleOut=0 NUnit.MapWarningTo=Failed NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$(pwd)/test_results"
+
+    - name: Archive NUnit3 test results
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: nunit3-results-main-fork-${{ github.run_attempt }}
+        path: test_results/*
+        retention-days: 7
+        compression-level: 9
+
+  test-main-whiskey:
+    needs: build
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+    - *checkout
+    - *submodule
+    - *submodule_pull
+    - *submodule_update
+    - *download_build
+
+    - name: Run main Content.IntegrationTests (Whiskey)
+      run: |
+        DOTNET_gcServer=1 dotnet test bin/Content.IntegrationTests/Content.IntegrationTests.dll -- \
+          NUnit.Where="cat != MapTests && cat != GameRuleTests && test =~ /Tests\.Whiskey/" \
+          NUnit.ConsoleOut=0 NUnit.MapWarningTo=Failed NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$(pwd)/test_results"
+
+    - name: Archive NUnit3 test results
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: nunit3-results-main-whiskey-${{ github.run_attempt }}
         path: test_results/*
         retention-days: 7
         compression-level: 9
@@ -260,7 +316,7 @@ jobs:
   ci-success:
     name: Build & Test Debug
     # <Trauma> The native antag fixture is a required, independently visible Linux check.
-    needs: [build, build-release, test-unit, test-main, test-operative-hidden, test-maps, test-gamerules, test-map-render]
+    needs: [build, build-release, test-unit, test-main-core, test-main-fork, test-main-whiskey, test-operative-hidden, test-maps, test-gamerules, test-map-render]
     # </Trauma>
     runs-on: ubuntu-latest
     # Não roda em PR draft: os jobs acima são pulados de propósito e o agregador
@@ -272,7 +328,9 @@ jobs:
           if [[ "${{ needs.build.result }}" != "success" ||
                 "${{ needs.build-release.result }}" != "success" ||
                 "${{ needs.test-unit.result }}" != "success" ||
-                "${{ needs.test-main.result }}" != "success" ||
+                "${{ needs.test-main-core.result }}" != "success" ||
+                "${{ needs.test-main-fork.result }}" != "success" ||
+                "${{ needs.test-main-whiskey.result }}" != "success" ||
                 "${{ needs.test-operative-hidden.result }}" != "success" ||
                 "${{ needs.test-maps.result }}" != "success" ||
                 "${{ needs.test-gamerules.result }}" != "success" ||
