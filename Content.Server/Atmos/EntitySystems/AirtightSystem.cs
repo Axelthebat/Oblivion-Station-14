@@ -65,6 +65,10 @@ namespace Content.Server.Atmos.EntitySystems
             var coords = xform.Coordinates;
             var tilePos = _mapSystem.TileIndicesFor(gridId.Value, grid, coords);
 
+            // Recalculate before invalidating: on grid transfers this can run
+            // before OnAirtightMoved recomputes the direction from rotation.
+            airtight.CurrentAirBlockedDirection = (int) Rotate((AtmosDirection) airtight.InitialAirBlockedDirection, xform.LocalRotation);
+
             // Update and invalidate new position.
             airtight.LastPosition = (gridId.Value, tilePos);
             InvalidatePosition(gridId.Value, tilePos);

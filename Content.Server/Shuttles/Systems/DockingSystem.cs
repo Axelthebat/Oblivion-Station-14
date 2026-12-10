@@ -108,6 +108,11 @@ public sealed partial class DockingSystem : SharedDockingSystem
         if (!component.Docked)
             return;
 
+        // Matching OnStartup: during load the partner port may not be
+        // initialized yet; its OnStartup completes docking once both are ready.
+        if (MetaData(component.DockedWith!.Value).EntityLifeStage < EntityLifeStage.Initialized)
+            return;
+
         var otherDock = component.DockedWith;
         var other = Comp<DockingComponent>(otherDock!.Value);
 
