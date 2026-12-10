@@ -6,7 +6,6 @@ using Content.Medical.Common.Targeting;
 using Content.Server.Mind;
 using Content.Server.Zombies;
 using Content.Shared.Actions;
-using Content.Shared.Actions.Components;
 using Content.Shared.Administration.Systems;
 using Content.Shared.Chat;
 using Content.Shared.Damage;
@@ -139,9 +138,9 @@ public sealed partial class NativeAntagBridgeSystem : EntitySystem
 
     private void OnShutdown(Entity<NativeAntagComponent> ent, ref ComponentShutdown args)
     {
-        if (TryComp<ActionsContainerComponent>(ent.Owner, out _))
+        foreach (var action in ent.Comp.ActionEntities.Values.ToArray())
         {
-            foreach (var action in ent.Comp.ActionEntities.Values)
+            if (TryComp<ActionComponent>(action, out var actionComp) && actionComp.AttachedEntity == ent.Owner)
                 _actions.RemoveAction(ent.Owner, action);
         }
 
@@ -239,14 +238,14 @@ public sealed partial class NativeAntagBridgeSystem : EntitySystem
 
     private void OnPatientShutdown(Entity<NativeAntagPatientComponent> ent, ref ComponentShutdown args)
     {
-        // Actions declares an ActionsContainer in the prototype, and removing
-        // the full component bundle removes the container before this shutdown
-        // runs. Removing actions from an entity whose container is already gone
-        // logs an error (and the actions are deleted with the container anyway),
-        // so only detach while the container still exists.
-        if (TryComp<ActionsContainerComponent>(ent.Owner, out _))
+        // Removing the component bundle takes the declared ActionsContainer
+        // down as well, and its shutdown deletes the contained actions before
+        // (or after) this handler runs depending on component order. Only
+        // detach actions that are still attached to this entity; the rest are
+        // already gone with the container.
+        foreach (var action in ent.Comp.ActionEntities.ToArray())
         {
-            foreach (var action in ent.Comp.ActionEntities)
+            if (TryComp<ActionComponent>(action, out var actionComp) && actionComp.AttachedEntity == ent.Owner)
                 _actions.RemoveAction(ent.Owner, action);
         }
 
