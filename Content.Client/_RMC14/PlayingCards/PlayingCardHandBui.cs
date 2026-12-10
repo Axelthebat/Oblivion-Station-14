@@ -173,8 +173,8 @@ public sealed partial class PlayingCardHandBui : BoundUserInterface
         var label = new Label
         {
             Text = text,
-            HorizontalAlignment = HAlignment.Center,
-            VerticalAlignment = VAlignment.Center,
+            HorizontalAlignment = Control.HAlignment.Center,
+            VerticalAlignment = Control.VAlignment.Center,
         };
         button.AddChild(label);
         return button;
