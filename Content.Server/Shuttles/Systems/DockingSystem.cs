@@ -105,6 +105,11 @@ public sealed partial class DockingSystem : SharedDockingSystem
         var uid = entity.Owner;
         var component = entity.Comp;
 
+        // Defer until this port has started too; OnStartup restores saved
+        // pairs once both ports are initialized.
+        if (MetaData(uid).EntityLifeStage < EntityLifeStage.Initialized)
+            return;
+
         if (!component.Docked)
             return;
 
