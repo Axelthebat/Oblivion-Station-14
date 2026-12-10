@@ -168,6 +168,14 @@ public sealed class SurgeryTest : InteractionTest
 
             // direct wound healing must heal the wounds
             Assert.That(_wound.TryHealWoundsOnOwner(subject, damage), "It should have healed the wounds");
+            // The owner heal must fully heal the Heat wounds it matches; check
+            // that before the cleanup below can mask a partial Heat heal.
+            // (Severity only: blockers defer deletion, not healing.)
+            foreach (var wound in wounds)
+            {
+                if (wound.Comp.DamageType == "Heat")
+                    Assert.That(wound.Comp.WoundSeverityPoint, Is.EqualTo(FixedPoint2.Zero), "Heat wound was not fully healed by TryHealWoundsOnOwner");
+            }
             // The applied Heat can convert into wounds of other damage types,
             // which a Heat-only specifier cannot heal. Clear every remaining
             // wound on the head (as in phase 1) before asserting.
