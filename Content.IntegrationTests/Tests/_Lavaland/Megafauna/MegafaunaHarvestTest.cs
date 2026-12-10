@@ -55,7 +55,6 @@ using Content.Shared.Tools.Components;
 using Content.Shared.Weapons.Reflect;
 using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Weapons.Ranged.Components;
-using Content.Trauma.Common.Bulletholes;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
