@@ -161,7 +161,7 @@ public sealed class GhostTests : GameTest
         var data = await SetupData("MobHuman");
         var console = data.Server.ResolveDependency<IConsoleHost>();
         var admin = data.Server.ResolveDependency<IAdminManager>();
-        var ticker = data.SEntMan.System<GameTicker>();
+        var ticker = data.SEntMan.System<ServerGameTicker>();
         var mobState = data.SEntMan.System<MobStateSystem>();
 
         await data.Server.WaitPost(() =>

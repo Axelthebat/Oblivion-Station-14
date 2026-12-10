@@ -43,6 +43,8 @@ using Content.Shared.FixedPoint;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Item;
 using Content.Shared.Lathe;
+using Content.Shared.Timing.Components;
+using Content.Shared.Timing.Systems;
 using Content.Shared.Magic.Components;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Projectiles;

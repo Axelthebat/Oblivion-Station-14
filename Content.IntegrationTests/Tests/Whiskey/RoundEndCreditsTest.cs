@@ -49,7 +49,7 @@ public sealed class RoundEndCreditsTest : GameTest
                 "este teste vale pelo padrão do CVar: se ele deixar de ser zero, revisar");
         });
 
-        await Server.WaitPost(() => Server.System<GameTicker>().ShowRoundEndScoreboard());
+        await Server.WaitPost(() => Server.System<ServerGameTicker>().ShowRoundEndScoreboard());
         await RunTicksSync(15);
 
         await Client.WaitAssertion(() =>
