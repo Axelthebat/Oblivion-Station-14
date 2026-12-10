@@ -18,6 +18,22 @@
 - Primeira execução controlada da CI (requer push autorizado).
 - Fase 2: auditoria de issues/PRs do Whiskey.
 
+## 2026-12-09 - Fase 2 iniciada
+
+- Inventário completo do Whiskey via API: **3 issues**, **130 PRs** (97 mergeadas, 33 fechadas sem merge, 0 abertas).
+- As 97 PRs mergeadas já estão todas no histórico local (verificado por ancestralidade: `git merge-base --is-ancestor <merge_commit_sha> master` = 0 para todas).
+- `PULL-REQUESTS-AUDIT.md` e `ISSUES-AUDIT.md` preenchidos com o inventário.
+- Dados brutos: `/home/axel/.local/share/oblivion-station/whiskey/` (issues-all.json, pulls-all.json, closed-details.json).
+- PRs prioritárias para análise: #50 (jogo de cartas), #106 (CodeRabbit), #53 (build), #100 (engine), #49 (engine client/server).
+- Issue com correção imediata: #116 (7 arquivos temporários de tradução no master - ainda presentes).
+
+## 2026-12-09 - Análise das PRs prioritárias (#50, #53, #106)
+
+- **#53** (fix de analisador): já incorporada ao master atual - o teste usa `ProtoId<T>`; descartada.
+- **#106** (CodeRabbit do Whiskey): regras úteis (pt-BR, tom, path_filters de forks herdados); adaptar subconjunto para o schema V3 em PR `ci/coderabbit-rules`.
+- **#50** (jogo de cartas do RMC-14): 76 arquivos, 0 sistemas de cartas no Oblivion atual; não importar diretamente - Fase 6 vem do X3R0TH com auditoria de licença.
+- Segunda revisão do CodeRabbit na PR #2 concluída: 3 achados documentais no total, todos tratados (verificação de ancestralidade com `merge-base --is-ancestor`; etapa de triagem; comparação com Oblivion no checklist).
+
 ## 2026-12-10
 
 - PRs abertas a partir do trabalho de 2026-12-09: #2 (auditoria Whiskey), #5 (agregador CI em draft), #6 (ImageSharp — decisão: manter 3.1.12 com supressões documentadas, sem licença Six Labors), #7 (LICENSE raiz), #8 (rebranding), #9 (correções herdadas), #10 (jogo de cartas RMC-14), #11 (plano de sync com Trauma).
