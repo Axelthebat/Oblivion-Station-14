@@ -67,7 +67,7 @@
 # WhiteDream - Blood Cult
 - type: guideEntry
   id: WhiteDreamBloodCult
-  name: guide-entry-blood-cult
+  name: guide-entry-white-dream-blood-cult
   text: "/ServerInfo/Guidebook/Antagonist/BloodCult.xml"
   children:
   - BloodCultArsenal

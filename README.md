@@ -57,7 +57,7 @@ Não aceitamos contribuições de baixo esforço, produzidas em massa ou geradas
 
 ## Status da CI
 
-[![Build & Test Debug](https://github.com/Axelthebat/Oblivion-Station-14/actions/workflows/build-test-debug.yml/badge.svg?branch=master)](https://github.com/Axelthebat/Oblivion-Station-14/actions/workflows/build-test-debug.yml)
+[![Build & Test Debug](https://github.com/Oblivion-Station/Oblivion-Station-14/actions/workflows/build-test-debug.yml/badge.svg?branch=master)](https://github.com/Oblivion-Station/Oblivion-Station-14/actions/workflows/build-test-debug.yml)
 
 ## Licenças
 

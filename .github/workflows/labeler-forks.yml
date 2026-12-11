@@ -24,3 +24,30 @@ jobs:
     - uses: actions/labeler@8558fd74291d67161a8a78ce36a881fa63b766a9
       with:
         sync-labels: true
+    - name: Classificar tamanho
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PR: ${{ github.event.pull_request.number }}
+      run: |
+        lines=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq '.additions + .deletions')
+        labels=(tamanho:XS tamanho:S tamanho:M tamanho:L tamanho:XL)
+        index=0
+        if (( lines >= 5000 )); then
+          index=4
+        elif (( lines >= 1000 )); then
+          index=3
+        elif (( lines >= 100 )); then
+          index=2
+        elif (( lines >= 10 )); then
+          index=1
+        fi
+        selected="${labels[index]}"
+        endpoint="repos/$GITHUB_REPOSITORY/issues/$PR/labels"
+        gh label create "$selected" --repo "$GITHUB_REPOSITORY" --color c5def5 --description "Tamanho do diff da PR" --force
+        gh api --method POST "$endpoint" -f "labels[]=$selected" --silent
+        current=$(gh api "$endpoint" --jq '.[].name')
+        for label in "${labels[@]}"; do
+          if [[ "$label" != "$selected" ]] && grep -Fxq "$label" <<< "$current"; then
+            gh api --method DELETE "$endpoint/${label/:/%3A}" --silent
+          fi
+        done
