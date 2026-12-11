@@ -8,29 +8,55 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-"Changes: Sprites":
-- changed-files:
-  - any-glob-to-any-file: '**/*.rsi/*.png'
+"area:engine":
+  - changed-files:
+    - any-glob-to-any-file:
+      - '.gitmodules'
+      - 'RobustToolbox'
+      - 'SpaceStation14.slnx'
+      - 'global.json'
+      - 'Directory.Packages.props'
+      - 'MSBuild/**'
 
-"Changes: Map":
-- changed-files:
-  - any-glob-to-any-file:
-    - 'Resources/Maps/**/*.yml'
-    - 'Resources/Prototypes/Maps/**/*.yml'
+"area:ci":
+  - changed-files:
+    - any-glob-to-any-file:
+      - '.github/workflows/**'
+      - 'Content.IntegrationTests/**'
+      - 'Content.Tests/**'
+      - 'Tools/check_solution_projects.py'
 
-"Changes: UI":
-- changed-files:
-  - any-glob-to-any-file: '**/*.xaml*'
+"area:infra":
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'Tools/publish*'
+      - 'Tools/package_official_client.sh'
+      - 'Content.Packaging/**'
+      - '.github/workflows/publish.yml'
 
-"Changes: Shaders":
-- changed-files:
-  - any-glob-to-any-file: '**/*.swsl'
+"area:mapas":
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'Resources/Maps/**'
+      - 'Resources/Prototypes/Maps/**'
+      - 'Resources/Prototypes/_Trauma/Maps/**'
 
-"Changes: Audio":
-- changed-files:
-  - any-glob-to-any-file: '**/*.ogg'
+"area:gameplay":
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'Content.Client/**'
+      - 'Content.Server/**'
+      - 'Content.Shared/**'
+      - 'Content.Trauma.*/**'
+      - 'Resources/Prototypes/**'
 
-"Changes: No C#":
-- changed-files:
-  # Equiv to any-glob-to-all as long as this has one matcher. If ALL changed files are not C# files, then apply label.
-  - all-globs-to-all-files: "!**/*.cs"
+"area:localizacao":
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'Resources/Locale/**'
+
+"area:arte":
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'Resources/Textures/**'
+      - 'Resources/Audio/**'

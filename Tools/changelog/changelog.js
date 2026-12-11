@@ -12,7 +12,7 @@ const ChangelogsDir = "../../Resources/Changelog/"; // must have trailing /
 // A categoria TRAUMA continua aceita e apontando para o arquivo do Trauma, para
 // changelog de coisa que a gente traz de lá continuar caindo no lugar certo.
 const MainCategory = "WHISKEY";
-const MainCategoryPath = "WhiskeyChangelog.yml";
+const MainCategoryPath = "OblivionChangelog.yml";
 const CategoryPaths = {
 	[MainCategory]: MainCategoryPath,
 	TRAUMA: "TraumaChangelog.yml",

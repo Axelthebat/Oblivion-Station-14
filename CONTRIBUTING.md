@@ -1,5 +1,7 @@
 # Trauma Station contribution guidelines and standards
 
+As regras do Oblivion estão no [guia em português](CONTRIBUTING.pt-BR.md). Elas prevalecem nas contribuições deste fork.
+
 For the basics and anything not listed here, read [SS14's upstream documentation](https://docs.spacestation14.com)
 
 ## Core guidelines
