@@ -1,3 +1,4 @@
+from datetime import date, datetime
 from pathlib import Path
 
 import yaml
@@ -22,7 +23,21 @@ def validate_changelog() -> None:
         entry_id = entry["id"]
         if type(entry_id) is not int or not previous_id < entry_id <= 2_147_483_647:
             raise ValueError(f"ID inválido ou fora da sequência: {entry_id}.")
-        if not entry["author"].strip() or not entry["time"]:
+        raw_time = entry["time"]
+        if isinstance(raw_time, (datetime, date)):
+            time_valid = True
+        elif isinstance(raw_time, str) and raw_time.strip():
+            texto = raw_time.strip()
+            if texto.endswith("Z"):
+                texto = texto[:-1] + "+00:00"
+            try:
+                datetime.fromisoformat(texto)
+                time_valid = True
+            except ValueError:
+                time_valid = False
+        else:
+            time_valid = False
+        if not entry["author"].strip() or not time_valid:
             raise ValueError(f"A entrada {entry_id} precisa de autor e data.")
         if not entry["changes"] or any(change["type"] not in ENTRY_TYPES or not change["message"].strip()
                                        for change in entry["changes"]):

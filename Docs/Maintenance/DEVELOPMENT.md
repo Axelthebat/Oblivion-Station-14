@@ -18,7 +18,7 @@ A referência para integração é o resultado no mesmo SHA de DebugOpt, Release
 
 Execute o workflow **Publish** por acionamento manual. Com a opção de publicação desmarcada, ele gera os pacotes e registra o SHA de conteúdo, a versão da engine, os SHAs de servidor e cliente e os hashes dos ZIPs.
 
-Axel prepara o ambiente `oblivion-production` e configura `PUBLISH_CDN_URL`, `PUBLISH_FORK_ID` e o segredo `PUBLISH_TOKEN` após autorização. Teste os pacotes em homologação, com o launcher oficial e cache limpo. Confira download, conexão, entrada em uma rodada, reconexão e retorno à última versão suportada. Antes de reverter um servidor com migração de banco, valide a estratégia de recuperação do banco. Com publicação marcada, o workflow envia os pacotes ao destino configurado somente a partir de `master`.
+Axel prepara o ambiente `oblivion-production` e configura `PUBLISH_CDN_URL`, `PUBLISH_FORK_ID` e o segredo `PUBLISH_TOKEN` após autorização. Teste os pacotes em homologação, com o launcher oficial e cache limpo. Confira download, conexão, entrada em uma rodada, reconexão e retorno à última versão suportada. Publique somente o SHA de conteúdo aprovado em homologação: se a `master` avançar depois do teste, gere e homologue os pacotes do novo SHA antes de marcar a publicação — o workflow publica o que construir, não o artefato testado. Antes de reverter um servidor com migração de banco, valide a estratégia de recuperação do banco. Com publicação marcada, o workflow envia os pacotes ao destino configurado somente a partir de `master`.
 
 ## Proteção da branch
 

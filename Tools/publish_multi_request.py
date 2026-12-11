@@ -9,7 +9,7 @@
 import os
 import re
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 import requests
 
@@ -19,8 +19,9 @@ RELEASE_DIR = Path("release")
 def get_publish_endpoint() -> str:
     cdn_url = os.environ.get("PUBLISH_CDN_URL", "").strip().rstrip("/")
     cdn = urlsplit(cdn_url)
+    hostname = unquote(cdn.hostname or "").rstrip(".").lower()
     if (cdn.scheme != "https" or not cdn.hostname
-            or cdn.hostname.rstrip(".") == "cdn.goobstation.com"
+            or hostname == "cdn.goobstation.com"
             or cdn.username is not None or cdn.query or cdn.fragment):
         raise ValueError("Configure PUBLISH_CDN_URL with the Oblivion HTTPS CDN address.")
 

@@ -40,7 +40,7 @@ class PublishTests(unittest.TestCase):
                 self.assertTrue(all(not request.kwargs["allow_redirects"] for request in requests))
 
     def test_recusa_destino_inseguro_antes_da_requisicao(self):
-        for url in ("", "https://cdn.goobstation.com/", "http://cdn.example.invalid/"):
+        for url in ("", "https://cdn.goobstation.com/", "https://cdn.goobstation%2ecom/", "https://%63dn.goobstation.com/", "http://cdn.example.invalid/"):
             with self.subTest(url=url):
                 environment = {**self.configuration, "PUBLISH_CDN_URL": url}
                 with patch.dict(os.environ, environment, clear=True), \

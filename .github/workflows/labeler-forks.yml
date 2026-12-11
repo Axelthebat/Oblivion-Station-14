@@ -1,0 +1,26 @@
+name: Labels da PR (forks)
+
+# PRs de forks nao recebem labels pelo workflow `pull_request` (token somente
+# leitura nesse evento). Este workflow dedicado roda em `pull_request_target`
+# apenas para rotular: nao faz checkout nem executa codigo do PR.
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: pr-labels-fork-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  label:
+    if: github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/labeler@8558fd74291d67161a8a78ce36a881fa63b766a9
+      with:
+        sync-labels: true
