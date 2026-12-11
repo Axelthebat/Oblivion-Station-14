@@ -60,15 +60,18 @@ EXCECOES = ("Resources/Locale/pt-BR/_Whiskey/paper/",
 
 
 def arquivos_de_texto() -> Iterable[str]:
-    # -I pula binario, senao PNG entra por coincidencia de bytes
+    # -I pula binario, senao PNG entra por coincidencia de bytes.
+    # -z separa por NUL: sem isso o git poe entre aspas caminho com acento
+    # ("Resources/.../A\303\247\303\243o.yml") e o prefixo nao casa.
     processo = subprocess.run(
-        ["git", "grep", "--cached", "-Il", ""],
+        ["git", "grep", "--cached", "-Ilz", ""],
         check=True,
         encoding="utf-8",
         stdout=subprocess.PIPE)
 
-    for linha in processo.stdout.splitlines():
-        caminho = linha.strip()
+    for caminho in processo.stdout.split("\0"):
+        if not caminho:
+            continue
         if caminho.startswith(PREFIXOS) and not caminho.startswith(EXCECOES):
             yield caminho
 
