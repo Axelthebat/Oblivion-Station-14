@@ -33,6 +33,16 @@ PREFIXOS = (
     "Resources/Locale/en-US/_Whiskey/",
     "Resources/Changelog/WhiskeyChangelog.yml",
     "Tools/_Whiskey/",
+    # pasta propria atual: conteudo novo do Oblivion vai em _Oblivion
+    "Content.Shared/_Oblivion/",
+    "Content.Server/_Oblivion/",
+    "Content.Client/_Oblivion/",
+    "Content.Trauma.Server/_Oblivion/",
+    "Content.IntegrationTests/Tests/_Oblivion/",
+    "Resources/Prototypes/_Oblivion/",
+    "Resources/Locale/pt-BR/_Oblivion/",
+    "Resources/Locale/en-US/_Oblivion/",
+    "Tools/_Oblivion/",
 )
 
 # Docs/Changes fica de fora de proposito: sao worklogs assinados por quem
@@ -44,7 +54,9 @@ PREFIXOS = (
 # o check existe para o texto que a Whiskey produz, nao para prosa importada.
 
 EXCECOES = ("Resources/Locale/pt-BR/_Whiskey/paper/",
-            "Resources/Locale/en-US/_Whiskey/paper/")
+            "Resources/Locale/en-US/_Whiskey/paper/",
+            "Resources/Locale/pt-BR/_Oblivion/paper/",
+            "Resources/Locale/en-US/_Oblivion/paper/")
 
 
 def arquivos_de_texto() -> Iterable[str]:

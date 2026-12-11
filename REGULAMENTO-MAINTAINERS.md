@@ -124,7 +124,7 @@ Devem ser utilizadas APIs proxy quando disponíveis, como TryComp, em vez de ace
 
 ## 11. Resources, prototypes e estrutura de arquivos
 
-Recursos próprios devem permanecer nas subpastas específicas previstas pela estrutura do projeto, como os diretórios _Trauma.
+Recursos próprios devem permanecer nas subpastas específicas previstas pela estrutura do projeto, como os diretórios `_Oblivion` para conteúdo novo. Os diretórios históricos `_Whiskey` permanecem como estão e recebem apenas ajustes no conteúdo que já abrigam.
 
 Prototypes próprios devem permanecer em suas áreas correspondentes e não devem poluir arquivos upstream sem necessidade.
 

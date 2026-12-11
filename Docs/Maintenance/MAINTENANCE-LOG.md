@@ -50,3 +50,7 @@
 - Encerrar a PR #6 como absorvida após o merge da #9.
 - Executar a Fase 7 (merge com Trauma) na branch dedicada.
 - Decidir os workflows herdados (`publish.yml` agendado) e gerar arte nova de banner/avatar quando houver assets.
+
+## 2026-12-11
+
+- Decisão do mantenedor: conteúdo novo próprio vai em pastas `_Oblivion`. O conteúdo existente em `_Whiskey` não é movido (evita churn e preserva a rastreabilidade com o Whiskey); ajustes nele continuam em `_Whiskey`. Atualizados `CONTRIBUTING.pt-BR.md`, `REGULAMENTO-MAINTAINERS.md` e `REBRANDING-AUDIT.md`.
