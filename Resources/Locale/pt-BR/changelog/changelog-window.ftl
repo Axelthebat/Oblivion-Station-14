@@ -27,5 +27,7 @@ changelog-tab-title-Admin = Administração
 changelog-tab-title-Maps = Mapas
 changelog-tab-title-Rules = Regras
 
+changelog-tab-title-Oblivionlog = Oblivion
+
 cmd-changelog-desc = Abre o registro de alterações.
 cmd-changelog-help = Uso: changelog

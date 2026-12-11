@@ -32,6 +32,7 @@ PREFIXOS = (
     "Resources/Locale/pt-BR/_Whiskey/",
     "Resources/Locale/en-US/_Whiskey/",
     "Resources/Changelog/WhiskeyChangelog.yml",
+    "Resources/Changelog/OblivionChangelog.yml",
     "Tools/_Whiskey/",
 )
 

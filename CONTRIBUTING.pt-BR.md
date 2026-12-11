@@ -28,17 +28,7 @@ Se a tua entrega tem um sistema novo e o conteúdo que usa ele, mande em duas PR
 
 Conteúdo novo da Oblivion vai em pasta própria, `_Whiskey` (nome histórico mantido por compatibilidade). Conteúdo de outra origem vai na pasta daquela origem.
 
-Quando precisar mexer em arquivo herdado, marque a alteração:
-
-```csharp
-// Trauma - explicação curta        // para uma linha
-
-// <Trauma>                          // para bloco
-...
-// </Trauma>
-```
-
-Em YAML use `#` no lugar de `//`. Isso existe para a sincronização futura com o upstream não virar caos.
+Prefira alterações em sistemas, partials e protótipos próprios. Quando um arquivo herdado precisar mudar, registre no PR o caminho afetado, a origem e a adaptação que deverá ser preservada durante a sincronização. Leve decisões duradouras a `Docs/Maintenance/`. Preserve os avisos e créditos existentes.
 
 Arquivo novo precisa de cabeçalho de licença:
 
@@ -76,7 +66,7 @@ Portar algo que funciona em outro projeto não prova que funciona aqui. Confira 
 
 Mudança que o jogador percebe precisa de changelog. Refatoração e mudança interna são dispensadas.
 
-O bloco vai no corpo da PR, fora do comentário, e precisa do `:cl:` para o bot reconhecer.
+Inclua a entrada em `Resources/Changelog/OblivionChangelog.yml`, no mesmo PR da mudança. Use o próximo ID do Oblivion, preserve os IDs publicados e informe a data, a autoria e o link do PR quando disponível. O CI valida a sequência. As entradas herdadas permanecem nas abas de origem. Se preferir preparar a entrada com o gerador existente, inclua `:cl:` no corpo da PR, seguido de linhas como `- fix: Corrige o problema`. O workflow Changelog disponibiliza um arquivo patch de prévia para revisão e inclusão na branch.
 
 ## Testando
 

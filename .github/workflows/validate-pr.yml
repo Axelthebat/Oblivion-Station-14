@@ -1,0 +1,45 @@
+name: Validate PR
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+  merge_group:
+
+permissions:
+  contents: read
+
+jobs:
+  conflicts:
+    name: Conflict markers
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Check incoming changes
+      env:
+        BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+      run: |
+        result=0
+        changes=$(git diff --check "$BASE_SHA" "$GITHUB_SHA") || result=$?
+        if (( result != 0 && result != 2 )); then
+          exit "$result"
+        fi
+        if grep -F 'leftover conflict marker' <<< "$changes"; then
+          exit 1
+        fi
+
+  publication:
+    name: Publication tests
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+    - name: Install publisher dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y python3-requests
+    - name: Test publisher
+      run: /usr/bin/python3 -m unittest discover -s Tools/tests

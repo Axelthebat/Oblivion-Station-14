@@ -1,0 +1,10 @@
+Name: Oblivionlog
+Order: -4
+Entries:
+- author: Axelthebat
+  changes:
+  - type: Add
+    message: Adicionado um jogo de cartas com baralhos e mãos interativas.
+  id: 1000000
+  time: '2026-12-10T17:53:01.0000000+00:00'
+  url: https://github.com/Oblivion-Station/Oblivion-Station-14/pull/10
