@@ -58,6 +58,11 @@ public sealed class BloodCultTest : InteractionTest
             // spawned after starting the rule so its not picked to be sacrificed
             var (initiate, initiateMind) = SpawnWithMind(dummies[1], coords);
 
+            // Give the main session a fresh, jobless mind (like CultStartTest does):
+            // the pooled/auto-created mind can carry a blacklisted job (e.g. TramDriver,
+            // now preference-selectable) or a stale mindrole, which makes IsSessionValid fail.
+            AssignMind(ServerSession, SPlayer);
+
             Assert.That(_antag.IsEntityValid(SPlayer, specifier), "Player entity somehow wasnt valid");
             Assert.That(_antag.IsSessionValid(ServerSession, antag, specifier), "Session wasnt valid for some reason");
 
