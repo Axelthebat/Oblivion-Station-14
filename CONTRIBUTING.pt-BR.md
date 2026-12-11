@@ -66,7 +66,7 @@ Portar algo que funciona em outro projeto não prova que funciona aqui. Confira 
 
 Mudança que o jogador percebe precisa de changelog. Refatoração e mudança interna são dispensadas.
 
-Inclua a entrada em `Resources/Changelog/OblivionChangelog.yml`, no mesmo PR da mudança. Use o próximo ID do Oblivion, preserve os IDs publicados e informe a data, a autoria e o link do PR quando disponível. O CI valida a sequência. As entradas herdadas permanecem nas abas de origem.
+Inclua a entrada em `Resources/Changelog/OblivionChangelog.yml`, no mesmo PR da mudança. Use o próximo ID do Oblivion, preserve os IDs publicados e informe a data, a autoria e o link do PR quando disponível. O CI valida a sequência. As entradas herdadas permanecem nas abas de origem. Se preferir preparar a entrada com o gerador existente, inclua `:cl:` no corpo da PR, seguido de linhas como `- fix: Corrige o problema`. O workflow Changelog disponibiliza um arquivo patch de prévia para revisão e inclusão na branch.
 
 ## Testando
 

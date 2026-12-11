@@ -24,3 +24,41 @@ jobs:
         sudo apt-get install -y python3-yaml
     - name: Validate the Oblivion changelog
       run: /usr/bin/python3 Tools/validate_oblivion_changelog.py
+
+  preview:
+    name: Changelog preview
+    if: github.event_name == 'pull_request' && contains(github.event.pull_request.body, ':cl:')
+    permissions:
+      contents: read
+      pull-requests: read
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Tools/changelog
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+    - uses: actions/setup-node@v5
+      with:
+        node-version: 24.x
+    - name: Install parser dependencies
+      run: npm install --ignore-scripts --no-audit --no-fund
+    - name: Generate changelog preview
+      id: preview
+      env:
+        CHANGELOG_PREVIEW: '1'
+        GITHUB_TOKEN: ${{ github.token }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+      run: |
+        node changelog.js
+        git diff --binary -- ../../Resources/Changelog > "$RUNNER_TEMP/changelog.patch"
+        if [[ -s "$RUNNER_TEMP/changelog.patch" ]]; then
+          echo "has_diff=true" >> "$GITHUB_OUTPUT"
+        fi
+    - uses: actions/upload-artifact@v4
+      if: steps.preview.outputs.has_diff == 'true'
+      with:
+        name: changelog-preview
+        path: ${{ runner.temp }}/changelog.patch
+        if-no-files-found: error
