@@ -1,3 +1,4 @@
+from datetime import datetime
 from pathlib import Path
 
 import yaml
@@ -24,6 +25,12 @@ def validate_changelog() -> None:
             raise ValueError(f"ID inválido ou fora da sequência: {entry_id}.")
         if not entry["author"].strip() or not entry["time"]:
             raise ValueError(f"A entrada {entry_id} precisa de autor e data.")
+        try:
+            # o cliente faz DateTime.Parse sem tratamento: uma data invalida
+            # derruba o carregamento de todos os changelogs
+            datetime.fromisoformat(str(entry["time"]))
+        except ValueError:
+            raise ValueError(f"Data inválida na entrada {entry_id}: {entry['time']!r}.") from None
         if not entry["changes"] or any(change["type"] not in ENTRY_TYPES or not change["message"].strip()
                                        for change in entry["changes"]):
             raise ValueError(f"Alterações inválidas na entrada {entry_id}.")

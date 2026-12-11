@@ -49,6 +49,16 @@ class PublishTests(unittest.TestCase):
                         publisher.main()
                     post.assert_not_called()
 
+    def test_recusa_cdn_legado_mesmo_codificado(self):
+        # o requests decodifica o host antes de enviar o token
+        for url in ("https://%63dn.goobstation.com/", "https://cdn%2egoobstation.com/",
+                    "https://CDN.goobstation.com./"):
+            with self.subTest(url=url):
+                environment = {**self.configuration, "PUBLISH_CDN_URL": url}
+                with patch.dict(os.environ, environment, clear=True):
+                    with self.assertRaisesRegex(ValueError, "PUBLISH_CDN_URL"):
+                        publisher.get_publish_endpoint()
+
     def test_redirecionamento_interrompe_publicacao(self):
         with tempfile.TemporaryDirectory() as directory:
             release = Path(directory)

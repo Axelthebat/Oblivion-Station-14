@@ -6,7 +6,7 @@
 - **Axel (`Axelthebat`)** responde pela infraestrutura, publicação, servidores e recuperação. Engine, publicação e controles do GitHub exigem coordenação entre os dois.
 - **Akio** começa com reproduções, testes NUnit e correções C# localizadas, acompanhadas em revisão. O escopo cresce conforme a experiência.
 
-Use `fix/`, `feature/`, `maintenance/` e `docs/` para branches. Preserve o padrão de commits do repositório, como `fix(deps): corrigir restore`. A triagem usa `prioridade:P0` para incidente ativo, `P1` para bloqueio de release ou regressão relevante, `P2` para manutenção planejada e `P3` para melhorias. Use as labels `area:` para localizar o responsável e `tipo:` para distinguir bug, funcionalidade, documentação, refatoração e upstream. Um quadro pode acompanhar Triagem, Pronto, Em andamento, Em revisão e Concluído.
+Use `fix/`, `feature/`, `maintenance/` e `docs/` para branches. Preserve o padrão de commits do repositório, como `fix(deps): corrigir restore`. A triagem usa `prioridade:P0` para incidente ativo, `P1` para bloqueio de release ou regressão relevante, `P2` para manutenção planejada e `P3` para melhorias. Use as labels `area:` para localizar o responsável e `tipo:` para distinguir bug, funcionalidade, documentação, refatoração e upstream. O workflow `labeler-pr.yml` aplica `area:` e `tamanho:` só em PRs de branches deste repositório: em PR de fork o token é somente leitura, e não usamos `pull_request_target` para não rodar com permissão de escrita no contexto de código externo. Em PR de fork, quem faz a triagem aplica essas labels manualmente. Um quadro pode acompanhar Triagem, Pronto, Em andamento, Em revisão e Concluído.
 
 ## Sincronização com a Trauma
 
