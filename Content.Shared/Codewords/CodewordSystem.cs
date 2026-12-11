@@ -1,28 +1,22 @@
 using System.Linq;
-using Content.Server.Administration.Logs;
-using Content.Server.GameTicking.Events;
+using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
+using Content.Shared.GameTicking.Events;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
-namespace Content.Server.Codewords;
+namespace Content.Shared.Codewords;
 
 /// <summary>
 /// Gamerule that provides codewords for other gamerules that rely on them.
 /// </summary>
 public sealed partial class CodewordSystem : EntitySystem
 {
-    [Dependency] private IAdminLogManager _adminLogger = default!;
+    [Dependency] private ISharedAdminLogManager _adminLogger = default!;
     [Dependency] private IRobustRandom _random = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<RoundStartingEvent>(OnRoundStart);
-    }
-
+    [SubscribeLocalEvent]
     private void OnRoundStart(RoundStartingEvent ev)
     {
         var manager = Spawn();

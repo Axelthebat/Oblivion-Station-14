@@ -1,7 +1,7 @@
 using Content.Shared.Dataset;
 using Robust.Shared.Prototypes;
 
-namespace Content.Server.Codewords;
+namespace Content.Shared.Codewords;
 
 /// <summary>
 /// This is a prototype for specifying codeword generation
@@ -17,12 +17,11 @@ public sealed partial class CodewordGeneratorPrototype : IPrototype
     /// List of datasets to use for word generation. All values will be concatenated into one list and then randomly chosen from
     /// </summary>
     [DataField]
-    public List<ProtoId<LocalizedDatasetPrototype>> Words { get; private set; } =
-    [
-        "Adjectives",
-        "Verbs",
-    ];
-
+    public List<ProtoId<LocalizedDatasetPrototype>> Words { get; private set; } = new(2)
+        {
+            "Adjectives",
+            "Verbs",
+        };
 
     /// <summary>
     /// How many codewords should be generated?

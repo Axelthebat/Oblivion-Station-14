@@ -1,6 +1,6 @@
 using Robust.Shared.Prototypes;
 
-namespace Content.Server.Codewords;
+namespace Content.Shared.Codewords;
 
 /// <summary>
 /// This is a prototype for easy access to codewords using identifiers instead of magic strings.

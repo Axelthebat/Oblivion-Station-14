@@ -1,17 +1,12 @@
-using Content.Server.Administration.Systems;
-using Content.Server.Antag.Selectors;
-using Content.Server.GameTicking;
-using Content.Shared.Antag;
+using Content.Shared.Antag.Selectors;
+using Content.Shared.GameTicking;
 using Content.Shared.GameTicking.Components;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 
-namespace Content.Server.Antag.Components;
+namespace Content.Shared.Antag.Components;
 
-// goob edit - no more specified access.
-// will it turn out to be a bad decision? probably yes
-// do i care? :trollface:
-[RegisterComponent, /*Access(typeof(AntagSelectionSystem), typeof(AdminVerbSystem))*/]
+[RegisterComponent] // Trauma - removed Access
 public sealed partial class AntagSelectionComponent : Component
 {
     /// <summary>

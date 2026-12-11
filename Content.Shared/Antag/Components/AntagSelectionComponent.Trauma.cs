@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-namespace Content.Server.Antag.Components;
+namespace Content.Shared.Antag.Components;
 
 /// <summary>
 /// Trauma - extra field for AntagSelection rules

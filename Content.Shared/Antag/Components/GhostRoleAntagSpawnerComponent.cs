@@ -1,7 +1,6 @@
-using Content.Shared.Antag;
 using Robust.Shared.Prototypes;
 
-namespace Content.Server.Antag.Components;
+namespace Content.Shared.Antag.Components;
 
 /// <summary>
 /// Ghost role spawner that creates an antag for the associated game rule.

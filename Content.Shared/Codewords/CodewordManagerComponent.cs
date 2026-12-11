@@ -1,6 +1,6 @@
 using Robust.Shared.Prototypes;
 
-namespace Content.Server.Codewords;
+namespace Content.Shared.Codewords;
 
 /// <summary>
 /// Component that defines <see cref="CodewordGeneratorPrototype"/> to use and keeps track of generated codewords.

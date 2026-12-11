@@ -1,42 +1,28 @@
-using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
-using Content.Server.Administration.Managers;
-using Content.Server.Antag.Components;
-using Content.Server.Chat.Managers;
-using Content.Server.GameTicking;
-using Content.Server.GameTicking.Events;
-using Content.Server.GameTicking.Rules;
-using Content.Server.Ghost.Roles;
-using Content.Server.Ghost.Roles.Components;
-using Content.Server.Mind;
-using Content.Server.Objectives;
-using Content.Server.Players.PlayTimeTracking;
-using Content.Server.Preferences.Managers;
-using Content.Server.Roles;
-using Content.Server.Roles.Jobs;
-using Content.Server.Shuttles.Systems;
 using Content.Shared.Administration.Logs;
-using Content.Shared.Antag;
+using Content.Shared.Antag.Components;
 using Content.Shared.Clothing;
 using Content.Shared.Database;
 using Content.Shared.Follower;
 using Content.Shared.GameTicking;
 using Content.Shared.GameTicking.Components;
+using Content.Shared.GameTicking.Rules;
+using Content.Shared.Mind;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Roles;
+using Content.Shared.Roles.Jobs;
+using Content.Shared.Shuttles.Systems;
 using Content.Shared.Whitelist;
-using Robust.Server.Audio;
-using Robust.Server.GameObjects;
-using Robust.Server.Player;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
-using static Content.Server.Antag.Components.AntagSelectionTime;
+using static Content.Shared.Antag.Components.AntagSelectionTime;
 
-namespace Content.Server.Antag;
+namespace Content.Shared.Antag;
 
 /// <summary>
 /// Turns players into antags.
@@ -53,24 +39,19 @@ namespace Content.Server.Antag;
 /// I hope this system is now readable and significantly less buggy thanks to my efforts.
 /// I could do more, but I've been soaped enough. Now it's your turn to fix it.
 /// </remarks>
-public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelectionComponent>
+public abstract partial class AntagSelectionSystem : GameRuleSystem<AntagSelectionComponent>
 {
-    [Dependency] private IBanManager _ban = default!;
-    [Dependency] private IChatManager _chat = default!;
-    [Dependency] private IPlayerManager _playerManager = default!;
-    [Dependency] private IServerPreferencesManager _pref = default!;
-    [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] protected ISharedPlayerManager PlayerManager = default!;
+    [Dependency] protected ISharedAdminLogManager AdminLogger = default!;
     [Dependency] private ArrivalsSystem _arrivals = default!;
-    [Dependency] private AudioSystem _audio = default!;
-    [Dependency] private EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private FollowerSystem _follower = default!;
-    [Dependency] private GhostRoleSystem _ghostRole = default!;
-    [Dependency] private JobSystem _jobs = default!;
-    [Dependency] private LoadoutSystem _loadout = default!;
-    [Dependency] private MindSystem _mind = default!;
-    [Dependency] private PlayTimeTrackingSystem _playTime = default!;
-    [Dependency] private RoleSystem _role = default!;
-    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] protected EntityWhitelistSystem Whitelist = default!;
+    [Dependency] protected FollowerSystem Follower = default!;
+    [Dependency] protected LoadoutSystem Loadout = default!;
+    [Dependency] protected SharedAudioSystem Audio = default!;
+    [Dependency] protected SharedJobSystem Jobs = default!;
+    [Dependency] protected SharedMindSystem Mind = default!;
+    [Dependency] protected SharedRoleSystem Role = default!;
+    [Dependency] protected SharedTransformSystem XForm = default!;
 
     // arbitrary random number to give late joining some mild interest.
     public const float LateJoinRandomChance = 0.5f;
@@ -102,78 +83,37 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
 
         Log.Level = LogLevel.Debug;
 
-        SubscribeLocalEvent<GhostRoleAntagSpawnerComponent, TakeGhostRoleEvent>(OnTakeGhostRole,
-            after: new[] {typeof(GhostRoleSystem)}); // WD EDIT
-
-        SubscribeLocalEvent<AntagSelectionComponent, ObjectivesTextGetInfoEvent>(OnObjectivesTextGetInfo);
-
         // In order of how these occur.
         SubscribeLocalEvent<RulePlayerSpawningEvent>(OnPlayerSpawning);
-        SubscribeLocalEvent<NoJobsAvailableSpawningEvent>(OnJobNotAssigned);
         SubscribeLocalEvent<RulePlayerJobsAssignedEvent>(OnJobsAssigned);
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnSpawnComplete);
     }
 
-    protected override void Started(EntityUid uid, AntagSelectionComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
+    protected override void Started(Entity<AntagSelectionComponent, GameRuleComponent> rule, ref GameRuleStartedEvent args)
     {
-        base.Started(uid, component, gameRule, args);
+        base.Started(rule, ref args);
 
         // If we're not in round, don't spawn or assign antags. Those will be handled by RulePlayerSpawning, and RulePlayerJobs
         if (GameTicker.RunLevel != GameRunLevel.InRound)
             return;
 
-        if (component.AssignmentHandled)
+        if (rule.Comp1.AssignmentHandled)
             return;
 
         // Antags haven't been selected so we need to select them! Only if we select when the game rule starts though!
-        if (component.PreSelectionsComplete)
+        if (rule.Comp1.PreSelectionsComplete)
         {
-            AssignPreSelectedSessions((uid, component));
+            AssignPreSelectedSessions(rule);
             return;
         }
 
         // If pre-selections haven't completed, then we need to select and assign antags.
         var players = GetActivePlayers().ToArray();
 
-        if (component.SelectionTime == RuleStarted) // Only pre-select antags if we pre-select on rule start
-            AssignAntags((uid, component), players);
+        if (rule.Comp1.SelectionTime == RuleStarted) // Only pre-select antags if we pre-select on rule start
+            AssignAntags(rule, players);
         else // Otherwise, we only spawn the ghost roles!
-            SpawnGhostRoles((uid, component), players.Length);
-    }
-
-    private void OnTakeGhostRole(Entity<GhostRoleAntagSpawnerComponent> ent, ref TakeGhostRoleEvent args)
-    {
-        if (args.TookRole)
-            return;
-
-        if (ent.Comp.Rule is not { } rule || ent.Comp.Definition is not { } proto)
-            return;
-
-        if (!ProtoMan.Resolve(proto, out var def))
-            return;
-
-        if (!Exists(rule) || !RuleQuery.TryComp(rule, out var select))
-            return;
-
-        // Ensure the player is allowed to play this antagonist!
-        if (IsAntagBanned(args.Player, def) || !_playTime.IsAllowed(args.Player, def.PrefRoles))
-            return;
-
-        if (!TrySpawnAntagonist((rule, select), def, args.Player, _transform.GetMapCoordinates(ent), out var uid))
-        {
-            Log.Error($"Tried to make {args.Player.UserId} into an antagonist but was unable to spawn an entity for them. Game rule {ToPrettyString(ent)}");
-            return;
-        }
-
-        // We do this after TrySpawnAntagonist so we don't have to worry about a failed spawn adding permanent pre selections to a game rule.
-        PreSelectSession((rule, select), def, args.Player);
-        InitializeAntag((rule, select), def, uid.Value, args.Player);
-        args.TookRole = true;
-
-        // Move ghosts that were watching the raffle on the spawner over to the freshly spawned antag.
-        _follower.TransferFollowers(ent.Owner, uid.Value);
-
-        _ghostRole.UnregisterGhostRole((ent, Comp<GhostRoleComponent>(ent)));
+            SpawnGhostRoles(rule, players.Length);
     }
 
     private void OnSpawnComplete(PlayerSpawnCompleteEvent args)
@@ -197,7 +137,7 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
         {
             // Add it to the list of pre selections then mark it as complete.
             // This is the best query to do it in, and we're not returning early so might as well do it here.
-            AddGameRuleDefinitions((uid, antag), pool.Count, ref _preSpawnRules, ref _postSpawnRules, GameTicker.IsGameRuleActive(uid, rule));
+            AddGameRuleDefinitions((uid, antag), pool.Count, ref _preSpawnRules, ref _postSpawnRules, GameTicker.IsGameRuleActive((uid, rule)));
             antag.PreSelectionsComplete = true;
         }
 
@@ -246,30 +186,6 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
         }
 
         _delayedAntags.Clear();
-    }
-
-    private void OnJobNotAssigned(NoJobsAvailableSpawningEvent args)
-    {
-        // If someone fails to spawn in due to there being no jobs, they should be removed from any preselected antags.
-        // We only care about delayed rules, since if they're active the player should have already been removed via MakeAntag.
-        var query = QueryDelayedRules();
-        while (query.MoveNext(out var uid, out _, out var comp, out _))
-        {
-            if (comp.SelectionTime == RuleStarted)
-                continue;
-
-            Debug.Assert(comp.SelectionTime != Never, $"Player: {args.Player.Name}, was pre selected for an game rule {ToPrettyString(uid)} which does not do pre-selections");
-
-            if (!comp.RemoveUponFailedSpawn)
-                continue;
-
-            foreach (var antag in comp.Antags)
-            {
-                if (!comp.PreSelectedSessions.TryGetValue(antag, out var session))
-                    break;
-                session.Remove(args.Player);
-            }
-        }
     }
 
     private void AddGameRuleDefinitions(Entity<AntagSelectionComponent> gameRule,
@@ -400,7 +316,7 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
             // Skip definitions that don't want a player assigned to them.
             if (!antag.Definition.PickPlayer)
             {
-                Debug.Assert(antag.Definition.SpawnerPrototype != null,
+                DebugTools.Assert(antag.Definition.SpawnerPrototype != null,
                     $"Antag prototype {antag.Definition.ID} was set to not pre-select, but it also had no ghost spawner to spawn.");
                 continue;
             }
@@ -460,7 +376,7 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
             // Skip definitions that don't want a player assigned to them.
             if (!antag.Definition.PickPlayer)
             {
-                Debug.Assert(antag.Definition.SpawnerPrototype != null,
+                DebugTools.Assert(antag.Definition.SpawnerPrototype != null,
                     $"Antag prototype {antag.Definition.ID} was set to not pre-select, but it also had no ghost spawner to spawn.");
                 continue;
             }
@@ -512,7 +428,7 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
             // Skip definitions that don't want a player assigned to them.
             if (!antag.Definition.PickPlayer)
             {
-                Debug.Assert(antag.Definition.SpawnerPrototype != null,
+                DebugTools.Assert(antag.Definition.SpawnerPrototype != null,
                     $"Antag prototype {antag.Definition.ID} was set to not pre-select, but it also had no ghost spawner to spawn.");
                 continue;
             }
@@ -572,7 +488,7 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
     /// <param name="gameRule">Game rule which has chosen this player for antag.</param>
     /// <param name="protoId">Antag prototype this player will become.</param>
     /// <param name="player">Player.</param>
-    private void PreSelectSession(Entity<AntagSelectionComponent> gameRule, ProtoId<AntagSpecifierPrototype> protoId, ICommonSession player)
+    protected void PreSelectSession(Entity<AntagSelectionComponent> gameRule, ProtoId<AntagSpecifierPrototype> protoId, ICommonSession player)
     {
         if (!gameRule.Comp.PreSelectedSessions.TryGetValue(protoId, out var set))
             gameRule.Comp.PreSelectedSessions.Add(protoId, set = new HashSet<ICommonSession>());
@@ -582,7 +498,7 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
             return;
 
         Log.Debug($"Pre-selected {player.Name} as antagonist: {ToPrettyString(gameRule)}, {protoId}");
-        _adminLogger.Add(LogType.AntagSelection, $"Pre-selected {player.Name} as antagonist: {ToPrettyString(gameRule)}, {protoId}");
+        AdminLogger.Add(LogType.AntagSelection, $"Pre-selected {player.Name} as antagonist: {ToPrettyString(gameRule)}, {protoId}");
     }
 
     /// <summary>
@@ -618,7 +534,7 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
 
         // Not an error because player could've disconnected or died or something.
         Log.Debug($"De-selected {player.Name} as antagonist: {ToPrettyString(gameRule)}, {protoId}");
-        _adminLogger.Add(LogType.AntagSelection, $"De-selected {player.Name} as antagonist: {ToPrettyString(gameRule)}, {protoId}");
+        AdminLogger.Add(LogType.AntagSelection, $"De-selected {player.Name} as antagonist: {ToPrettyString(gameRule)}, {protoId}");
     }
 
     /// <summary>
@@ -697,7 +613,7 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
 
         // Move our entity to the new coordinates we found!
         var xform = Transform(uid);
-        _transform.SetMapCoordinates((uid, xform), coordinates.Value);
+        XForm.SetMapCoordinates((uid, xform), coordinates.Value);
         return uid;
     }
 
@@ -705,7 +621,7 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
     /// Attempts to create a new antagonist entity at the specified coordinates and attach a player session to it.
     /// If it cannot spawn an antagonist entity, it does nothing.
     /// </summary>
-    private bool TrySpawnAntagonist(Entity<AntagSelectionComponent> gameRule,
+    protected bool TrySpawnAntagonist(Entity<AntagSelectionComponent> gameRule,
         AntagSpecifierPrototype prototype,
         ICommonSession player,
         MapCoordinates coordinates,
@@ -731,7 +647,8 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
 
             foreach (var session in set)
             {
-                _adminLogger.Add(LogType.AntagSelection, $"Start trying to make {session} become the antagonist: {ToPrettyString(gameRule)}, {proto}");
+                AdminLogger.Add(LogType.AntagSelection, $"Start trying to make {session} become the antagonist: {ToPrettyString(gameRule)}, {proto}");
+
                 if (!IsSessionValid(session, gameRule, def))
                 {
                     DeSelectSession(gameRule, proto, session, set);
@@ -775,10 +692,10 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
     /// Initializes the antagonist status on the specified entity.
     /// Adds the needed components, loadouts, items, attaches the player and fires off an event.
     /// </summary>
-    private void InitializeAntag(Entity<AntagSelectionComponent> gameRule, AntagSpecifierPrototype prototype, EntityUid antag, ICommonSession player)
+    protected void InitializeAntag(Entity<AntagSelectionComponent> gameRule, AntagSpecifierPrototype prototype, EntityUid antag, ICommonSession player)
     {
         // Make sure player was properly pre-selected.
-        Debug.Assert(gameRule.Comp.PreSelectedSessions.TryGetValue(prototype.ID, out var value) && value.Contains(player),
+        DebugTools.Assert(gameRule.Comp.PreSelectedSessions.TryGetValue(prototype.ID, out var value) && value.Contains(player),
             $"Game rule {ToPrettyString(gameRule)}, failed to pre-assign {player.Name} to antag {prototype.ID}");
 
         // The following is where we apply components, equipment, and other changes to our antagonist entity.
@@ -796,18 +713,18 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
         if (prototype.StartingGear is not null)
             gear.Add(prototype.StartingGear.Value);
 
-        _loadout.Equip(antag, gear, prototype.RoleLoadout);
+        Loadout.Equip(antag, gear, prototype.RoleLoadout);
 
         // Ensure that we have the right mind for our entity.
-        if (!_mind.TryGetMind(player, out var mind, out var mindComp) || mindComp.OwnedEntity != antag)
-            mind = _mind.CreateMind(player.UserId, Name(antag));
+        if (!Mind.TryGetMind(player, out var mind, out var mindComp) || mindComp.OwnedEntity != antag)
+            mind = Mind.CreateMind(player.UserId, Name(antag));
 
-        _mind.TransferTo(mind, antag, ghostCheckOverride: true);
-        _role.MindAddRoles(mind, prototype.MindRoles, silent: true);
+        Mind.TransferTo(mind, antag, ghostCheckOverride: true);
+        Role.MindAddRoles(mind, prototype.MindRoles, silent: true);
         AssignMind(gameRule, prototype, mind, antag);
 
         Log.Debug($"Assigned {ToPrettyString(antag):target}, mind {ToPrettyString(mind):target} as antagonist: {ToPrettyString(gameRule):user}");
-        _adminLogger.Add(LogType.AntagSelection, $"Assigned {ToPrettyString(antag):target}, mind {ToPrettyString(mind):target} as antagonist: {ToPrettyString(gameRule):user}");
+        AdminLogger.Add(LogType.AntagSelection, $"Assigned {ToPrettyString(antag):target}, mind {ToPrettyString(mind):target} as antagonist: {ToPrettyString(gameRule):user}");
 
         SendBriefing(player, prototype.Briefing);
 
@@ -815,7 +732,7 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
         RaiseLocalEvent(gameRule, ref afterEv, true);
     }
 
-    private void AssignMind(Entity<AntagSelectionComponent> gameRule, ProtoId<AntagSpecifierPrototype> proto, EntityUid mind, EntityUid antag)
+    protected void AssignMind(Entity<AntagSelectionComponent> gameRule, ProtoId<AntagSpecifierPrototype> proto, EntityUid mind, EntityUid antag)
     {
         if (gameRule.Comp.AssignedMinds.TryGetValue(proto, out var minds))
         {
@@ -827,15 +744,6 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
             hashset.Add((mind, Name(antag)));
             gameRule.Comp.AssignedMinds.Add(proto, hashset);
         }
-    }
-
-    private void OnObjectivesTextGetInfo(Entity<AntagSelectionComponent> ent, ref ObjectivesTextGetInfoEvent args)
-    {
-        if (ent.Comp.AgentName is not { } name)
-            return;
-
-        args.Minds = GetAntagIdentities(ent.AsNullable()).ToList();
-        args.AgentName = Loc.GetString(name);
     }
 }
 

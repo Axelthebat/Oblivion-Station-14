@@ -1,9 +1,6 @@
-using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
-using Content.Server.Antag.Components;
-using Content.Server.GameTicking.Rules.Components;
-using Content.Shared.Antag;
+using Content.Shared.Antag.Components;
 using Content.Shared.Database;
 using Content.Shared.Ghost.Components;
 using Content.Shared.Humanoid;
@@ -12,11 +9,11 @@ using JetBrains.Annotations;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
-using static Content.Server.Antag.Components.AntagSelectionTime;
+using Robust.Shared.Utility;
 
-namespace Content.Server.Antag;
+namespace Content.Shared.Antag;
 
-public sealed partial class AntagSelectionSystem
+public abstract partial class AntagSelectionSystem
 {
     /// <inhereitdoc cref="CanBeAntag(ICommonSession,Entity{AntagSelectionComponent},AntagSpecifierPrototype,bool)"/>
     [PublicAPI]
@@ -131,7 +128,7 @@ public sealed partial class AntagSelectionSystem
     private bool IsMindValid([NotNullWhen(true)] EntityUid? mind, AntagSpecifierPrototype def)
     {
         // The jobless can always be antag!
-        if (!_jobs.MindTryGetJob(mind, out var job))
+        if (!Jobs.MindTryGetJob(mind, out var job))
             return true;
 
         // "Sorry buddy, but you can't be a traitor and the head of security" - Urist 1984
@@ -175,7 +172,7 @@ public sealed partial class AntagSelectionSystem
     public bool IsEntityValid([NotNullWhen(true)] EntityUid? uid, AntagSpecifierPrototype def)
     {
         // If the player has not spawned in as any entity (e.g., in the lobby), they can be given an antag role/entity.
-        if (!_whitelist.CheckBoth(uid, def.Blacklist, def.Whitelist))
+        if (!Whitelist.CheckBoth(uid, def.Blacklist, def.Whitelist))
             return false;
 
         /* <Trauma> - station trait that spawns everyone on arrivals exists
@@ -201,20 +198,7 @@ public sealed partial class AntagSelectionSystem
     /// <param name="definition">The definition which a player may or may not be banned from</param>
     /// <returns>True if any of the preferred roles within the definition hit a ban.</returns>
     [PublicAPI]
-    public bool IsAntagBanned(ICommonSession session, AntagSpecifierPrototype definition)
-    {
-        if (_ban.GetAntagBans(session.UserId) is not { } bans)
-            return false;
-
-        foreach (var role in definition.PrefRoles)
-        {
-            // banned!
-            if (bans.Contains(role))
-                return true;
-        }
-
-        return false;
-    }
+    public abstract bool IsAntagBanned(ICommonSession session, AntagSpecifierPrototype definition);
 
     /// <inheritdoc cref="TryMakeAntag(Entity{AntagSelectionComponent},AntagSpecifierPrototype,ICommonSession,bool)"/>
     [PublicAPI]
@@ -238,7 +222,7 @@ public sealed partial class AntagSelectionSystem
         ICommonSession session,
         bool checkPref = true)
     {
-        _adminLogger.Add(LogType.AntagSelection,
+        AdminLogger.Add(LogType.AntagSelection,
             $"Start trying to make {session} become the antagonist: {ToPrettyString(gameRule)}, {prototype.ID}");
 
         if (!CanBeAntag(session, gameRule, prototype, checkPref))
@@ -249,9 +233,11 @@ public sealed partial class AntagSelectionSystem
     }
 
     /// <inheritdoc cref="TryAssignNextAvailableAntag(Entity{AntagSelectionComponent},ICommonSession,int)"/>
-    public bool TryAssignNextAvailableAntag(Entity<AntagSelectionComponent> gameRule, ICommonSession session)
+    public bool TryAssignNextAvailableAntag(Entity<AntagSelectionComponent> gameRule, ICommonSession session,
+        bool checkPref = true) // Trauma
     {
-        return TryAssignNextAvailableAntag(gameRule, session, GetActivePlayerCount());
+        return TryAssignNextAvailableAntag(gameRule, session, GetActivePlayerCount(),
+            checkPref: checkPref); // Trauma
     }
 
     /// <summary>
@@ -263,7 +249,8 @@ public sealed partial class AntagSelectionSystem
     /// <returns>Returns true if an open antag slot was found and successfully assigned, false otherwise.</returns>
     public bool TryAssignNextAvailableAntag(Entity<AntagSelectionComponent> gameRule,
         ICommonSession session,
-        int players)
+        int players,
+        bool checkPref = true) // Trauma
     {
         foreach (var selector in gameRule.Comp.Antags)
         {
@@ -275,7 +262,7 @@ public sealed partial class AntagSelectionSystem
                 continue;
 
             // Try and assign this antag, if we fail, then try the next definition!
-            if (TryMakeAntag(gameRule, antag, session))
+            if (TryMakeAntag(gameRule, antag, session, checkPref: checkPref)) // Trauma - pass checkPref
                 return true;
         }
 
@@ -297,10 +284,10 @@ public sealed partial class AntagSelectionSystem
         // This logic is effectively copy-pasted from the old system with some fixes.
         var query = QueryActiveRules();
         var rules = new List<(EntityUid, AntagSelectionComponent)>();
-        while (query.MoveNext(out var uid, out _, out var antag, out _))
+        while (query.MoveNext(out var uid, out var antag, out _, out _))
         {
             // This is intended to only be used for ghost roles so it shouldn't be assigned for late joins
-            if (antag.SelectionTime == Never || !antag.LateJoinAdditional)
+            if (antag.SelectionTime == AntagSelectionTime.Never || !antag.LateJoinAdditional)
                 continue;
 
             rules.Add((uid, antag));
@@ -414,7 +401,7 @@ public sealed partial class AntagSelectionSystem
         if (!TryComp<GhostRoleAntagSpawnerComponent>(spawner, out var spawnerComp))
         {
             Log.Error($"Antag spawner {spawner} does not have a {nameof(GhostRoleAntagSpawnerComponent)}.");
-            _adminLogger.Add(LogType.AntagSelection,
+            AdminLogger.Add(LogType.AntagSelection,
                 $"Antag spawner {spawner} in game rule {ToPrettyString(gameRule)} failed due to not having {nameof(GhostRoleAntagSpawnerComponent)}.");
             Del(spawner);
             return;
@@ -432,7 +419,8 @@ public sealed partial class AntagSelectionSystem
     //[Obsolete] // Trauma - nothing wrong with it
     public void ForceMakeAntag<T>(ICommonSession player, EntProtoId defaultRule) where T : Component
     {
-        var rule = ForceGetGameRuleEnt<T>(defaultRule);
+        if (ForceGetGameRuleEnt<T>(defaultRule) is not { } rule)
+            return;
 
         if (TryAssignNextAvailableAntag(rule, player))
             return;
@@ -466,7 +454,8 @@ public sealed partial class AntagSelectionSystem
     /// </remarks>
     public void ForceMakeAntag<T>(ICommonSession player, EntProtoId ruleProto, AntagSpecifierPrototype proto) where T : Component
     {
-        var rule = ForceGetGameRuleEnt<T>(ruleProto);
+        if (ForceGetGameRuleEnt<T>(ruleProto) is not { } rule)
+            return;
 
         foreach (var antag in rule.Comp.Antags)
         {
@@ -487,19 +476,27 @@ public sealed partial class AntagSelectionSystem
     /// Note that this is private because you generally should not be forcing a gamerule and this code is evil.
     /// I'm not touching it any more than I have to.
     /// </summary>
-    private Entity<AntagSelectionComponent> ForceGetGameRuleEnt<T>(string id) where T : Component
+    protected abstract Entity<AntagSelectionComponent>? ForceGetGameRuleEnt<T>(string id) where T : Component;
+
+    /// <summary>
+    /// Assigns components to an entity based on a <see cref="AntagSpecifierPrototype"/>
+    /// </summary>
+    /// <param name="entity">The entity to give the components.</param>
+    /// <param name="antag">The prototype to apply the components from.</param>
+    [PublicAPI]
+    public void AssignAntagComponents(EntityUid entity, ProtoId<AntagSpecifierPrototype> antag)
     {
-        var query = EntityQueryEnumerator<T, AntagSelectionComponent>();
-        while (query.MoveNext(out var uid, out _, out var comp))
-        {
-            if (MetaData(uid).EntityPrototype?.ID == id)
-                return (uid, comp);
-        }
-        var ruleEnt = GameTicker.AddGameRule(id);
-        RemComp<LoadMapRuleComponent>(ruleEnt);
-        var antag = RuleQuery.Comp(ruleEnt);
-        antag.AssignmentHandled = true; // don't do normal selection.
-        GameTicker.StartGameRule(ruleEnt);
-        return (ruleEnt, antag);
+        // The following is where we apply components, equipment, and other changes to our antagonist entity.
+        if (!ProtoMan.Resolve(antag, out var antagPrototype))
+            return;
+
+        AssignAntagComponents(entity, antagPrototype);
+    }
+
+    /// <inheritdoc cref="AssignAntagComponents(EntityUid,ProtoId{AntagSpecifierPrototype})"/>
+    [PublicAPI]
+    public void AssignAntagComponents(EntityUid entity, AntagSpecifierPrototype antag)
+    {
+        EntityManager.AddComponents(entity, antag.Components);
     }
 }

@@ -1,9 +1,8 @@
-using Content.Shared.Antag;
 using Content.Shared.Destructible.Thresholds;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
-namespace Content.Server.Antag.Selectors;
+namespace Content.Shared.Antag.Selectors;
 
 /// <summary>
 /// An abstract class meant to return the amount of antags to spawn.

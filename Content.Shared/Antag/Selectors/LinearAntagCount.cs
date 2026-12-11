@@ -1,6 +1,6 @@
 using Robust.Shared.Random;
 
-namespace Content.Server.Antag.Selectors;
+namespace Content.Shared.Antag.Selectors;
 
 /// <summary>
 /// Spawns a constrained number of antags that scales linearly.
