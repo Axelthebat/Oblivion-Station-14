@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Hands;
+using Content.Shared.Hands.Components;
 using Robust.Shared.GameStates;
 using Robust.Shared.Player;
 using Robust.Shared.Serialization;
@@ -28,6 +29,25 @@ public abstract partial class SharedPlayingCardSystem
         SubscribeLocalEvent<PlayingCardComponent, GotUnequippedHandEvent>(OnCardHeldChanged);
         SubscribeLocalEvent<PlayingCardHandComponent, GotEquippedHandEvent>(OnHandHeldChanged);
         SubscribeLocalEvent<PlayingCardHandComponent, GotUnequippedHandEvent>(OnHandHeldChanged);
+
+        // Trocar de corpo muda quem é o "dono" das cartas seguradas; o engine só
+        // reenvia componentes por sessão do próprio corpo, não dos itens nas mãos.
+        SubscribeLocalEvent<HandsComponent, PlayerAttachedEvent>(OnHolderSessionChanged);
+        SubscribeLocalEvent<HandsComponent, PlayerDetachedEvent>(OnHolderSessionChanged);
+    }
+
+    private void OnHolderSessionChanged<T>(Entity<HandsComponent> ent, ref T args)
+    {
+        if (!_net.IsServer)
+            return;
+
+        foreach (var held in _hands.EnumerateHeld((ent.Owner, ent.Comp)))
+        {
+            if (_cardQuery.TryComp(held, out var card))
+                Dirty(held, card);
+            else if (_handQuery.TryComp(held, out var hand))
+                Dirty(held, hand);
+        }
     }
 
     /// <summary>
