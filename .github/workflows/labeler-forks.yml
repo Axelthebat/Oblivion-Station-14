@@ -45,7 +45,7 @@ jobs:
         endpoint="repos/$GITHUB_REPOSITORY/issues/$PR/labels"
         gh label create "$selected" --repo "$GITHUB_REPOSITORY" --color c5def5 --description "Tamanho do diff da PR" --force
         gh api --method POST "$endpoint" -f "labels[]=$selected" --silent
-        current=$(gh api "$endpoint" --jq '.[].name')
+        current=$(gh api --paginate "$endpoint" --jq '.[].name')
         for label in "${labels[@]}"; do
           if [[ "$label" != "$selected" ]] && grep -Fxq "$label" <<< "$current"; then
             gh api --method DELETE "$endpoint/${label/:/%3A}" --silent
