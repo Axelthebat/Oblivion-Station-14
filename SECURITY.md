@@ -1,10 +1,7 @@
-# Reporting a security vulnerability
-You can report a security vulnerability through Discord or Matrix.
+# Comunicação de vulnerabilidades
 
-If you want to contact us through Discord, you can join [our server](https://discord.gg/7ZKs7HadK5)
-and then message Armok.
+Encaminhe relatos de segurança pelo formulário privado na aba Security do GitHub ou por mensagem privada a Zequin (`Felipealmeidaz`) ou a Axel (`Axelthebat`) no GitHub.
 
-You can contact deltanedas securely on matrix with [https://matrix.to/#/@deltanedas:goida.zip](@deltanedas:goida.zip)
+Informe a versão afetada, o impacto observado e os dados necessários para a equipe investigar. Remova credenciais, dados pessoais e informações de jogadores dos materiais anexados.
 
-In either case, **do not publicly disclose the vulnerability until we explicitly give
-you permission to do so**.
+A equipe registra o relato em acesso restrito, avalia o impacto e combina a divulgação com quem reportou.

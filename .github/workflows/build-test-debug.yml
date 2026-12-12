@@ -50,6 +50,10 @@ jobs:
         sudo apt-get install -y nasm
     # </Trauma>
 
+    - &solution
+      name: Validate solution projects
+      run: python3 Tools/check_solution_projects.py
+
     - &restore
       name: Install dependencies
       run: dotnet restore
@@ -85,6 +89,7 @@ jobs:
     - *submodule_pull
     - *submodule_update
     - *native_dependencies # Trauma - required by the Hidden Operative native runtime.
+    - *solution
     - *restore
     - name: Build Project
       run: dotnet build --configuration Release --no-restore /m

@@ -1,13 +1,57 @@
-name: "Labels: PR"
+name: Labels da PR
 
 on:
-- pull_request_target
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: pr-labels-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
-  labeler:
-    permissions:
-      contents: read
-      pull-requests: write
+  fork:
+    if: github.event.pull_request.head.repo.full_name != github.repository
+    permissions: {}
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/labeler@v5
+    - name: Sinalizar PR de fork para a rotulagem
+      run: "true"
+
+  label:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13 # v7.0.0
+      with:
+        sync-labels: true
+    - name: Classificar tamanho
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PR: ${{ github.event.pull_request.number }}
+      run: |
+        lines=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq '.additions + .deletions')
+        labels=(tamanho:XS tamanho:S tamanho:M tamanho:L tamanho:XL)
+        index=0
+        if (( lines >= 5000 )); then
+          index=4
+        elif (( lines >= 1000 )); then
+          index=3
+        elif (( lines >= 100 )); then
+          index=2
+        elif (( lines >= 10 )); then
+          index=1
+        fi
+        selected="${labels[index]}"
+        endpoint="repos/$GITHUB_REPOSITORY/issues/$PR/labels"
+        gh label create "$selected" --repo "$GITHUB_REPOSITORY" --color c5def5 --description "Tamanho do diff da PR" --force
+        gh api --method POST "$endpoint" -f "labels[]=$selected" --silent
+        current=$(gh api --paginate "$endpoint" --jq '.[].name')
+        for label in "${labels[@]}"; do
+          if [[ "$label" != "$selected" ]] && grep -Fxq "$label" <<< "$current"; then
+            gh api --method DELETE "$endpoint/${label/:/%3A}" --silent
+          fi
+        done
