@@ -11,6 +11,12 @@ def validate_changelog() -> None:
     oblivion = yaml.safe_load((CHANGELOG_DIR / "OblivionChangelog.yml").read_text(encoding="utf-8"))
     whiskey = yaml.safe_load((CHANGELOG_DIR / "WhiskeyChangelog.yml").read_text(encoding="utf-8"))
 
+    # o cliente le Order como int (ChangelogManager): -3.5 ou true quebram o carregamento
+    for name, changelog in (("Oblivion", oblivion), ("Whiskey", whiskey)):
+        order = changelog.get("Order")
+        if type(order) is not int or not -2_147_483_648 <= order <= 2_147_483_647:
+            raise ValueError(f"Order do changelog {name} precisa ser inteiro de 32 bits: {order!r}.")
+
     if oblivion["Name"] != "Oblivionlog" or oblivion["Order"] >= whiskey["Order"]:
         raise ValueError("A aba do Oblivion deve aparecer antes da aba da Whiskey.")
 
