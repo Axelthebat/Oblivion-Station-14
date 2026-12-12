@@ -23,6 +23,12 @@ Ordem de execução conforme a missão (seção 14). Marcar como concluído some
 4. **Auditoria de licenças** (Fase 3): assets, NuGet e QuietToolbox; atualizar `LICENSE-AUDIT.md`, que ainda descreve a LICENSE raiz como ausente.
 5. **Ambiente de publicação:** `oblivion-production` com `PUBLISH_CDN_URL`, `PUBLISH_FORK_ID` e `PUBLISH_TOKEN` (ver `DEVELOPMENT.md`).
 
+## Próximas funcionalidades (pedidas pelo mantenedor em 2026-12-12)
+
+1. **Tutorial para jogadores novos.** Hoje só existe o Guidebook (`Resources/ServerInfo/Guidebook`). Falta definir o formato: rodada guiada num mapa próprio, dicas contextuais na primeira rodada ou páginas novas no Guidebook. Conteúdo novo vai em `_Oblivion`.
+2. **Mais idiomas.** Situação atual: en-US e pt-BR completos (cerca de 2 300 arquivos `.ftl` cada), ru-RU com 3 arquivos. O en-US é o canônico; cada idioma novo precisa acompanhar os syncs do Trauma.
+3. **Chinês (zh-CN).** Além da tradução, precisa de **fonte com glifos CJK**: as fontes atuais (Noto Sans e afins) cobrem só latim, grego e cirílico, então o texto apareceria em branco. Caminho provável: incluir Noto Sans SC (licença OFL) como fallback nas fontes de UI e chat, conferindo tamanho do download e a licença em `LICENSE-AUDIT.md`.
+
 ## Histórico de PRs
 
 | PR | Tema | Resultado |
