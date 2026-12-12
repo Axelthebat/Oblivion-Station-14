@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System.Linq;
+using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Follower;
 using Content.Shared.Hands.EntitySystems;
@@ -53,18 +53,6 @@ public sealed partial class ProtectiveBladeSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<ProtectiveBladeComponent, ComponentShutdown>(OnBladeShutdown);
-        SubscribeLocalEvent<ProtectiveBladeComponent, StoppedFollowingEntityEvent>(OnStopFollowing);
-
-        SubscribeLocalEvent<ProtectiveBladesComponent, ProtectiveBladeUsedEvent>(OnBladeUsed);
-        SubscribeLocalEvent<ProtectiveBladesComponent, BeforeDamageChangedEvent>(OnTakeDamage);
-        SubscribeLocalEvent<ProtectiveBladesComponent, BeforeHarmfulActionEvent>(OnBeforeHarmfulAction,
-            after: [typeof(SharedHereticAbilitySystem), typeof(RiposteeSystem), typeof(SharedUnfathomableCurioSystem)]);
-        SubscribeLocalEvent<ProtectiveBladesComponent, ProjectileReflectAttemptEvent>(OnProjectileReflectAttempt);
-        SubscribeLocalEvent<ProtectiveBladesComponent, HitScanReflectAttemptEvent>(OnHitscanReflectAttempt);
-
-        SubscribeLocalEvent<StatusEffectContainerComponent, ProtectiveBladeUsedEvent>(OnStatusBladeUsed);
-
         CommandBinds.Builder
             .BindAfter(ContentKeyFunctions.ThrowItemInHand,
                 new PointerInputCmdHandler(HandleThrowBlade),
@@ -104,6 +92,7 @@ public sealed partial class ProtectiveBladeSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnStatusBladeUsed(Entity<StatusEffectContainerComponent> ent, ref ProtectiveBladeUsedEvent args)
     {
         if (!_status.TryEffectsWithComp<AddProtectiveBladesStatusEffectComponent>(ent, out var effects))
@@ -118,18 +107,21 @@ public sealed partial class ProtectiveBladeSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnStopFollowing(Entity<ProtectiveBladeComponent> ent, ref StoppedFollowingEntityEvent args)
     {
         var ev = new ProtectiveBladeUsedEvent(ent);
         RaiseLocalEvent(ent.Comp.User, ref ev);
     }
 
+    [SubscribeLocalEvent]
     private void OnBladeShutdown(Entity<ProtectiveBladeComponent> ent, ref ComponentShutdown args)
     {
         var ev = new ProtectiveBladeUsedEvent(ent);
         RaiseLocalEvent(ent.Comp.User, ref ev);
     }
 
+    [SubscribeLocalEvent]
     private void OnBladeUsed(Entity<ProtectiveBladesComponent> ent, ref ProtectiveBladeUsedEvent args)
     {
         ent.Comp.Blades.Remove(args.Used);
@@ -138,7 +130,7 @@ public sealed partial class ProtectiveBladeSystem : EntitySystem
 
     private bool RefreshBlades(Entity<ProtectiveBladesComponent> ent)
     {
-        ent.Comp.Blades = ent.Comp.Blades.Where(Exists).ToList();
+        ent.Comp.Blades.RemoveAll(x => !Exists(x));
         var count = ent.Comp.Blades.Count;
         if (ent.Comp.Blades.Count > 0)
         {
@@ -166,6 +158,7 @@ public sealed partial class ProtectiveBladeSystem : EntitySystem
         return false;
     }
 
+    [SubscribeLocalEvent]
     private void OnProjectileReflectAttempt(Entity<ProtectiveBladesComponent> ent, ref ProjectileReflectAttemptEvent args)
     {
         if (args.Cancelled || !RefreshBlades(ent) || _sacraments.ShouldBlockDamage(ent.Owner, args.Component.Shooter))
@@ -180,11 +173,12 @@ public sealed partial class ProtectiveBladeSystem : EntitySystem
                 continue;
 
             args.Cancelled = true;
-            PredictedDel(blade);
+            Del(blade);
             break;
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnHitscanReflectAttempt(Entity<ProtectiveBladesComponent> ent, ref HitScanReflectAttemptEvent args)
     {
         if (args.Reflected || !RefreshBlades(ent) || _sacraments.ShouldBlockDamage(ent.Owner, args.Shooter))
@@ -208,31 +202,34 @@ public sealed partial class ProtectiveBladeSystem : EntitySystem
 
             args.Direction = dir.Value;
             args.Reflected = true;
-            PredictedQueueDel(blade);
+            QueueDel(blade);
             break;
         }
     }
 
+    [SubscribeLocalEvent(after: [typeof(SharedHereticAbilitySystem), typeof(RiposteeSystem), typeof(SharedUnfathomableCurioSystem)])]
     private void OnBeforeHarmfulAction(Entity<ProtectiveBladesComponent> ent, ref BeforeHarmfulActionEvent args)
     {
-        if (args.Cancelled || !RefreshBlades(ent) || _sacraments.ShouldBlockDamage(ent.Owner, args.User))
+        if (args.Cancelled || ent.Owner == args.User || !args.CanRiposte || !RefreshBlades(ent) || _sacraments.ShouldBlockDamage(ent.Owner, args.User))
             return;
 
-        PredictedQueueDel(ent.Comp.Blades[0]);
+        QueueDel(ent.Comp.Blades[0]);
 
-        _audio.PlayPvs(BladeBlockSound, ent);
+        _audio.PlayPredicted(BladeBlockSound, ent, args.User);
 
         args.Cancelled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnTakeDamage(Entity<ProtectiveBladesComponent> ent, ref BeforeDamageChangedEvent args)
     {
-        if (args.Cancelled || args.Damage.GetTotal() < 5 || !RefreshBlades(ent) || _sacraments.ShouldBlockDamage(ent.Owner, args.Origin))
+        if (args.Cancelled || ent.Owner == args.Origin || args.Damage.HasFlag(DamageSpecifier.DamageFlags.NoParry) ||
+            args.Damage.GetTotal() < 5 || !RefreshBlades(ent) || _sacraments.ShouldBlockDamage(ent.Owner, args.Origin))
             return;
 
-        PredictedQueueDel(ent.Comp.Blades[0]);
+        QueueDel(ent.Comp.Blades[0]);
 
-        _audio.PlayPvs(BladeBlockSound, ent);
+        _audio.PlayPredicted(BladeBlockSound, ent, args.Origin);
 
         args.Cancelled = true;
     }
@@ -269,7 +266,7 @@ public sealed partial class ProtectiveBladeSystem : EntitySystem
         if (targetEntity != EntityUid.Invalid)
             _gun.SetTarget(proj, targetEntity, out _);
 
-        PredictedQueueDel(blade);
+        QueueDel(blade);
 
         _status.TryUpdateStatusEffectDuration(origin, origin.Comp.BlockShootStatus, out _, origin.Comp.BladeShootDelay);
         return true;

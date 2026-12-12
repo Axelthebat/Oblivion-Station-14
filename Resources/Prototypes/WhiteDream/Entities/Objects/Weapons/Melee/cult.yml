@@ -1,7 +1,7 @@
 - type: entity
   name: eldritch longsword
   parent: BaseItem
-  id: EldritchLongsword
+  id: WhiteDreamEldritchLongsword
   description: A sword humming with unholy energy. It glows with a dim red light.
   components:
   - type: Sharp
@@ -32,7 +32,7 @@
     slots:
     - back
   - type: DisarmMalus
-  - type: CultItem
+  - type: WhiteDreamCultItem
   - type: PointLight
     color: Red
     radius: 2
@@ -40,7 +40,7 @@
 
 - type: entity
   parent: BaseItem
-  id: BloodSpear
+  id: WhiteDreamBloodSpear
   name: blood halberd
   description: A sickening spear composed entirely of crystallized blood.
   components:
@@ -98,12 +98,12 @@
         Piercing: 10
   - type: UseDelay
   - type: DisarmMalus
-  - type: CultItem
-  - type: BloodSpear
+  - type: WhiteDreamCultItem
+  - type: WhiteDreamBloodSpear
 
 - type: entity
   parent: BaseItem
-  id: BloodRitesAura
+  id: WhiteDreamBloodRitesAura
   name: blood rite aura
   description: Absorbs blood from anything you touch. Touching cultists and constructs can heal them. Use in-hand to cast an advanced rite.
   components:
@@ -117,10 +117,10 @@
       types:
         Blunt: 0
     heavyStaminaCost: 0
-  - type: BloodRitesAura
+  - type: WhiteDreamBloodRitesAura
   - type: Tag
     tags:
-    - BloodRitesAura
+    - WhiteDreamBloodRitesAura
     - BloodRiteBoundItem # Whiskey
   - type: UserInterface
     interfaces:
@@ -135,7 +135,7 @@
 
 - type: entity
   parent: ArcaneBarrage
-  id: BloodBoltBarrage
+  id: WhiteDreamBloodBoltBarrage
   name: blood bolt barrage
   description: A temporary invocation that unleashes twenty-five bolts of crystallized blood.
   components:
@@ -158,7 +158,7 @@
     energy: 1
     color: "#b51d1d"
   - type: BloodRiteChant
-  - type: CultItem
+  - type: WhiteDreamCultItem
   - type: Tag
     tags:
     - BloodRiteBoundItem # Whiskey
@@ -186,7 +186,7 @@
   - type: BloodBeam
   - type: DeleteOnDropAttempt
     deleteOnAttempt: false # Whiskey - bound rites cannot be lost to an accidental drop.
-  - type: CultItem
+  - type: WhiteDreamCultItem
   - type: Tag
     tags:
     - BloodRiteBoundItem # Whiskey
@@ -242,7 +242,7 @@
       shouldCollide: false
   - type: DeleteOnDropAttempt
     deleteOnAttempt: false # Whiskey - bound rites cannot be lost to an accidental drop.
-  - type: CultItem
+  - type: WhiteDreamCultItem
 
 - type: entity
   parent: ProjectileArcaneBarrage

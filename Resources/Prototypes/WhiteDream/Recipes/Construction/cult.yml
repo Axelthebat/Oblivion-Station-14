@@ -1,9 +1,9 @@
 # Trauma - every constructionPrototype needs a 'theory' mapping; 0 means no mastery required
 - type: construction
-  id: CultPylon
+  id: WhiteDreamCultPylon
   category: construction-category-structures
   hide: true
-  graph: CultPylon
+  graph: WhiteDreamCultPylon
   startNode: start
   targetNode: pylon
   objectType: Structure
@@ -15,10 +15,10 @@
     FabricationKnowledge: 0
 
 - type: construction
-  id: CultFactoryAltar
+  id: WhiteDreamCultFactoryAltar
   category: construction-category-structures
   hide: true
-  graph: CultFactoryAltar
+  graph: WhiteDreamCultFactoryAltar
   startNode: start
   targetNode: altar
   objectType: Structure
@@ -30,10 +30,10 @@
     FabricationKnowledge: 0
 
 - type: construction
-  id: CultFactoryForge
+  id: WhiteDreamCultFactoryForge
   category: construction-category-structures
   hide: true
-  graph: CultFactoryForge
+  graph: WhiteDreamCultFactoryForge
   startNode: start
   targetNode: forge
   objectType: Structure
@@ -45,10 +45,10 @@
     FabricationKnowledge: 0
 
 - type: construction
-  id: CultFactoryArchives
+  id: WhiteDreamCultFactoryArchives
   category: construction-category-structures
   hide: true
-  graph: CultFactoryArchives
+  graph: WhiteDreamCultFactoryArchives
   startNode: start
   targetNode: archives
   objectType: Structure
@@ -60,10 +60,10 @@
     FabricationKnowledge: 0
 
 - type: construction
-  id: CultDoor
+  id: WhiteDreamCultDoor
   category: construction-category-structures
   hide: true
-  graph: CultDoor
+  graph: WhiteDreamCultDoor
   startNode: start
   targetNode: door
   objectType: Structure
@@ -75,10 +75,10 @@
     FabricationKnowledge: 0
 
 - type: construction
-  id: CultGirder
+  id: WhiteDreamCultGirder
   category: construction-category-structures
   hide: true
-  graph: CultGirder
+  graph: WhiteDreamCultGirder
   startNode: start
   targetNode: girder
   objectType: Structure

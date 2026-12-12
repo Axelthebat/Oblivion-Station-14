@@ -23,6 +23,7 @@ using Robust.Shared.Physics.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Content.Trauma.Common.Hands;
 
 namespace Content.Trauma.Shared.Hands;
 
@@ -153,6 +154,13 @@ public sealed partial class PredictedHandsSystem : EntitySystem
         if (direction == Vector2.Zero)
             return true;
 
+        // <Trauma>
+        var beforeThrownEv = new Content.Trauma.Common.Hands.BeforeGettingThrownEvent(player);
+        RaiseLocalEvent(throwEnt.Value, ref beforeThrownEv);
+        if (beforeThrownEv.Cancelled)
+            return true;
+        // </Trauma>
+
         var length = direction.Length();
         var distance = Math.Clamp(length, minDistance, hands.ThrowRange);
         direction *= distance / length;
@@ -172,7 +180,7 @@ public sealed partial class PredictedHandsSystem : EntitySystem
             return true;
 
         // <WhiteDream> - Blood Cult
-        var itemEv = new BeforeGettingThrownEvent(ev.ItemUid, ev.Direction, ev.ThrowSpeed, ev.PlayerUid);
+        var itemEv = new Content.Shared.Throwing.BeforeGettingThrownEvent(ev.ItemUid, ev.Direction, ev.ThrowSpeed, ev.PlayerUid);
         RaiseLocalEvent(ev.ItemUid, ref itemEv);
 
         if (itemEv.Cancelled)

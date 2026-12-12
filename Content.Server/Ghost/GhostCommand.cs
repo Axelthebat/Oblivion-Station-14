@@ -32,7 +32,7 @@ namespace Content.Server.Ghost
 
             var isAdmin = _admin.HasAdminFlag(player, AdminFlags.Admin);
 
-            var gameTicker = _entities.System<GameTicker>();
+            var gameTicker = _entities.System<ServerGameTicker>();
             if (!isAdmin && (!gameTicker.PlayerGameStatuses.TryGetValue(player.UserId, out var playerStatus) ||
                 playerStatus is not PlayerGameStatus.JoinedGame))
             {

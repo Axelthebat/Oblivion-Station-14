@@ -26,7 +26,7 @@
 
 - type: entity
   parent: CultRuneBase
-  id: CultRuneOffering
+  id: WhiteDreamCultRuneOffering
   name: rune of offering
   description: Offers a noncultist above it to Nar'Sie, either converting them or sacrificing them. One cultists required for dead sacrifice, two for conversion and three for living sacrifices and sacrifice targets.
   components:
@@ -37,7 +37,7 @@
     # WhiteDream - 1 tile meant a second cultist could only ever stand orthogonally, and even then
     # right on the edge. Conversion needs two of us, so give them room to stand.
     runeActivationRange: 1.5
-  - type: CultRuneOffering
+  - type: WhiteDreamCultRuneOffering
 
 # Funky - spawned automatically around the blood rift. Cannot be drawn by hand.
 - type: entity
@@ -58,7 +58,7 @@
 
 - type: entity
   parent: CultRuneBase
-  id: CultRuneEmpower
+  id: WhiteDreamCultRuneEmpower
   name: rune of empower
   description: Allows cultists to prepare greater amounts of blood magic at far less of a cost.
   components:
@@ -66,11 +66,11 @@
     state: strength
   - type: CultRuneBase
     invokePhrase: "Qu'laris ver'don, thal'sorin mik'thar!"
-  - type: CultRuneEmpower
+  - type: WhiteDreamCultRuneEmpower
 
 - type: entity
   parent: CultRuneBase
-  id: CultRuneTeleport
+  id: WhiteDreamCultRuneTeleport
   name: rune of teleportation
   description: Warps everything above it to another chosen teleport rune
   components:
@@ -78,7 +78,7 @@
     state: teleport
   - type: CultRuneBase
     invokePhrase: "Sas'so c'arta forbici!"
-  - type: CultRuneTeleport
+  - type: WhiteDreamCultRuneTeleport
   - type: UserInterface
     interfaces:
       enum.ListViewSelectorUiKey.Key:
@@ -88,7 +88,7 @@
 
 - type: entity
   parent: CultRuneBase
-  id: CultRuneRevive
+  id: WhiteDreamCultRuneRevive
   name: rune of rejuvenation
   description: Requires a dead, mindless, or inactive cultist placed upon the rune. Provided there have been sufficient sacrifices, they will be given a new life.
   components:
@@ -96,11 +96,11 @@
     state: revive
   - type: CultRuneBase
     invokePhrase: "Pasnar val'keriam usinar. Savrae ines amutan. Yam'toth remium il'tarat!"
-  - type: CultRuneRevive
+  - type: WhiteDreamCultRuneRevive
 
 - type: entity
   parent: CultRuneBase
-  id: CultRuneBarrier
+  id: WhiteDreamCultRuneBarrier
   name: rune of barrier
   description: When invoked, makes a temporary invisible wall to block passage.
   components:
@@ -112,11 +112,11 @@
     activationDamage:
       types:
         Slash: 5
-  - type: CultRuneBarrier
+  - type: WhiteDreamCultRuneBarrier
 
 - type: entity
   parent: CultRuneBase
-  id: CultRuneSummoning
+  id: WhiteDreamCultRuneSummoning
   name: rune of summoning
   description: Summons a single cultist to the rune. Requires 2 invokers.
   components:
@@ -125,7 +125,7 @@
   - type: CultRuneBase
     requiredInvokers: 3
     invokePhrase: "N'ath reth sh'yro eth d'rekkathnor!"
-  - type: CultRuneSummon
+  - type: WhiteDreamCultRuneSummon
   - type: UserInterface
     interfaces:
       enum.ListViewSelectorUiKey.Key:
@@ -133,7 +133,7 @@
 
 - type: entity
   parent: CultRuneBase
-  id: CultRuneBloodBoil
+  id: WhiteDreamCultRuneBloodBoil
   name: rune of boiling blood
   description: Boils the blood of non-believers who can see the rune, rapidly dealing extreme amounts of damage. Requires 3 invokers.
   components:
@@ -145,11 +145,11 @@
     activationDamage:
       types:
         Slash: 35
-  - type: CultRuneBloodBoil
+  - type: WhiteDreamCultRuneBloodBoil
 
 - type: entity
   parent: CultRuneBase
-  id: CultRuneApocalypse
+  id: WhiteDreamCultRuneApocalypse
   name: rune of apocalypse
   description: Harbinger of the end times. Only the cult leader may draw it. Grows in strength with the cult's desperation - but at the risk of... side effects. Requires 3 invokers.
   components:
@@ -168,7 +168,7 @@
     activationDamage:
       types:
         Slash: 35
-  - type: CultRuneApocalypse
+  - type: WhiteDreamCultRuneApocalypse
   - type: GenericVisualizer
     visuals:
       enum.ApocalypseRuneVisuals.Used:
@@ -177,7 +177,7 @@
 
 - type: entity
   parent: CultRuneBase
-  id: CultRuneDimensionalRending
+  id: WhiteDreamCultRuneDimensionalRending
   name: rune of dimensional rending
   description: Tears apart dimensional barriers, calling forth the Geometer. The cult must gather upon the runes and chant together.
   components:
@@ -193,7 +193,7 @@
     invokePhrase: "TOK-LYR RQA-NAP G'OLT-ULOFT!!!"
     triggerRendingMarkers: true
     canBeErased: false
-  - type: CultRuneRending
+  - type: WhiteDreamCultRuneRending
   - type: GenericVisualizer
     visuals:
       enum.RendingRuneVisuals.Active:

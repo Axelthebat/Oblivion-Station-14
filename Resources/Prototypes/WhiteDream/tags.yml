@@ -2,7 +2,7 @@
   id: TwistedConstructionTarget
 
 - type: Tag
-  id: BloodRitesAura
+  id: WhiteDreamBloodRitesAura
 
 # Whiskey - held Blood Rites invocations that the remove-spell action may dismiss.
 - type: Tag

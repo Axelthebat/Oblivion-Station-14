@@ -1,13 +1,5 @@
-blood-cult-title = The Blood Cult
-blood-cult-description = The oldest and strongest emotion of mankind is fear, and the oldest and strongest kind of fear is fear of the unknown.
 
-roles-antag-blood-cultist-name = Blood cultist
-roles-antag-blood-cultist-objective = Summon the Old God Nar'Sie.
 
-blood-cult-role-greeting = The Geometer of Blood, Nar-Sie, has sent a number of her followers to Space Station.
-    As a cultist, you have an abundance of cult magics at your disposal, something for all situations.
-    You must work with your brethren to summon an avatar of your eldritch goddess!
-    Sacrifice your marked target and tear the veil to summon Nar'Sie. Stealth is your greatest ally.
 
 blood-cult-role-briefing-short = Use the Commune action to reach your brethren anywhere on the station.
     Study the veil to see the cult's standing, your objectives and where the veil runs thin.
@@ -21,7 +13,6 @@ blood-cult-condition-draw = Both parties were destroyed.
 blood-cult-condition-failure = The crew have managed to stop the rending of reality!
 
 blood-cultists-list-start = Members of the Blood Cult were:
-blood-cultists-list-name = [color=White]{ $name }[/color] ([color=gray]{ $user }[/color])
 
 blood-cult-ui-roundstart-title = Nar'Si Blood Cult
 blood-cult-ui-roundstart-text-1 = You are a cultist of the Geometer of Blood!

@@ -212,8 +212,7 @@
   - type: Clothing
     sprite: _Lavaland/Clothing/OuterClothing/Armor/godslayer.rsi
   - type: ToggleableClothing
-    clothingPrototypes:
-      head: ClothingHeadHelmetGodslayer
+    clothingPrototype: ClothingHeadHelmetGodslayer
   - type: Armor
     modifiers:
       coefficients:

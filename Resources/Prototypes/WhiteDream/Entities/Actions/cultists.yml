@@ -69,7 +69,7 @@
 
 - type: entity
   parent: BaseAction
-  id: ActionBloodCultStun
+  id: WhiteDreamActionBloodCultStun
   name: Stun
   description: Empowers your hand to stun and mute a victim on contact.
   categories: [ HideSpawnMenu ]
@@ -103,7 +103,7 @@
 
 - type: entity
   parent: BaseAction
-  id: ActionBloodCultTeleport
+  id: WhiteDreamActionBloodCultTeleport
   name: Teleport
   description: Empowers your hand to teleport yourself or another cultist to a teleport rune on contact.
   categories: [ HideSpawnMenu ]
@@ -122,7 +122,7 @@
   - type: EntityTargetAction
     whitelist:
       components:
-      - BloodCultist
+      - WhiteDreamBloodCultist
     event: !type:BloodCultTeleportEvent
       speech: "Sas'so c'arta forbici"
   - type: LimitedCharges
@@ -133,7 +133,7 @@
 
 - type: entity
   parent: BaseAction
-  id: ActionBloodCultEmp
+  id: WhiteDreamActionBloodCultEmp
   name: Electromagnetic Pulse
   description: Emits a large electromagnetic pulse.
   categories: [ HideSpawnMenu ]
@@ -156,7 +156,7 @@
 
 - type: entity
   parent: BaseAction
-  id: ActionBloodCultShadowShackles
+  id: WhiteDreamActionBloodCultShadowShackles
   name: Shadow Shackles
   description: Empowers your hand to handcuff a victim on contact, and mute them if successful.
   categories: [ HideSpawnMenu ]
@@ -187,7 +187,7 @@
 
 - type: entity
   parent: BaseAction
-  id: ActionBloodCultTwistedConstruction
+  id: WhiteDreamActionBloodCultTwistedConstruction
   name: Twisted Construction
   # Whiskey - name the material, otherwise it is guesswork which stack works.
   description: Empowers your hand to turn a stack of plasteel into runed metal on contact.
@@ -239,7 +239,7 @@
         head: ClothingHeadHelmetCultSummoned
         shoes: ClothingShoesCultSummoned
         hand1: EldritchBlade
-        hand2: CultBola
+        hand2: WhiteDreamCultBola
   - type: LimitedCharges
     maxCharges: 1
   - type: SpeakOnAction
@@ -248,7 +248,7 @@
 
 - type: entity
   parent: BaseAction
-  id: ActionBloodCultSummonRitualDagger
+  id: WhiteDreamActionBloodCultSummonRitualDagger
   name: Summon Ritual Dagger
   description: Allows you to summon a ritual dagger, in case you've lost the dagger that was given to you.
   categories: [ HideSpawnMenu ]
@@ -273,7 +273,7 @@
 
 - type: entity
   parent: BaseAction
-  id: ActionBloodCultBloodRites
+  id: WhiteDreamActionBloodCultBloodRites
   name: Blood Rites
   description: Empowers your hand to absorb blood to be used for advanced rites, or heal a cultist on contact. Use the spell in-hand to cast advanced rites
   categories: [ HideSpawnMenu ]
@@ -290,7 +290,7 @@
     event: !type:SummonEquipmentEvent
       speech: "Fel'th Dol Ab'orod!"
       prototypes:
-        hand1: BloodRitesAura
+        hand1: WhiteDreamBloodRitesAura
   - type: LimitedCharges
     maxCharges: 1
   - type: SpeakOnAction
@@ -316,7 +316,7 @@
     range: 5
   - type: WorldTargetAction
     event: !type:CultPlaceTileEntityEvent
-      tileId: CultFloor
+      tileId: WhiteDreamCultFloor
       audio: !type:SoundPathSpecifier
         path: /Audio/WhiteDream/BloodCult/curse.ogg
   - type: SpeakOnAction
@@ -368,7 +368,7 @@
     range: 5
   - type: WorldTargetAction
     event: !type:CultPlaceTileEntityEvent
-      entity: CultDoor
+      entity: WhiteDreamCultDoor
       audio: !type:SoundPathSpecifier
         path: /Audio/WhiteDream/BloodCult/curse.ogg
   - type: SpeakOnAction
@@ -445,7 +445,7 @@
       path: /Audio/Magic/forcewall.ogg
   - type: InstantAction
     event: !type:InstantSpawnSpellEvent
-      prototype: WallForceCult
+      prototype: WhiteDreamWallForceCult
       posData: !type:TargetInFront
   - type: SpeakOnAction
     sentence: cult-spell-chant-force-wall

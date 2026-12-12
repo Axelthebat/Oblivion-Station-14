@@ -6,6 +6,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.WhiteDream.BloodCult.Runes.Apocalypse;
 
 [RegisterComponent]
+[ComponentProtoName("WhiteDreamCultRuneApocalypse")]
 public sealed partial class CultRuneApocalypseComponent : Component
 {
     [DataField]

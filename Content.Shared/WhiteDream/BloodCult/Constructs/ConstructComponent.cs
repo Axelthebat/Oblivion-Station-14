@@ -9,6 +9,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared.WhiteDream.BloodCult.Constructs;
 
 [RegisterComponent]
+[ComponentProtoName("WhiteDreamConstruct")]
 public sealed partial class ConstructComponent : Component, IAntagStatusIconComponent
 {
     [DataField]
@@ -21,7 +22,7 @@ public sealed partial class ConstructComponent : Component, IAntagStatusIconComp
     public float TransformDelay = 1;
 
     [DataField]
-    public ProtoId<FactionIconPrototype> StatusIcon { get; set; } = "BloodCultMember";
+    public ProtoId<StatusIconPrototype> StatusIcon { get; set; } = "BloodCultMember";
 
     [DataField]
     public bool IconVisibleToGhost { get; set; } = true;
@@ -36,7 +37,7 @@ public sealed partial class ConstructComponent : Component, IAntagStatusIconComp
     public bool ShattersOnDeath;
 
     [DataField]
-    public EntProtoId ShardProto = "SoulShard";
+    public EntProtoId ShardProto = "WhiteDreamSoulShard";
 
     [DataField]
     public EntProtoId ShardGhostProto = "SoulShardGhost";
@@ -48,7 +49,7 @@ public sealed partial class ConstructComponent : Component, IAntagStatusIconComp
     ///     Cosmetic debris left where the construct fell.
     /// </summary>
     [DataField]
-    public EntProtoId? ShatterEffect = "CultTileSpawnEffect";
+    public EntProtoId? ShatterEffect = "WhiteDreamCultTileSpawnEffect";
 
     #endregion
 

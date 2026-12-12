@@ -161,7 +161,7 @@
 - type: spyBounty
   parent: MediumBountyBase
   id: ExosuitFabricator
-  departmentBlacklist: [Science]
+  departmentBlacklist: [Engineering]
   selector: !type:SpySpecificEntityBountySelectorEvent
     protos: [ExosuitFabricator]
     queryComp: Lathe
@@ -255,13 +255,6 @@
   selector: !type:SpySpecificEntityBountySelectorEvent
     protos: [CargoTelepad]
     queryComp: CargoTelepad
-
-- type: spyBounty
-  parent: MediumBountyBase
-  id: Teg
-  departmentBlacklist: [Engineering]
-  selector: !type:SpyStealTargetBountySelectorEvent
-    stealTarget: Teg
 
 - type: spyBounty
   parent: MediumBountyBase

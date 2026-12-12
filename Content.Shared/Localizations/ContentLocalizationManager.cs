@@ -35,7 +35,7 @@ namespace Content.Shared.Localizations
 
             _loc.LoadCulture(fallbackCulture);
             _loc.LoadCulture(culture);
-            _loc.SetFallbackCluture(fallbackCulture);
+            _loc.SetFallbackCulture(fallbackCulture);
             _loc.DefaultCulture = culture;
             RegisterGeneralFunctions(culture);
             RegisterGeneralFunctions(fallbackCulture);

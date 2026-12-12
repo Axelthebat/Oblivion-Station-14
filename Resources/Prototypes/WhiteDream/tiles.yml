@@ -1,5 +1,5 @@
 ﻿- type: tile
-  id: CultFloor
+  id: WhiteDreamCultFloor
   name: tiles-cult-floor
   sprite: /Textures/WhiteDream/BloodCult/Tiles/cult_tile/cult.png
   variants: 1
@@ -12,7 +12,7 @@
   heatCapacity: 10000
 
 - type: tile
-  id: CultFloorConcealed
+  id: WhiteDreamCultFloorConcealed
   name: tiles-steel-floor
   sprite: /Textures/WhiteDream/BloodCult/Tiles/cult_tile/concealed.png
   variants: 3

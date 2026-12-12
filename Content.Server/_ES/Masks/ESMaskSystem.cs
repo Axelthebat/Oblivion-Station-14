@@ -41,7 +41,7 @@ public sealed partial class ESMaskSystem : ESSharedMaskSystem
         SubscribeLocalEvent<RulePlayerJobsAssignedEvent>(OnRulePlayerJobsAssigned);
     }
 
-    private void OnRoundEndTextAppend(RoundEndTextAppendEvent ev)
+    private void OnRoundEndTextAppend(ref RoundEndTextAppendEvent ev)
     {
         var troupes = GetOrderedTroupes();
 
@@ -175,7 +175,9 @@ public sealed partial class ESMaskSystem : ESSharedMaskSystem
         if (troupe is null && !TryGetTroupeEntityForMask(mask, out troupe))
         {
             var troupeEnt = _gameTicker.AddGameRule(PrototypeManager.Index(mask.Troupe).GameRule);
-            troupe = (troupeEnt, Comp<ESTroupeRuleComponent>(troupeEnt));
+            if (troupeEnt is not { } troupeEntity)
+                return;
+            troupe = (troupeEntity.Owner, Comp<ESTroupeRuleComponent>(troupeEntity.Owner));
         }
 
         // Only exists because the AddRole API does not return the newly added role (why???)
@@ -209,7 +211,7 @@ public sealed partial class ESMaskSystem : ESSharedMaskSystem
 
         // Our rule was only added in the beginning, now we should start it properly.
         if (!ruleExists)
-            _gameTicker.StartGameRule(troupe.Value);
+            _gameTicker.StartGameRule(troupe.Value.Owner);
     }
 
     public override void RemoveMask(Entity<MindComponent> mind)

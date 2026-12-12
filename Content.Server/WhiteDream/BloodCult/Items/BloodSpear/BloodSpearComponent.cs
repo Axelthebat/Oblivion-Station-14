@@ -1,4 +1,4 @@
-﻿// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Blood Cult: ported from WWhiteDreamProject/wwdpublic. See Content.Shared/WhiteDream/BloodCult/ATTRIBUTION.md
 
 using Robust.Shared.Audio;
@@ -8,6 +8,7 @@ using Robust.Shared.Utility;
 namespace Content.Server.WhiteDream.BloodCult.Items.BloodSpear;
 
 [RegisterComponent]
+[ComponentProtoName("WhiteDreamBloodSpear")]
 public sealed partial class BloodSpearComponent : Component
 {
     [DataField]
@@ -17,7 +18,7 @@ public sealed partial class BloodSpearComponent : Component
     public TimeSpan ParalyzeTime = TimeSpan.FromSeconds(4);
 
     [DataField]
-    public EntProtoId RecallActionId = "ActionBloodSpearRecall";
+    public EntProtoId RecallActionId = "WhiteDreamActionBloodSpearRecall";
 
     public EntityUid? RecallAction;
 

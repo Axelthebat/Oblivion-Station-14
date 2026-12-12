@@ -1,14 +1,7 @@
-<!--
-SPDX-FileCopyrightText: 2023 M3739 <47579354+M3739@users.noreply.github.com>
-SPDX-FileCopyrightText: 2024 Pieter-Jan Briers <pieterjan.briers+git@gmail.com>
-SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-
-SPDX-License-Identifier: AGPL-3.0-or-later
--->
 
 <Document>
   # Ciborgues
-  Ciborgues são híbridos de máquina e pessoa, construídos pela divisão de [textlink="robótica"  link="Robotics"] da Ciência para várias funções. Presos a [color=cyan]leis de silício[/color] rigorosas, servem à tripulação incondicionalmente. [italic](Na maioria das vezes.)[italic]
+  Ciborgues são híbridos de máquina e pessoa, construídos pela divisão de [textlink="robótica"  link="Robotics"] da Engenharia para várias funções. Presos a [color=cyan]leis de silício[/color] rigorosas, servem à tripulação incondicionalmente. [italic](Na maioria das vezes.)[italic]
 
   ## Componentes Básicos
   <Box>

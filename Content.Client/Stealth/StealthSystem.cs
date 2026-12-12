@@ -49,7 +49,7 @@ public sealed partial class StealthSystem : SharedStealthSystem
             {
                 GetScreenTexture = true,
                 RaiseShaderEvent = true,
-                Before = ContentPostShaderIds.BeforeOutlines,
+                After = ContentPostShaderIds.BeforeOutlines, // Trauma - run after outlines instead of before
             });
         }
         else
@@ -57,18 +57,18 @@ public sealed partial class StealthSystem : SharedStealthSystem
             _sprite.RemovePostShader((uid, sprite), ContentPostShaderIds.Stealth);
         }
 
-        if (!enabled)
+        if (enabled)
+        {
+            component.HadOutline = RemCompDeferred<InteractionOutlineComponent>(uid);
+        }
+        else
         {
             if (component.HadOutline && !TerminatingOrDeleted(uid))
+            {
                 EnsureComp<InteractionOutlineComponent>(uid);
-            return;
+                component.HadOutline = false;
+            }
         }
-
-        if (!TryComp(uid, out InteractionOutlineComponent? outline))
-            return;
-
-        component.HadOutline = true;
-        RemCompDeferred(uid, outline);
     }
 
     private void OnStartup(EntityUid uid, StealthComponent component, ComponentStartup args)
@@ -76,9 +76,9 @@ public sealed partial class StealthSystem : SharedStealthSystem
         SetShader(uid, component.Enabled, component);
     }
 
-    private void OnShutdown(EntityUid uid, StealthComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, StealthComponent component, ref ComponentShutdown args)
     {
-        if (!Terminating(uid))
+        if (args.LifeStage != EntityLifeStage.Terminating)
             SetShader(uid, false, component);
     }
 

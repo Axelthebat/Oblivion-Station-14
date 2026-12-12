@@ -37,6 +37,12 @@
         Airloss: -5
         Genetic: -5
         Metaphysical: -5
+    - !type:HealBoneDamage
+      amount: 5
+    - !type:ModifyBloodLevel
+      amount: 5
+    - !type:ModifyBleed
+      amount: -2.5
 
 - type: entity
   parent: MobStatusEffectBase

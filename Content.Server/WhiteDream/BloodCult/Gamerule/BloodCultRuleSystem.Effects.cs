@@ -16,7 +16,7 @@ namespace Content.Server.WhiteDream.BloodCult.Gamerule;
 public sealed partial class BloodCultRuleSystem
 {
     [Dependency] private AudioSystem _audio = default!;
-    [Dependency] private StationSystem _station = default!;
+    [Dependency] private ServerStationSystem _station = default!;
 
     private const string VeilParallax = "BloodVeilParallax";
     private static readonly Color VeilAmbientLight = Color.FromHex("#2b0808");

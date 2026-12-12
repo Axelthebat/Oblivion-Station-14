@@ -298,10 +298,9 @@
     reduction: 0.88
   - type: ContainerContainer
     containers:
-      toggleable-clothing: !type:Container {}
+      toggleable-clothing: !type:ContainerSlot {}
   - type: ToggleableClothing
-    clothingPrototypes:
-      head: ClothingHeadHelmetDragon
+    clothingPrototype: ClothingHeadHelmetDragon
   - type: Construction
     graph: DragonArmorConstructionGraph
     node: armor

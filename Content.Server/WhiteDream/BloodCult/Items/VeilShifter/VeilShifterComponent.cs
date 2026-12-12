@@ -6,6 +6,7 @@ using Robust.Shared.Audio;
 namespace Content.Server.WhiteDream.BloodCult.Items.VeilShifter;
 
 [RegisterComponent]
+[ComponentProtoName("WhiteDreamVeilShifter")]
 public sealed partial class VeilShifterComponent : Component
 {
     [DataField]
@@ -31,8 +32,8 @@ public sealed partial class VeilShifterComponent : Component
     public SoundPathSpecifier TeleportOutSound = new("/Audio/WhiteDream/BloodCult/veilout.ogg");
 
     [ViewVariables(VVAccess.ReadOnly), DataField("teleportInEffect")]
-    public string? TeleportInEffect = "CultTeleportInEffect";
+    public string? TeleportInEffect = "WhiteDreamCultTeleportInEffect";
 
     [ViewVariables(VVAccess.ReadOnly), DataField("teleportOutEffect")]
-    public string? TeleportOutEffect = "CultTeleportOutEffect";
+    public string? TeleportOutEffect = "WhiteDreamCultTeleportOutEffect";
 }

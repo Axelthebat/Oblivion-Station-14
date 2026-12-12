@@ -10,6 +10,7 @@ using Robust.Shared.Serialization;
 namespace Content.Shared.WhiteDream.BloodCult.Runes;
 
 [RegisterComponent, NetworkedComponent]
+[ComponentProtoName("WhiteDreamRuneDrawer")]
 public sealed partial class RuneDrawerComponent : Component
 {
     [DataField]

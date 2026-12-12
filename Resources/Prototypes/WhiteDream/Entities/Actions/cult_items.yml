@@ -1,6 +1,6 @@
 ﻿- type: entity
   parent: BaseAction
-  id: ActionBloodSpearRecall
+  id: WhiteDreamActionBloodSpearRecall
   name: Recall spear
   description: Recalls your blood spear back to your hand.
   categories: [ HideSpawnMenu ]

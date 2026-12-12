@@ -1,5 +1,6 @@
 using Content.Server.Antag.Components;
 using Content.Server.Mind;
+using Content.Shared.Antag;
 
 namespace Content.Server.Antag;
 

@@ -1,16 +1,16 @@
 - type: entity
-  id: BloodCult
+  id: WhiteDreamBloodCult
   parent: [ BaseGameRule, BaseRoundstartAntagRule ]
   categories: [ HideSpawnMenu ]
   components:
   - type: GameRule
     minPlayers: 30
-  - type: BloodCultRule
+  - type: WhiteDreamBloodCultRule
   # Trauma - no IntraPlayerSpawn here; BaseRoundstartAntagRule already sets PrePlayerSpawn
   - type: AntagSelection
     antags:
     - !type:LinearAntagCount
-      proto: BloodCultist
+      proto: WhiteDreamBloodCultist
       range:
         min: 2
         max: 4

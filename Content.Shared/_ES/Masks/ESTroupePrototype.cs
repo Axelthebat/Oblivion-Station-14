@@ -39,7 +39,7 @@ public sealed partial class ESTroupePrototype : IPrototype, IInheritingPrototype
     /// Meta-game icon used by stagehands when observing.
     /// </summary>
     [DataField(required: true)]
-    public ProtoId<FactionIconPrototype> MetaIcon;
+    public ProtoId<StatusIconPrototype> MetaIcon;
 
     /// <summary>
     /// Players with any of these jobs will be ineligible for being members of this troupe

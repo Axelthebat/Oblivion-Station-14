@@ -7,10 +7,11 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.WhiteDream.BloodCult.Runes.BloodBoil;
 
 [RegisterComponent]
+[ComponentProtoName("WhiteDreamCultRuneBloodBoil")]
 public sealed partial class CultRuneBloodBoilComponent : Component
 {
     [DataField]
-    public EntProtoId ProjectilePrototype = "BloodBoilProjectile";
+    public EntProtoId ProjectilePrototype = "WhiteDreamBloodBoilProjectile";
 
     [DataField]
     public float ProjectileSpeed = 15; // WhiteDream - 50 was so fast the projectile was invisible

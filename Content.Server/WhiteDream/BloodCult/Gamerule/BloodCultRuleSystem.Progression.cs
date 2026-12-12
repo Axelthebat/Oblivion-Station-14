@@ -16,12 +16,12 @@ namespace Content.Server.WhiteDream.BloodCult.Gamerule;
 
 public sealed partial class BloodCultRuleSystem
 {
-    private static readonly EntProtoId SacrificeObjective = "KillTargetCultObjective";
+    private static readonly EntProtoId SacrificeObjective = "WhiteDreamKillTargetCultObjective";
     private static readonly EntProtoId SummonObjective = "SummonNarsieObjective";
 
     private static readonly TimeSpan ObjectiveCheckInterval = TimeSpan.FromSeconds(5);
 
-    private static readonly ProtoId<RuneSelectorPrototype> RendingSelector = "CultRuneDimensionalRending";
+    private static readonly ProtoId<RuneSelectorPrototype> RendingSelector = "WhiteDreamCultRuneDimensionalRending";
 
     private static readonly SoundSpecifier AscensionSound =
         new SoundPathSpecifier("/Audio/WhiteDream/BloodCult/curse.ogg");

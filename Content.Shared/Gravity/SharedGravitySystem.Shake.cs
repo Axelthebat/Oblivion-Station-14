@@ -7,7 +7,7 @@ namespace Content.Shared.Gravity;
 public abstract partial class SharedGravitySystem
 {
     [Dependency] private EntityQuery<GravityComponent> _gravityQuery = default!;
-    [Dependency] private SharedGameTicker _ticker = default!;
+    [Dependency] private GameTicker _ticker = default!;
     [Dependency] private ESScreenshakeSystem _screenshake = default!;
 
     protected const float GravityKick = 100.0f;

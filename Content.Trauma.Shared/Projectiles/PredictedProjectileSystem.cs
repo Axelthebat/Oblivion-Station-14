@@ -14,7 +14,7 @@ using Content.Shared.Database;
 using Content.Shared.FixedPoint;
 using Content.Shared.Projectiles;
 using Content.Shared.Weapons.Ranged.Systems;
-using Content.Trauma.Common.Bulletholes;
+using Content.Trauma.Common.Projectiles;
 using Content.Trauma.Common.Teleportation;
 using Content.Trauma.Shared.Executions;
 using Robust.Shared.Physics;
@@ -135,14 +135,20 @@ public sealed partial class PredictedProjectileSystem : EntitySystem
         }
 
         var shooter = comp.Shooter;
+
+        var targetEv = new GotHitByProjectileEvent(uid, shooter);
+        RaiseLocalEvent(target, ref targetEv);
+        if (targetEv.Cancelled)
+        {
+            AfterProjectileHit(null, FixedPoint2.Zero);
+            return;
+        }
+
         var damageEv = new BeforeProjectileHitEvent(comp.Damage, target, shooter);
         RaiseLocalEvent(uid, ref damageEv);
         var dmg = damageEv.Damage * _damageable.UniversalProjectileDamageModifier;
         var ev = new ProjectileHitEvent(dmg, target, shooter);
         RaiseLocalEvent(uid, ref ev);
-
-        var targetEv = new GotHitByProjectileEvent(uid);
-        RaiseLocalEvent(target, ref targetEv);
 
         var otherName = ToPrettyString(target);
         var damageRequired = _destructible.DestroyedAt(target);
@@ -157,53 +163,63 @@ public sealed partial class PredictedProjectileSystem : EntitySystem
             targetPart = executed.TargetPart;
 
         var canMiss = executed == null; // if you are executing someone its PB, no missing
-        if (_damageable.TryChangeDamage((target, damageable), ev.Damage, out var damage, comp.IgnoreResistances, origin: shooter, targetPart: targetPart, canMiss: canMiss, increaseOnly: comp.IncreaseOnly)
-            && Exists(shooter))
+        if (_damageable.TryChangeDamage((target, damageable), ev.Damage, out var damage, comp.IgnoreResistances, origin: shooter, targetPart: targetPart, canMiss: canMiss, increaseOnly: comp.IncreaseOnly))
         {
             if (!Deleted(target) && _net.IsServer) // intentionally not predicting so you know if color flashes its 100% a hit
             {
                 _color.RaiseEffect(Color.Red, new List<EntityUid> { target }, Filter.Pvs(target, entityManager: EntityManager));
             }
 
+            var shotByString = Exists(comp.Shooter)
+                ? $"{ToPrettyString(comp.Shooter!.Value):user}"
+                : "a now deleted entity (grenade?)";
+
             _adminLogger.Add(LogType.BulletHit,
                 LogImpact.Medium,
-                $"Projectile {ToPrettyString(uid):projectile} shot by {ToPrettyString(shooter):user} hit {otherName:target} and dealt {damage:damage} damage");
+                $"Projectile {ToPrettyString(uid):projectile} shot by {shotByString} hit {otherName:target} and dealt {damage:damage} damage");
         }
 
-        if (TryPenetrate((uid, comp), target, damage, damageRequired))
-        {
-            comp.ProjectileSpent = false;
-            comp.IgnoredEntities.Add(target);
-            Dirty(ent);
-        }
-        else if (!comp.ProjectileSpent)
-        {
-            comp.ProjectileSpent = true;
-            Dirty(ent);
-        }
+        AfterProjectileHit(damage, damageRequired);
 
-        if (!Deleted(target))
-        {
-            _gun.PlayImpactSound(target, damage, comp.SoundHit, comp.ForceSound);
+        return;
 
-            if (!ourBody.LinearVelocity.IsLengthZero() && _timing.IsFirstTimePredicted)
+        void AfterProjectileHit(DamageSpecifier? dmg, FixedPoint2 dmgRequired)
+        {
+            if (TryPenetrate((uid, comp), target, dmg, dmgRequired))
             {
-                _recoil.KickCamera(target, ourBody.LinearVelocity.Normalized() * 0.08f);
-                var shake = new ESScreenshakeParameters { Trauma = 0.45f, DecayRate = 1.1f, Frequency = 0.04f };
-                _screenshake.Screenshake(target, shake, null);
+                comp.ProjectileSpent = false;
+                comp.IgnoredEntities.Add(target);
+                Dirty(ent);
             }
-        }
+            else if (!comp.ProjectileSpent)
+            {
+                comp.ProjectileSpent = true;
+                Dirty(ent);
+            }
 
-        if (comp.DeleteOnCollide && comp.ProjectileSpent)
-            PredictedQueueDel(uid);
+            if (!Deleted(target))
+            {
+                _gun.PlayImpactSound(target, dmg, comp.SoundHit, comp.ForceSound);
 
-        if (comp.ImpactEffect != null && TryComp(uid, out TransformComponent? xform) && _timing.IsFirstTimePredicted)
-        {
-            RaiseLocalEvent(new ImpactEffectEvent(comp.ImpactEffect, GetNetCoordinates(xform.Coordinates)));
+                if (!ourBody.LinearVelocity.IsLengthZero() && _timing.IsFirstTimePredicted)
+                {
+                    _recoil.KickCamera(target, ourBody.LinearVelocity.Normalized() * 0.08f);
+                    var shake = new ESScreenshakeParameters { Trauma = 0.45f, DecayRate = 1.1f, Frequency = 0.04f };
+                    _screenshake.Screenshake(target, shake, null);
+                }
+            }
+
+            if (comp.DeleteOnCollide && comp.ProjectileSpent)
+                QueueDel(uid);
+
+            if (comp.ImpactEffect != null && TryComp(uid, out TransformComponent? xform) && _timing.IsFirstTimePredicted)
+            {
+                RaiseLocalEvent(new ImpactEffectEvent(comp.ImpactEffect, GetNetCoordinates(xform.Coordinates)));
+            }
         }
     }
 
-    private bool TryPenetrate(Entity<ProjectileComponent> projectile, EntityUid target, DamageSpecifier damage, FixedPoint2 damageRequired)
+    private bool TryPenetrate(Entity<ProjectileComponent> projectile, EntityUid target, DamageSpecifier? damage, FixedPoint2 damageRequired)
     {
         var comp = projectile.Comp;
 
@@ -223,6 +239,9 @@ public sealed partial class PredictedProjectileSystem : EntitySystem
             return true;
         }
         // </Goob>
+
+        if (damage == null)
+            return false;
 
         if (damage.GetTotal() <= FixedPoint2.Zero)
             return false;

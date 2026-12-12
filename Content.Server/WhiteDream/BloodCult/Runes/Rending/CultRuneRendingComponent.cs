@@ -6,6 +6,7 @@ using Robust.Shared.Audio;
 namespace Content.Server.WhiteDream.BloodCult.Runes.Rending;
 
 [RegisterComponent]
+[ComponentProtoName("WhiteDreamCultRuneRending")]
 public sealed partial class CultRuneRendingComponent : Component
 {
     [DataField]

@@ -28,12 +28,11 @@ public sealed partial class RoundEndCreditsSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeNetworkEvent<RoundEndMessageEvent>(OnRoundEnd);
-        SubscribeNetworkEvent<RoundRestartCleanupEvent>(OnRoundCleanup);
 
         Subs.CVar(_cfg, TraumaCVars.PlayMovieEndCredits, x => _showCredits = x, true);
     }
 
+    [SubscribeNetworkEvent]
     private void OnRoundCleanup(RoundRestartCleanupEvent ev)
     {
         if (!_showCredits)
@@ -42,6 +41,7 @@ public sealed partial class RoundEndCreditsSystem : EntitySystem
         CloseCredits();
     }
 
+    [SubscribeNetworkEvent]
     private void OnRoundEnd(RoundEndMessageEvent message)
     {
         if (!_showCredits)

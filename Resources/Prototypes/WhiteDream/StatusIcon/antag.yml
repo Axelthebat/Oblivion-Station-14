@@ -1,22 +1,7 @@
-- type: factionIcon
-  id: BloodCultMember
-  priority: 11
-  locationPreference: left
-  icon:
-    sprite: /Textures/_Whiskey/BloodCult/Interface/cult_job_icons.rsi # Whiskey
-    state: Cultist # Whiskey
-
-- type: factionIcon
-  id: BloodCultLeader
-  priority: 11
-  locationPreference: left
-  icon:
-    sprite: /Textures/WhiteDream/BloodCult/cult_hud.rsi
-    state: cult_leader
-
 # Whiskey - whoever the leader has pointed Nar'Sie at. Higher priority than the cult icons
 # so a marked target never has it hidden behind something else.
-- type: factionIcon
+# (BloodCultMember/BloodCultLeader vivem em _Trauma/WhiteDreamBloodCult/StatusIcon/antag.yml desde o sync.)
+- type: statusIcon
   id: BloodCultTarget
   priority: 10
   locationPreference: right

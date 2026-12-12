@@ -58,6 +58,7 @@
     - id: WeaponEnergyShotgun
     - id: GunpowderBottlePartFull
     - id: ReinforcementCallerHos
+    - id: BoxSkillChipsCombatDampener
 
 - type: entityTable
   id: FillLockerSecurityTrauma
@@ -152,7 +153,7 @@
         tableId: FillGunSafeJudoT1
 
 - type: entity
-  parent: BaseTraumaGunSafe
+  parent: GunSafeEmptyBlue
   id: GunSafeRiotLauncher
   name: riot launcher safe
   components:

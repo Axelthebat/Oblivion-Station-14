@@ -7,6 +7,7 @@ using Robust.Shared.GameStates;
 namespace Content.Shared.WhiteDream.BloodCult.Items;
 
 [RegisterComponent, NetworkedComponent]
+[ComponentProtoName("WhiteDreamCultItem")]
 public sealed partial class CultItemComponent : Component
 {
     /// <summary>

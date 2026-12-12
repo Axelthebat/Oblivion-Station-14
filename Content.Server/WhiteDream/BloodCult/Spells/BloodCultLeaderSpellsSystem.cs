@@ -33,8 +33,8 @@ namespace Content.Server.WhiteDream.BloodCult.Spells;
 /// </summary>
 public sealed partial class BloodCultLeaderSpellsSystem : EntitySystem
 {
-    private static readonly EntProtoId TeleportInEffect = "CultTeleportInEffect";
-    private static readonly EntProtoId TeleportOutEffect = "CultTeleportOutEffect";
+    private static readonly EntProtoId TeleportInEffect = "WhiteDreamCultTeleportInEffect";
+    private static readonly EntProtoId TeleportOutEffect = "WhiteDreamCultTeleportOutEffect";
 
     /// <summary>
     ///     How close to the clicked tile the pulse looks for something to grab.

@@ -5,7 +5,6 @@ using Content.Goobstation.Common.Actions;
 using Content.Goobstation.Common.Bloodstream;
 using Content.Medical.Common.Damage;
 using Content.Medical.Common.Targeting;
-using Content.Server.Antag;
 using Content.Server.Chat.Managers;
 using Content.Server.Chat.Systems;
 using Content.Server.Explosion.EntitySystems;
@@ -18,6 +17,7 @@ using Content.Server.Store.Components;
 using Content.Server.Store.Systems;
 using Content.Server.Weapons.Ranged.Systems;
 using Content.Shared.Actions.Components;
+using Content.Shared.Antag;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
 using Content.Shared.Chat;
@@ -84,31 +84,14 @@ public sealed partial class SpellsSystem : SharedSpellsSystem
     [Dependency] private KnowledgeSystem _knowledge = default!;
     [Dependency] private FadingTimedDespawnSystem _fadingDespawn = default!;
 
-    public override event Action? StopTargeting;
-
-    public override void SetSwapSecondaryTarget(EntityUid user, EntityUid? target, EntityUid action)
-    {
-        return;
-    }
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<MindContainerComponent, SummonSimiansMaxedOutEvent>(OnMonkeyAscension);
-        SubscribeLocalEvent<BloodlossDamageMultiplierComponent, StoppedTakingBloodlossDamageEvent>(OnBloodlossStopped);
-        SubscribeLocalEvent<BloodlossDamageMultiplierComponent, GetBloodlossDamageMultiplierEvent>(OnGetBloodlossMultiplier);
-
-        SubscribeNetworkEvent<StopTargetingEvent>(OnStopTargeting);
-        SubscribeAllEvent<ChargeSpellRaysEffectEvent>(OnChargeEffect);
-    }
-
+    [SubscribeLocalEvent]
     private void OnGetBloodlossMultiplier(Entity<BloodlossDamageMultiplierComponent> ent,
         ref GetBloodlossDamageMultiplierEvent args)
     {
         args.Multiplier *= ent.Comp.Multiplier;
     }
 
+    [EventSubscription]
     private void OnChargeEffect(ChargeSpellRaysEffectEvent ev)
     {
         var uid = GetEntity(ev.Uid);
@@ -116,25 +99,19 @@ public sealed partial class SpellsSystem : SharedSpellsSystem
         CreateChargeEffect(uid, ev);
     }
 
-    private void OnStopTargeting(StopTargetingEvent msg, EntitySessionEventArgs args)
-    {
-        if (args.SenderSession != _player.LocalSession)
-            return;
-
-        StopTargeting?.Invoke();
-    }
-
     protected override void CreateChargeEffect(EntityUid uid, ChargeSpellRaysEffectEvent ev)
     {
         RaiseNetworkEvent(ev, Filter.PvsExcept(uid));
     }
 
+    [SubscribeLocalEvent]
     private void OnBloodlossStopped(Entity<BloodlossDamageMultiplierComponent> ent,
         ref StoppedTakingBloodlossDamageEvent args)
     {
         RemCompDeferred(ent.Owner, ent.Comp);
     }
 
+    [SubscribeLocalEvent]
     private void OnMonkeyAscension(Entity<MindContainerComponent> ent, ref SummonSimiansMaxedOutEvent args)
     {
         var (uid, comp) = ent;
@@ -228,7 +205,6 @@ public sealed partial class SpellsSystem : SharedSpellsSystem
         var baseMatrixDeltaV = new Matrix3x2(-ev.Force, 0f, 0f, -ev.Force, 0f, 0f);
         var epicenter = mapPos.Position;
         var minRange2 = ev.MinRange * ev.MinRange;
-        var xformQuery = GetEntityQuery<TransformComponent>();
 
         foreach (var (entity, physics) in Lookup.GetEntitiesInRange<PhysicsComponent>(mapPos,
                      ev.MaxRange,
@@ -243,9 +219,9 @@ public sealed partial class SpellsSystem : SharedSpellsSystem
             if (!_gravityWell.CanGravPulseAffect(entity))
                 continue;
 
-            var xform = xformQuery.Comp(entity);
+            var xform = Transform(entity);
 
-            var displacement = epicenter - TransformSystem.GetWorldPosition(xform, xformQuery);
+            var displacement = epicenter - TransformSystem.GetWorldPosition(xform);
             var distance2 = displacement.LengthSquared();
             if (distance2 < minRange2)
                 continue;

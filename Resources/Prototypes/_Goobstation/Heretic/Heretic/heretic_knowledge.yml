@@ -866,11 +866,6 @@
   stage: 5
   ritualPrototypes:
   - RitualLionhunterRifle
-
-- type: hereticKnowledge
-  id: LionhunterRifleAmmunition
-  stage: 5
-  ritualPrototypes:
   - RitualLionhunterRifleAmmunition
 
 - type: hereticKnowledge
@@ -878,6 +873,12 @@
   stage: 5
   ritualPrototypes:
   - RitualRustSowerGrenade
+
+- type: hereticKnowledge
+  id: SharpMedal
+  stage: 5
+  ritualPrototypes:
+  - RitualSharpMedal
 
 ## T3
 - type: hereticKnowledge
@@ -915,12 +916,6 @@
   event: !type:HereticKnowledgeEvent
     addedComponents:
     - type: ForestAdmonitions
-
-- type: hereticKnowledge
-  id: SharpMedal
-  stage: 7
-  ritualPrototypes:
-  - RitualSharpMedal
 
 - type: hereticKnowledge
   id: AshSpirit

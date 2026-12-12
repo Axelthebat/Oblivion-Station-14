@@ -1,7 +1,6 @@
 using System.Linq;
 using Content.Server.Administration;
 using Content.Server.GameTicking;
-using Content.Server.GameTicking.Presets;
 using Content.Shared._Citadel.Utilities;
 using Content.Shared._ES.Masks;
 using Content.Shared._ES.Masks.Masquerades;
@@ -9,6 +8,7 @@ using Content.Shared.Administration;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Toolshed;
+using Content.Shared.GameTicking.Prototypes;
 
 namespace Content.Server._ES.Masks.Masquerades;
 
@@ -38,7 +38,7 @@ public sealed partial class MasqueradeCommands : ToolshedCommand
     public void ForceMasquerade([CommandArgument] ProtoId<ESMasqueradePrototype> masquerade)
     {
         var mqSys = Sys<ESMasqueradeSystem>();
-        var gameTicker = Sys<GameTicker>();
+        var gameTicker = Sys<ServerGameTicker>();
 
         mqSys.ForceMasquerade(masquerade);
         gameTicker.SetGamePreset(MasqueradePreset);

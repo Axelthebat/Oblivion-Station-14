@@ -4,6 +4,7 @@
 namespace Content.Server.WhiteDream.BloodCult.Objectives;
 
 [RegisterComponent, Access(typeof(KillTargetCultSystem))]
+[ComponentProtoName("WhiteDreamKillTargetCult")]
 public sealed partial class KillTargetCultComponent : Component
 {
     [DataField(required: true), ViewVariables(VVAccess.ReadWrite)]

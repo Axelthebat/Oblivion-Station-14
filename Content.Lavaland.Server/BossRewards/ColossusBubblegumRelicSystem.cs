@@ -487,7 +487,7 @@ public sealed partial class ColossusBubblegumRelicSystem : EntitySystem
         }
     }
 
-    private bool HasLivingHit(IReadOnlyList<EntityUid> targets)
+    private bool HasLivingHit(IReadOnlySet<EntityUid> targets)
     {
         foreach (var target in targets)
         {

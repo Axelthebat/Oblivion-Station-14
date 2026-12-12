@@ -9,6 +9,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.WhiteDream.BloodCult.Runes.Offering;
 
 [RegisterComponent]
+[ComponentProtoName("WhiteDreamCultRuneOffering")]
 public sealed partial class CultRuneOfferingComponent : Component
 {
     /// <summary>
@@ -48,7 +49,7 @@ public sealed partial class CultRuneOfferingComponent : Component
     public SoundSpecifier ConvertSound = new SoundPathSpecifier("/Audio/WhiteDream/BloodCult/enter_blood.ogg");
 
     [DataField]
-    public EntProtoId SoulShardProto = "SoulShard";
+    public EntProtoId SoulShardProto = "WhiteDreamSoulShard";
 
     [DataField]
     public EntProtoId SoulShardGhostProto = "SoulShardGhost";

@@ -20,10 +20,11 @@ public abstract partial class SharedHereticAbilitySystem
     [SubscribeLocalEvent]
     private void OnIncreaseFleshGhoulLimit(Entity<HereticComponent> ent, ref IncreaseFleshGhoulLimitEvent args)
     {
-        if (Heretic.TryGetRitual(ent.Owner, args.ImperfectRitual, out var ritual))
+        if (Heretic.GetRitual(ent.Owner, args.ImperfectRitual) is { } ritual &&
+            _limitedQuery.TryComp(ritual, out var limited))
         {
-            ritual.Value.Comp.Limit += args.VoicelessDeadLimitIncrease;
-            Dirty(ritual.Value);
+            limited.Limit += args.VoicelessDeadLimitIncrease;
+            Dirty(ritual, limited);
         }
 
         if (!TryComp(ent, out FleshHereticMindComponent? fleshMind))
@@ -49,7 +50,7 @@ public abstract partial class SharedHereticAbilitySystem
     [SubscribeLocalEvent]
     private void OnTouchSpellUsed(Entity<FleshSurgeryComponent> ent, ref TouchSpellUsedEvent args)
     {
-        if (!TryComp(args.Target, out GhoulComponent? ghoul))
+        if (!_ghoulQuery.TryComp(args.Target, out var ghoul))
             return;
         args.Invoke = true;
         HealGhoul((args.Target, ghoul));
@@ -78,6 +79,7 @@ public abstract partial class SharedHereticAbilitySystem
             _ghoul.MakeOrgansFragile(target);
     }
 
+    [SubscribeLocalEvent]
     private void OnFleshSurgeryUse(Entity<FleshSurgeryComponent> ent, ref UseInHandEvent args)
     {
         if (!TryComp(ent, out TouchSpellComponent? touchSpell))
@@ -98,8 +100,7 @@ public abstract partial class SharedHereticAbilitySystem
 
         var cd = _grasp.CalculateAreaGraspCooldown((float) touchSpell.Cooldown.TotalSeconds,
             _lookupGhouls.Count,
-            ent.Comp.AreaHealRange,
-            1f);
+            ent.Comp.AreaHealRange);
         if (cd > ent.Comp.MaxAreaCooldown)
             cd = ent.Comp.MaxAreaCooldown;
 

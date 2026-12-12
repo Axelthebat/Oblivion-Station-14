@@ -4,6 +4,7 @@
 namespace Content.Server.WhiteDream.BloodCult.Runes.Empower;
 
 [RegisterComponent]
+[ComponentProtoName("WhiteDreamCultRuneEmpower")]
 public sealed partial class CultRuneEmpowerComponent : Component
 {
     [DataField]

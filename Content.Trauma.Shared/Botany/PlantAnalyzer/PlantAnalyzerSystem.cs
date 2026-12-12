@@ -91,7 +91,7 @@ public sealed partial class PlantAnalyzerSystem : EntitySystem
         if (seed.Comp.PlantData is { } uid)
             return uid;
 
-        seed.Comp.PlantData = uid = EntityManager.PredictedSpawn(seed.Comp.PlantProtoId);
+        seed.Comp.PlantData = uid = PredictedSpawn(seed.Comp.PlantProtoId);
         Dirty(seed);
 
         // make sure the dummy plant entity is in pvs so clients can predict it
@@ -118,7 +118,7 @@ public sealed partial class PlantAnalyzerSystem : EntitySystem
         }
 
         GetGeneFromInteger(ent, target);
-        PredictedQueueDel(target);
+        QueueDel(target);
 
         _popup.PopupEntity($"Extracted and isolated gene from {Name(target)}", ent, user);
         _audio.PlayPredicted(ent.Comp.ExtractEndSound, ent, user);

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
+using System.Linq;
 using Content.Shared.CombatMode;
 using Content.Shared.Hands;
 using Content.Shared.Hands.EntitySystems;
@@ -9,7 +10,6 @@ using Content.Trauma.Shared.Heretic.Components;
 using Content.Trauma.Shared.Heretic.Events;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
-using Robust.Shared.Map.Components;
 using Robust.Shared.Player;
 using Robust.Shared.Spawners;
 using Robust.Shared.Timing;
@@ -80,15 +80,15 @@ public abstract partial class SharedContinuousBeamSystem : EntitySystem
             return gun.Comp.Endpoint.Value;
 
         var endpoint = PredictedSpawnAttachedTo(null, coords);
+
+        UpdateEndpointCollision(gun!, endpoint);
+
         var comp = Factory.GetComponent<LaserBeamEndpointComponent>();
         comp.Gun = gun;
         AddComp(endpoint, comp, true);
         if (gun.Comp.BeamTime > 0f)
             EnsureComp<TimedDespawnComponent>(endpoint).Lifetime = gun.Comp.BeamTime;
 
-        var now = Timing.CurTime;
-
-        gun.Comp.Data.CreationTime = now;
         _joint.CreateJoint(endpoint, gun, gun.Comp.Data);
 
         // Why server? Because audio system is broken there is no way to stop predicted audio on client apparently
@@ -101,7 +101,7 @@ public abstract partial class SharedContinuousBeamSystem : EntitySystem
         }
 
         gun.Comp.Endpoint = endpoint;
-        gun.Comp.BeamTimer = now + TimeSpan.FromSeconds(gun.Comp.BeamTime);
+        gun.Comp.BeamTimer = Timing.CurTime + TimeSpan.FromSeconds(gun.Comp.BeamTime);
         gun.Comp.Shooter = user;
         Dirty(gun);
 
@@ -124,7 +124,7 @@ public abstract partial class SharedContinuousBeamSystem : EntitySystem
     {
         _joint.ClearBeamJoints((uid, joint), gun.Data.Id);
         if (Exists(gun.Endpoint))
-            PredictedQueueDel(gun.Endpoint.Value);
+            QueueDel(gun.Endpoint.Value);
         gun.Endpoint = null;
         Dirty(uid, gun);
     }
@@ -160,6 +160,17 @@ public abstract partial class SharedContinuousBeamSystem : EntitySystem
     public bool ValidateGun(EntityUid user, Entity<ContinuousBeamGunComponent> gun)
     {
         return user == gun.Owner || _hands.IsHolding(user, gun);
+    }
+
+    protected void UpdateEndpointCollision(Entity<ContinuousBeamGunComponent> gun, EntityUid endpoint)
+    {
+        var xform = Transform(endpoint);
+
+        if (_joint.BeamCollision(gun, endpoint, gun.Comp.Data, false) is { } result && result.Count > 0)
+        {
+            var min = result.MinBy(x => x.Distance).HitPos;
+            Xform.SetCoordinates(endpoint, xform, Xform.ToCoordinates(xform.Coordinates.EntityId, new MapCoordinates(min, xform.MapID)));
+        }
     }
 
     public bool TryGetGun(EntityUid user, [NotNullWhen(true)] out Entity<ContinuousBeamGunComponent>? gun)

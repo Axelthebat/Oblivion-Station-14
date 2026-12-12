@@ -35,16 +35,16 @@ public sealed partial class BloodGazeComponent : Component
     public EntProtoId ChargeEffect = "EffectBloodGazeOrb"; // Whiskey
 
     [DataField]
-    public string CultTile = "CultFloor"; // Whiskey
+    public string CultTile = "WhiteDreamCultFloor"; // Whiskey
 
     [DataField]
-    public EntProtoId TileEffect = "CultTileSpawnEffect"; // Whiskey
+    public EntProtoId TileEffect = "WhiteDreamCultTileSpawnEffect"; // Whiskey
 
     [DataField]
     public EntProtoId CultWall = "WallCult"; // Whiskey
 
     [DataField]
-    public EntProtoId CultDoor = "CultDoor"; // Whiskey
+    public EntProtoId CultDoor = "WhiteDreamCultDoor"; // Whiskey
 
     [DataField]
     public SoundSpecifier ChargeSound = new SoundPathSpecifier(

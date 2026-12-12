@@ -7,7 +7,6 @@ using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
-using Content.Shared.Drone;
 using Content.Shared.Gatherable;
 using Content.Shared.Gatherable.Components;
 using Content.Shared.Humanoid;
@@ -102,8 +101,8 @@ public sealed partial class KineticModkitSystem : EntitySystem
     {
         // SPLURT's module protects mining support mobs. Whiskey has both DroneComponent
         // drones and the silicon minebot, which is identified by its Bot + Pickaxe tags.
-        if (HasComp<DroneComponent>(args.OtherEntity) ||
-            (_tags.HasTag(args.OtherEntity, Bot) && _tags.HasTag(args.OtherEntity, Pickaxe)))
+        // (DroneComponent foi removido no sync com o upstream; resta o caminho Bot+Pickaxe.)
+        if (_tags.HasTag(args.OtherEntity, Bot) && _tags.HasTag(args.OtherEntity, Pickaxe))
         {
             args.Cancelled = true;
         }

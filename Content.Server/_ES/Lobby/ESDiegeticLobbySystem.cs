@@ -14,6 +14,7 @@ using Robust.Shared.Physics.Events;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
+using Content.Shared.GameTicking.Events;
 
 namespace Content.Server._ES.Lobby;
 
@@ -25,7 +26,7 @@ public sealed partial class ESDiegeticLobbySystem : ESSharedDiegeticLobbySystem
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IServerPreferencesManager _preferences = default!;
     [Dependency] private AlertsSystem _alerts = default!;
-    [Dependency] private GameTicker _ticker = default!;
+    [Dependency] private ServerGameTicker _ticker = default!;
 
     private static readonly ProtoId<AlertPrototype> NotReadiedAlert = "ESNotReadiedUp";
 

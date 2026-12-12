@@ -17,6 +17,7 @@ using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
+using Content.Shared.GameTicking.Rules;
 
 namespace Content.Server._ES.Masks.Masquerades;
 
@@ -87,7 +88,8 @@ public sealed partial class ESMasqueradeSystem : GameRuleSystem<ESMasqueradeRule
         foreach (var troupeId in GetTroupesFromMasquerade(rule.Masquerade, ev.Players.Count, rule.Seed.IntoRandomizer()))
         {
             var troupe = _proto.Index(troupeId);
-            troupeRules.Add(GameTicker.AddGameRule(troupe.GameRule));
+            if (GameTicker.AddGameRule(troupe.GameRule) is { } ruleEnt)
+                troupeRules.Add(ruleEnt.Owner);
         }
 
         // Ensure no funny business with the player list, as the order masquerades output masks isn't random.

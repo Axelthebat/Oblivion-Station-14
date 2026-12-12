@@ -50,7 +50,7 @@
         bolt:
           True: { sprite: _Whiskey/BloodCult/Weapons/Crossbow/crossbow_bolts.rsi, state: icon-bolt-drawn }
           False: { sprite: _Whiskey/BloodCult/Weapons/Crossbow/crossbow_bolts.rsi, state: icon-bolt }
-  - type: CultItem
+  - type: WhiteDreamCultItem
 
 - type: entity
   id: CrossbowBoltCult
@@ -78,7 +78,7 @@
     damage:
       types:
         Piercing: 35
-  - type: CultItem
+  - type: WhiteDreamCultItem
 
 - type: entity
   id: CrossbowBoltBloodDrinker

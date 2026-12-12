@@ -1,5 +1,5 @@
 - type: entity
-  id: ConstructShell
+  id: WhiteDreamConstructShell
   name: construct shell
   description: empty construct shell
   parent: BaseItem
@@ -8,12 +8,12 @@
     sprite: WhiteDream/BloodCult/Entities/Items/construct_shell.rsi
     state: icon
   - type: ItemSlots
-  - type: ConstructShell
+  - type: WhiteDreamConstructShell
     shardSlot:
       ejectOnBreak: true
       whitelist:
         components:
-        - SoulShard
+        - WhiteDreamSoulShard
   - type: UserInterface
     interfaces:
       enum.RadialSelectorUiKey.Key:
@@ -21,12 +21,12 @@
   - type: ContainerContainer
     containers:
       Shard: !type:ContainerSlot
-  - type: CultItem
+  - type: WhiteDreamCultItem
   - type: Examiner
     skipChecks: true
 
 - type: entity
-  id: ConstructBase
+  id: WhiteDreamConstructBase
   abstract: true
   categories: [ HideSpawnMenu ]
   components:
@@ -53,7 +53,7 @@
   - type: Physics
     bodyType: KinematicController
   # WhiteDream - constructs break apart when they fall and drop the soul they were carrying.
-  - type: Construct
+  - type: WhiteDreamConstruct
     shattersOnDeath: true
   - type: WeakToHoly # Mini: declare in YAML — CultWeakToHolySystem must not add it at spawn (PrototypeSaveTest)
   - type: Fixtures
@@ -120,8 +120,8 @@
   - type: Appearance
 
 - type: entity
-  id: ConstructJuggernaut
-  parent: ConstructBase
+  id: WhiteDreamConstructJuggernaut
+  parent: WhiteDreamConstructBase
   name: juggernaut
   description: A massive, armored construct built to spearhead attacks and soak up enemy fire.
   components:
@@ -135,7 +135,7 @@
     thresholds:
       0: Alive
       250: Dead
-  - type: Construct
+  - type: WhiteDreamConstruct
     # All that armour coming down at once.
     shatterSound:
       collection: MetalBreak
@@ -164,8 +164,8 @@
           False: { visible: true }
 
 - type: entity
-  parent: ConstructBase
-  id: ConstructArtificer
+  parent: WhiteDreamConstructBase
+  id: WhiteDreamConstructArtificer
   name: artificer
   description: A bulbous construct dedicated to building and maintaining the Cult of Nar'Sie's armies.
   components:
@@ -180,7 +180,7 @@
       map: [ "enum.ConstructVisualsState.Sprite" ]
     - state: glow_artificer_cult
       map: [ "enum.ConstructVisualsState.Glow" ]
-  - type: Construct
+  - type: WhiteDreamConstruct
     # Brittle shell, cracks like the runed metal it is made of.
     shatterSound:
       collection: GlassBreak
@@ -212,8 +212,8 @@
   - type: Pullable
 
 - type: entity
-  parent: ConstructBase
-  id: ConstructWraith
+  parent: WhiteDreamConstructBase
+  id: WhiteDreamConstructWraith
   name: wraith
   description: A wicked, clawed shell constructed to assassinate enemies and sow chaos behind enemy lines.
   components:
@@ -227,7 +227,7 @@
     thresholds:
       0: Alive
       120: Dead
-  - type: Construct
+  - type: WhiteDreamConstruct
     # It dissipates rather than breaks.
     shatterSound:
       path: /Audio/WhiteDream/BloodCult/wraith_phase.ogg
@@ -261,8 +261,8 @@
   - type: Pullable
 
 - type: entity
-  id: ConstructHarvester
-  parent: ConstructBase
+  id: WhiteDreamConstructHarvester
+  parent: WhiteDreamConstructBase
   name: harvester
   description: A long, thin construct built to herald Nar'Sie's rise. It'll be all over soon.
   components:
@@ -276,7 +276,7 @@
     thresholds:
       0: Alive
       200: Dead
-  - type: Construct
+  - type: WhiteDreamConstruct
     # The herald falling is meant to be heard across the room.
     shatterSound:
       path: /Audio/WhiteDream/BloodCult/resonator_blast.ogg
@@ -295,14 +295,14 @@
 
 - type: entity
   id: ShadeCult
-  parent: ConstructBase # It's not technically a construct but it code wise? it is.
+  parent: WhiteDreamConstructBase # It's not technically a construct but it code wise? it is.
   name: shade
   description: A bound spirit.
   components:
   - type: Sprite
     sprite: _Whiskey/BloodCult/Mobs/constructs.rsi # Whiskey
     state: shade # Whiskey
-  - type: Construct
+  - type: WhiteDreamConstruct
     # A spirit doesn't shatter, it is pulled back through the veil.
     shatterSound:
       path: /Audio/WhiteDream/BloodCult/veilout.ogg
@@ -323,8 +323,8 @@
     baseSprintSpeed: 5.5
 
 - type: entity
-  id: ConstructJuggernautHoly
-  parent: ConstructJuggernaut
+  id: WhiteDreamConstructJuggernautHoly
+  parent: WhiteDreamConstructJuggernaut
   name: purified juggernaut
   components:
   - type: Sprite
@@ -344,8 +344,8 @@
           False: { visible: true }
 
 - type: entity
-  id: ConstructArtificerHoly
-  parent: ConstructArtificer
+  id: WhiteDreamConstructArtificerHoly
+  parent: WhiteDreamConstructArtificer
   name: purified artificer
   description: A bulbous construct dedicated to building and maintaining the holy armies.
   components:
@@ -355,7 +355,7 @@
       map: [ "enum.ConstructVisualsState.Sprite" ]
     - state: glow_artificer_holy
       map: [ "enum.ConstructVisualsState.Glow" ]
-  - type: Construct
+  - type: WhiteDreamConstruct
     actions:
     - ActionSummonSoulStoneHoly
   - type: GenericVisualizer
@@ -369,8 +369,8 @@
           False: { visible: true }
 
 - type: entity
-  id: ConstructWraithHoly
-  parent: ConstructWraith
+  id: WhiteDreamConstructWraithHoly
+  parent: WhiteDreamConstructWraith
   name: purified wraith
   components:
   - type: Sprite

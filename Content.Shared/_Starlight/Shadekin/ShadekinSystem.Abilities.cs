@@ -113,7 +113,7 @@ public sealed partial class ShadekinSystem
         if (args.User is null)
             return;
 
-        var darknet = EntityManager.PredictedSpawn(ent.Comp.DarkNet);
+        var darknet = PredictedSpawn(ent.Comp.DarkNet);
         if (TryComp<EnsnaringComponent>(darknet, out var ensnaringComp) && _ensnareable.TryEnsnare(args.User.Value, darknet, ensnaringComp))
         {
             _popup.PopupPredicted(Loc.GetString("shadekinTrap-trigger", ("user", args.User.Value)), args.User.Value, args.User.Value, PopupType.LargeCaution);
@@ -151,7 +151,7 @@ public sealed partial class ShadekinSystem
             bool onStation = false;
             foreach (var station in _station.GetStations()) // Lets make sure the Portal **IS ON STATION!**
             {
-                if (_station.GetLargestGrid(station) is not { } grid)
+                if (_station.GetLargestGrid(station.AsNullable()) is not { } grid)
                     continue;
 
                 if (Transform(ent).GridUid != grid)

@@ -262,6 +262,7 @@ public sealed partial class MobThresholdSystem : EntitySystem
             !TryComp<MobThresholdsComponent>(target2, out var threshold2))
             return false;
 
+        /* <Trauma> - use helper methods and more sane damage calculation
         if (!TryGetThresholdForState(target1, MobState.Dead, out var ent1DeadThreshold, threshold1))
             ent1DeadThreshold = 0;
 
@@ -269,6 +270,12 @@ public sealed partial class MobThresholdSystem : EntitySystem
             ent2DeadThreshold = 0;
 
         damage = (_damageable.GetAllDamage((target1, oldDamage)) / ent1DeadThreshold.Value) * ent2DeadThreshold.Value;
+        */
+        var ent1DeadThreshold = GetLowestThreshold((target1, threshold1));
+        var ent2DeadThreshold = GetLowestThreshold((target2, threshold2));
+
+        damage = _damageable.GetAllDamage((target1, oldDamage)) * ent2DeadThreshold / ent1DeadThreshold;
+        // </Trauma>
         return true;
     }
 
@@ -432,7 +439,7 @@ public sealed partial class MobThresholdSystem : EntitySystem
         UpdateAllEffects((target, thresholds, mobState, damageable), mobState.CurrentState);
     }
 
-    private void MobThresholdShutdown(EntityUid target, MobThresholdsComponent component, ComponentShutdown args)
+    private void MobThresholdShutdown(EntityUid target, MobThresholdsComponent component, ref ComponentShutdown args)
     {
         if (component.TriggersAlerts)
             _alerts.ClearAlertCategory(target, component.HealthAlertCategory);

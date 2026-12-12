@@ -43,6 +43,9 @@ using Content.Shared.StatusEffect;
 using Content.Shared.Stunnable;
 using Content.Shared.Store;
 using Content.Shared.Store.Components;
+using Content.Shared.GameTicking.Rules.Components;
+using Content.Shared.GameTicking;
+using Content.Shared.Antag.Components;
 using Content.Shared.Tag;
 using Content.Shared.Throwing;
 using Content.Shared.Speech.Components;
@@ -979,8 +982,8 @@ public sealed class OperativeHiddenTest : GameTest
             server.System<SharedMapSystem>().DeleteMap(map.MapId);
         });
 
-        foreach (var dummy in population.Skip(1))
-            await server.RemoveDummySession(dummy, removeUser: true);
+        // Dummy sessions are disconnected by pair teardown; removing them here
+        // double-disconnects and trips UserDbDataManager's cached-data invariant.
     }
 
     [Test]

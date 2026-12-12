@@ -20,6 +20,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Toolshed;
+using Content.Shared.GameTicking.Rules;
 
 namespace Content.Server._ES.WarpDrive;
 
@@ -31,7 +32,7 @@ public sealed partial class ESWarpDriveSystem : GameRuleSystem<ESWarpDriveGameRu
 {
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ESAnnouncementSystem _chat = default!;
-    [Dependency] private GameTicker _ticker = default!;
+    [Dependency] private ServerGameTicker _ticker = default!;
     [Dependency] private EntityTableSystem _table = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private ESObjectiveSystem _objective = default!;
@@ -239,13 +240,14 @@ public sealed partial class ESWarpDriveSystem : GameRuleSystem<ESWarpDriveGameRu
             prefix = "es-warp-drive-screen-charged";
 
         var text = (Loc.GetString($"{prefix}-line1"), Loc.GetString($"{prefix}-line2", ("charge", (int) (charge * 100))));
-        var payload = new NetworkPayload
+        var payload = new DVScreenPayload
         {
-            [DVScreenPackets.Text] = text,
-            [DVScreenPackets.Content] = DVScreenContent.Text,
+            Line1 = text.Item1,
+            Line2 = text.Item2,
+            Content = DVScreenContent.Text,
         };
 
-        _devicenet.QueuePacket(ent, null, payload, netComp.TransmitFrequency, device: netComp);
+        _devicenet.SendPacket(ent.Owner, null, ref payload, netComp.TransmitFrequency);
     }
 
     private void IncrementTeleportedEntitiesCount()

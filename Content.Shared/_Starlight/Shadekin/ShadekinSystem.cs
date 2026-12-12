@@ -20,6 +20,7 @@ using Robust.Shared.Timing;
 using Robust.Shared.Prototypes;
 using Content.Shared.Actions;
 using Content.Shared.Station;
+using Content.Shared.Station.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Body;
 using Content.Shared.Body.Components;
@@ -60,7 +61,7 @@ public sealed partial class ShadekinSystem : EntitySystem
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private MovementSpeedModifierSystem _speed = default!;
     [Dependency] private SharedActionsSystem _actionsSystem = default!;
-    [Dependency] private SharedStationSystem _station = default!;
+    [Dependency] private StationSystem _station = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private HumanoidProfileSystem _humanoidProfile = default!;
     [Dependency] private BodySystem _bodySystem = default!;
@@ -74,7 +75,7 @@ public sealed partial class ShadekinSystem : EntitySystem
     [Dependency] private SharedEnsnareableSystem _ensnareable = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private StatusEffectsSystem _status = default!;
-    [Dependency] private SharedGameTicker _gameTicker = default!;
+    [Dependency] private GameTicker _gameTicker = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private ExamineSystemShared _examine = default!;
     [Dependency] private CommonLanguageSystem _language = default!;
@@ -377,7 +378,7 @@ public sealed partial class ShadekinSystem : EntitySystem
                 return;
         }
         // Whiskey: iniciar regra de jogo é do GameTicker do servidor, e o
-        // SharedGameTicker daqui não expõe isso. Levantamos evento e quem
+        // GameTicker daqui não expõe isso. Levantamos evento e quem
         // resolve é o GarantirEscuridaoSystem, no lado servidor.
         var ev = new GarantirEscuridaoEvent(_theDarkMap);
         RaiseLocalEvent(ref ev);

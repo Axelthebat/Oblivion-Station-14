@@ -8,6 +8,7 @@ using Content.Shared._ES.Voting.Results;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Random.Helpers;
 using Robust.Shared.Prototypes;
+using Content.Shared.GameTicking.Rules;
 
 namespace Content.Server._ES.StationEvents.Scheduler;
 

@@ -4,6 +4,7 @@
 namespace Content.Shared.WhiteDream.BloodCult.Repulsor;
 
 [RegisterComponent]
+[ComponentProtoName("WhiteDreamRepulse")]
 public sealed partial class RepulseComponent : Component
 {
     [DataField]
