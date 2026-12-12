@@ -86,9 +86,10 @@ public sealed class PlayingCardTest : InteractionTest
 
     private async Task RunVerb(NetEntity target, string locId)
     {
-        var text = Loc.GetString(locId);
         await Server.WaitPost(() =>
         {
+            // Loc precisa do contexto de IoC da thread do servidor.
+            var text = Loc.GetString(locId);
             var verbs = SEntMan.System<SharedVerbSystem>()
                 .GetLocalVerbs(ToServer(target), SPlayer, typeof(AlternativeVerb));
             var verb = verbs.FirstOrDefault(v => v.Text == text);
