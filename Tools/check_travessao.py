@@ -34,6 +34,16 @@ PREFIXOS = (
     "Resources/Changelog/WhiskeyChangelog.yml",
     "Resources/Changelog/OblivionChangelog.yml",
     "Tools/_Whiskey/",
+    # pasta propria atual: conteudo novo do Oblivion vai em _Oblivion
+    "Content.Shared/_Oblivion/",
+    "Content.Server/_Oblivion/",
+    "Content.Client/_Oblivion/",
+    "Content.Trauma.Server/_Oblivion/",
+    "Content.IntegrationTests/Tests/_Oblivion/",
+    "Resources/Prototypes/_Oblivion/",
+    "Resources/Locale/pt-BR/_Oblivion/",
+    "Resources/Locale/en-US/_Oblivion/",
+    "Tools/_Oblivion/",
 )
 
 # Docs/Changes fica de fora de proposito: sao worklogs assinados por quem
@@ -45,19 +55,24 @@ PREFIXOS = (
 # o check existe para o texto que a Whiskey produz, nao para prosa importada.
 
 EXCECOES = ("Resources/Locale/pt-BR/_Whiskey/paper/",
-            "Resources/Locale/en-US/_Whiskey/paper/")
+            "Resources/Locale/en-US/_Whiskey/paper/",
+            "Resources/Locale/pt-BR/_Oblivion/paper/",
+            "Resources/Locale/en-US/_Oblivion/paper/")
 
 
 def arquivos_de_texto() -> Iterable[str]:
-    # -I pula binario, senao PNG entra por coincidencia de bytes
+    # -I pula binario, senao PNG entra por coincidencia de bytes.
+    # -z separa por NUL: sem isso o git poe entre aspas caminho com acento
+    # ("Resources/.../A\303\247\303\243o.yml") e o prefixo nao casa.
     processo = subprocess.run(
-        ["git", "grep", "--cached", "-Il", ""],
+        ["git", "grep", "--cached", "-Ilz", ""],
         check=True,
         encoding="utf-8",
         stdout=subprocess.PIPE)
 
-    for linha in processo.stdout.splitlines():
-        caminho = linha.strip()
+    for caminho in processo.stdout.split("\0"):
+        if not caminho:
+            continue
         if caminho.startswith(PREFIXOS) and not caminho.startswith(EXCECOES):
             yield caminho
 

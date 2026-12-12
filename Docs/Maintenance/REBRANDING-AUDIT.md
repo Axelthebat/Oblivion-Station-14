@@ -58,5 +58,5 @@ Não tocar no status de fork do GitHub, na origem do repositório, no histórico
 
 ## Superfícies restantes (2026-12-10)
 
-- `CONTRIBUTING.pt-BR.md` (título e escopo): apresentação do projeto atual, substituída para Oblivion Station 14. A pasta de conteúdo novo segue `_Whiskey` por compatibilidade (identificador técnico, não apresentação).
+- `CONTRIBUTING.pt-BR.md` (título e escopo): apresentação do projeto atual, substituída para Oblivion Station 14. A pasta de conteúdo novo passou a ser `_Oblivion` (decisão do mantenedor, 2026-12-11); o conteúdo existente em `_Whiskey` é preservado no lugar (identificador técnico, não apresentação).
 - Banner/avatar e template de PR (2026-12-10): arte oficial Oblivion fornecida pelo mantenedor (`oblivion-banner.jpg`/`oblivion-avatar.jpg`) substituindo `whiskey-*.jpeg` na apresentação, com `attributions.yml` atualizado (mesma licença AGPL-3.0-or-later da arte anterior); template de PR passou a apontar para as diretrizes deste repositório. Marcadores `<Whiskey>` de sincronismo, namespaces e chaves técnicas (`whiskey.translation.*`) preservados por rastreabilidade/compatibilidade.

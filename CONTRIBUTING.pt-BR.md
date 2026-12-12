@@ -26,7 +26,7 @@ Se a tua entrega tem um sistema novo e o conteúdo que usa ele, mande em duas PR
 
 ## Onde colocar arquivo
 
-Conteúdo novo da Oblivion vai em pasta própria, `_Whiskey` (nome histórico mantido por compatibilidade). Conteúdo de outra origem vai na pasta daquela origem.
+Conteúdo novo da Oblivion vai em pasta própria, `_Oblivion` (por exemplo `Resources/Prototypes/_Oblivion`, `Content.Server/_Oblivion`). O que já existe em `_Whiskey` continua lá: ajustes nesse conteúdo são feitos no próprio `_Whiskey`, sem mover arquivos. Conteúdo de outra origem vai na pasta daquela origem.
 
 Prefira alterações em sistemas, partials e protótipos próprios. Quando um arquivo herdado precisar mudar, registre no PR o caminho afetado, a origem e a adaptação que deverá ser preservada durante a sincronização. Leve decisões duradouras a `Docs/Maintenance/`. Preserve os avisos e créditos existentes.
 
