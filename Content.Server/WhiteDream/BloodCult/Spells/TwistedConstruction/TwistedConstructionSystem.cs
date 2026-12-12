@@ -45,7 +45,7 @@ public sealed partial class TwistedConstructionSystem : EntitySystem
             return;
 
         var twisted = EnsureComp<TwistedConstructionTargetComponent>(ent);
-        twisted.ReplacementProto = "RunedMetal";
+        twisted.ReplacementProto = "WhiteDreamRunedMetal";
         _tag.AddTag(ent, TwistedConstructionTargetTag);
     }
 

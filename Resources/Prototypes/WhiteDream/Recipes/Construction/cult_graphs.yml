@@ -1,5 +1,5 @@
 ﻿- type: constructionGraph
-  id: CultPylon
+  id: WhiteDreamCultPylon
   start: start
   graph:
   - node: start
@@ -9,14 +9,14 @@
       - !type:SnapToGrid
         southRotation: true
       steps:
-      - material: RunedMetalSheets
+      - material: WhiteDreamRunedMetalSheets
         amount: 4
         doAfter: 3
   - node: pylon
-    entity: CultPylon
+    entity: WhiteDreamCultPylon
 
 - type: constructionGraph
-  id: CultFactoryAltar
+  id: WhiteDreamCultFactoryAltar
   start: start
   graph:
   - node: start
@@ -26,14 +26,14 @@
       - !type:SnapToGrid
         southRotation: true
       steps:
-      - material: RunedMetalSheets
+      - material: WhiteDreamRunedMetalSheets
         amount: 3
         doAfter: 3
   - node: altar
-    entity: CultFactoryAltar
+    entity: WhiteDreamCultFactoryAltar
 
 - type: constructionGraph
-  id: CultFactoryForge
+  id: WhiteDreamCultFactoryForge
   start: start
   graph:
   - node: start
@@ -43,14 +43,14 @@
       - !type:SnapToGrid
         southRotation: true
       steps:
-      - material: RunedMetalSheets
+      - material: WhiteDreamRunedMetalSheets
         amount: 3
         doAfter: 3
   - node: forge
-    entity: CultFactoryForge
+    entity: WhiteDreamCultFactoryForge
 
 - type: constructionGraph
-  id: CultFactoryArchives
+  id: WhiteDreamCultFactoryArchives
   start: start
   graph:
   - node: start
@@ -60,14 +60,14 @@
       - !type:SnapToGrid
         southRotation: true
       steps:
-      - material: RunedMetalSheets
+      - material: WhiteDreamRunedMetalSheets
         amount: 3
         doAfter: 3
   - node: archives
-    entity: CultFactoryArchives
+    entity: WhiteDreamCultFactoryArchives
 
 - type: constructionGraph
-  id: CultDoor
+  id: WhiteDreamCultDoor
   start: start
   graph:
   - node: start
@@ -77,14 +77,14 @@
       - !type:SnapToGrid
         southRotation: true
       steps:
-      - material: RunedMetalSheets
+      - material: WhiteDreamRunedMetalSheets
         amount: 1
         doAfter: 3
   - node: door
-    entity: CultDoor
+    entity: WhiteDreamCultDoor
 
 - type: constructionGraph
-  id: CultGirder
+  id: WhiteDreamCultGirder
   start: start
   graph:
   - node: start
@@ -94,11 +94,11 @@
       - !type:SnapToGrid
         southRotation: true
       steps:
-      - material: RunedMetalSheets
+      - material: WhiteDreamRunedMetalSheets
         amount: 1
         doAfter: 3
   - node: girder
-    entity: CultGirder
+    entity: WhiteDreamCultGirder
     edges:
     - to: wall
       completed:
@@ -107,7 +107,7 @@
       conditions:
       - !type:EntityAnchored { }
       steps:
-      - material: RunedMetalSheets
+      - material: WhiteDreamRunedMetalSheets
         amount: 1
         doAfter: 2
   - node: wall

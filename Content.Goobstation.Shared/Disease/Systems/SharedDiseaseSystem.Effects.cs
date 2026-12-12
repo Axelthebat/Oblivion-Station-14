@@ -323,7 +323,7 @@ public partial class SharedDiseaseSystem
         if (TryAddEffect(ent, effectUid, out effect))
             return true;
 
-        PredictedDel(effectUid);
+        Del(effectUid);
         return false;
     }
 

@@ -89,6 +89,7 @@
   - PatreonCatdere
   - PatreonSuperMage
   - PatreonDino
+  - PatreonElk77420
 
 # Bartender
 
@@ -148,11 +149,74 @@
   name: loadout-group-dclass-outerclothing
   minLimit: 0
   loadouts:
-  - PassengerWintercoat
+  - OrangeWintercoat
 
 - type: loadoutGroup
   id: DClassShoes
   name: loadout-group-dclass-shoes
   loadouts:
+  - OrangeShoes
   - BlackShoes
   - WinterBoots
+
+- type: loadoutGroup
+  id: DClassEnvirohelm
+  name: loadout-group-dclass-envirohelm
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - DClassEnvirohelm
+
+- type: loadoutGroup
+  id: DClassEnvirosuit
+  name: loadout-group-dclass-envirosuit
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - DClassEnvirosuit
+
+- type: loadoutGroup
+  id: DClassEnvirogloves
+  name: loadout-group-dclass-envirogloves
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - BlackEnvirogloves
+
+# Tram driver
+
+- type: loadoutGroup
+  id: TramDriverJobTrinkets
+  name: loadout-group-tramdriver-trinkets
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - SecWhistle
+  - Tramadol
+
+- type: loadoutGroup
+  id: TramDriverEnvirohelm
+  name: loadout-group-tramdriver-envirohelm
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - TramDriverEnvirohelm
+  - TramDriverEnvirohelmAlt
+
+- type: loadoutGroup
+  id: TramDriverEnvirosuit
+  name: loadout-group-tramdriver-envirosuit
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - TramDriverEnvirosuit
+  - TramDriverEnvirosuitAlt
+
+- type: loadoutGroup
+  id: TramDriverEnvirogloves
+  name: loadout-group-tramdriver-envirogloves
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - WhiteEnvirogloves
+  - BlackEnvirogloves

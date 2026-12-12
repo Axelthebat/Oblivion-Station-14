@@ -181,7 +181,7 @@ public sealed class DwaineServiceTest : GameTest
             mainframe = Server.EntMan.SpawnEntity(
                 "WhiskeyDwaineServiceTestMainframe",
                 new MapCoordinates(Vector2.Zero, mapId));
-            Server.System<StationSystem>().SetStation(mainframe, station);
+            Server.System<ServerStationSystem>().SetStation(mainframe, station);
             Server.EntMan.GetComponent<StationJobsComponent>(station).JobList[
                 new ProtoId<JobPrototype>("Passenger")] = 2;
             printer = Server.EntMan.SpawnEntity(

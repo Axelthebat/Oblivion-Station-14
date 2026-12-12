@@ -19,7 +19,6 @@ namespace Content.Server.Atmos.EntitySystems
             SubscribeLocalEvent<AirtightComponent, ComponentInit>(OnAirtightInit);
             SubscribeLocalEvent<AirtightComponent, ComponentShutdown>(OnAirtightShutdown);
             SubscribeLocalEvent<AirtightComponent, AnchorStateChangedEvent>(OnAirtightPositionChanged);
-            SubscribeLocalEvent<AirtightComponent, EntParentChangedMessage>(OnAirtightParentChanged);
             SubscribeLocalEvent<AirtightComponent, MoveEvent>(OnAirtightMoved);
         }
 
@@ -65,10 +64,6 @@ namespace Content.Server.Atmos.EntitySystems
             var coords = xform.Coordinates;
             var tilePos = _mapSystem.TileIndicesFor(gridId.Value, grid, coords);
 
-            // Recalculate before invalidating: on grid transfers this can run
-            // before OnAirtightMoved recomputes the direction from rotation.
-            airtight.CurrentAirBlockedDirection = (int) Rotate((AtmosDirection) airtight.InitialAirBlockedDirection, xform.LocalRotation);
-
             // Update and invalidate new position.
             airtight.LastPosition = (gridId.Value, tilePos);
             InvalidatePosition(gridId.Value, tilePos);
@@ -82,17 +77,6 @@ namespace Content.Server.Atmos.EntitySystems
                 var oldAirtightEv = new AirtightChanged(uid, airtight, false, oldPosition);
                 RaiseLocalEvent(uid, ref oldAirtightEv, true);
             }
-        }
-
-        private void OnAirtightParentChanged(EntityUid uid, AirtightComponent airtight, ref EntParentChangedMessage args)
-        {
-            // Current engine pin: grid transfers raise EntParentChangedMessage
-            // but not AnchorStateChangedEvent, so run the same position update.
-            if (!args.Transform.Anchored)
-                return;
-
-            var anchorArgs = new AnchorStateChangedEvent(uid, args.Transform);
-            OnAirtightPositionChanged(uid, airtight, ref anchorArgs);
         }
 
         private void OnAirtightMoved(Entity<AirtightComponent> ent, ref MoveEvent ev)

@@ -1,6 +1,6 @@
 ﻿- type: stack
-  id: RunedMetalSheets
+  id: WhiteDreamRunedMetalSheets
   name: materials-runed-metal
   icon: { sprite: /Textures/_Whiskey/BloodCult/Sheets/metal.rsi, state: runedmetal } # Whiskey
-  spawn: RunedMetal1
+  spawn: WhiteDreamRunedMetal1
   maxCount: 30

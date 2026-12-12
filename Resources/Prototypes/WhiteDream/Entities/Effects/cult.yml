@@ -1,5 +1,5 @@
 ﻿- type: entity
-  id: CultTileSpawnEffect
+  id: WhiteDreamCultTileSpawnEffect
   name: cult tile effect
   placement:
     mode: SnapgridCenter
@@ -20,7 +20,7 @@
     color: "#FF0000"
 
 - type: entity
-  id: CultTeleportInEffect
+  id: WhiteDreamCultTeleportInEffect
   name: Teleport in
   components:
   - type: TimedDespawn
@@ -39,7 +39,7 @@
     color: "#FF0000"
 
 - type: entity
-  id: CultTeleportOutEffect
+  id: WhiteDreamCultTeleportOutEffect
   name: Teleport out
   components:
   - type: TimedDespawn

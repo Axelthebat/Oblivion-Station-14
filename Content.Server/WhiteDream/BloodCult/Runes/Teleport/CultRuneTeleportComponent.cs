@@ -6,6 +6,7 @@ using Robust.Shared.Audio;
 namespace Content.Server.WhiteDream.BloodCult.Runes.Teleport;
 
 [RegisterComponent]
+[ComponentProtoName("WhiteDreamCultRuneTeleport")]
 public sealed partial class CultRuneTeleportComponent : Component
 {
     [DataField]

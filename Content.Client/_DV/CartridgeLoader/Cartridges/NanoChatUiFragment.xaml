@@ -134,7 +134,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later AND MIT
                 </ScrollContainer>
             </PanelContainer>
 
-            <customControls:VSeparator Margin="3 0" />
+            <controls:Separator StyleClasses="LowDivider" Orientation="Vertical" MinHeight="5" Margin="3 0" />
 
             <!-- Right panel: Current chat -->
             <PanelContainer StyleClasses="AngleRect"

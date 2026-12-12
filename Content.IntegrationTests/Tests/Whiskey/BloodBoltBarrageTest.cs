@@ -28,7 +28,7 @@ public sealed class BloodBoltBarrageTest : InteractionTest
         TargetCoords = SEntMan.GetNetCoordinates(
             new EntityCoordinates(MapData.MapUid, new Vector2(6.5f, 0.5f)));
         var target = await SpawnTarget("MobHuman", TargetCoords);
-        var barrage = await PlaceInHands("BloodBoltBarrage");
+        var barrage = await PlaceInHands("WhiteDreamBloodBoltBarrage");
 
         await Pair.RunSeconds(2f); // Guns start with a pickup cooldown.
 
@@ -75,7 +75,7 @@ public sealed class BloodBoltBarrageTest : InteractionTest
         Assert.That(SEntMan.HasComponent<KnockedDownComponent>(ToServer(target)), Is.True,
             "The blood gaze should knock victims down without carrying them.");
 
-        await AssertTile("CultFloor", TargetCoords);
+        await AssertTile("WhiteDreamCultFloor", TargetCoords);
 
         var puddles = SEntMan.EntityQueryEnumerator<PuddleComponent>();
         Assert.That(puddles.MoveNext(out _), "The blood gaze should leave blood on crossed floor tiles.");

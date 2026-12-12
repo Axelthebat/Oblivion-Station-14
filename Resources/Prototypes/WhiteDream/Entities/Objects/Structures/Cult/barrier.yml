@@ -1,7 +1,7 @@
 - type: entity
   name: cult barrier
   description: Blocks the way for a short while. Shots pass straight through it, but the barrier can be broken.
-  id: BloodCultBarrier
+  id: WhiteDreamBloodCultBarrier
   parent: BaseStructure
   components:
   - type: Transform
@@ -49,12 +49,12 @@
     enabled: false
     radius: 3
     color: red
-  - type: BloodCultBarrier
+  - type: WhiteDreamBloodCultBarrier
   - type: Airtight
     noAirWhenFullyAirBlocked: false
 
 - type: entity
-  id: WallForceCult
+  id: WhiteDreamWallForceCult
   parent: WallForce
   name: glowing wall
   description: An unholy shield that blocks all attacks.

@@ -51,7 +51,7 @@ public sealed partial class BloodCultRiftSetupSystem : EntitySystem
     [Dependency] private SharedSolutionContainerSystem _solution = default!;
     [Dependency] private TransformSystem _transform = default!;
     [Dependency] private NavMapSystem _navMap = default!;
-    [Dependency] private StationSystem _station = default!;
+    [Dependency] private ServerStationSystem _station = default!;
 
     /// <summary>
     ///     Tries every strategy in turn and returns the rift, or null if the station refused all of them.

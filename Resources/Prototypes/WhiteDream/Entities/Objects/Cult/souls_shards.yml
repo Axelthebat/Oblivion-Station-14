@@ -2,7 +2,7 @@
   name: soul shard
   description: Mysterious glowing shard.
   parent: BaseItem
-  id: SoulShard
+  id: WhiteDreamSoulShard
   components:
   - type: LagCompensation
   - type: Sprite
@@ -42,10 +42,10 @@
     - TauCetiBasic
     - Eldritch
   - type: IsDeadIC
-  - type: SoulShard
+  - type: WhiteDreamSoulShard
 
 - type: entity
-  parent: SoulShard
+  parent: WhiteDreamSoulShard
   id: SoulShardGhost
   suffix: Ghost Role
   components:
@@ -57,10 +57,10 @@
   - type: GhostTakeoverAvailable
 
 - type: entity
-  parent: SoulShard
+  parent: WhiteDreamSoulShard
   id: SoulShardHoly
   components:
-  - type: SoulShard
+  - type: WhiteDreamSoulShard
     isBlessed: true
 
 - type: entity

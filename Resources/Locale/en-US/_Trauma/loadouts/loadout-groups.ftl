@@ -24,3 +24,12 @@ loadout-group-dclass-gloves = Gloves
 loadout-group-dclass-outerclothing = Outer clothing
 loadout-group-dclass-shoes = Shoes
 loadout-group-dclass-neck = Neck
+loadout-group-dclass-envirohelm = D-Class Envirohelm
+loadout-group-dclass-envirosuit = D-Class envirosuit
+loadout-group-dclass-envirogloves = D-Class envirogloves
+
+# Tram driver
+loadout-group-tramdriver-trinkets = Tram driver trinkets
+loadout-group-tramdriver-envirohelm = Tram driver's envirohelm
+loadout-group-tramdriver-envirosuit = Tram driver's envirosuit
+loadout-group-tramdriver-envirogloves = Tram driver's envirogloves

@@ -7,6 +7,7 @@ using Content.Trauma.Common.RadialSelector;
 namespace Content.Server.WhiteDream.BloodCult.Constructs.Shell;
 
 [RegisterComponent]
+[ComponentProtoName("WhiteDreamConstructShell")]
 public sealed partial class ConstructShellComponent : Component
 {
     [DataField(required: true)]
@@ -17,16 +18,16 @@ public sealed partial class ConstructShellComponent : Component
     [DataField]
     public List<RadialSelectorEntry> Constructs = new()
     {
-        new() { Prototype = "ConstructJuggernaut", },
-        new() { Prototype = "ConstructArtificer", },
-        new() { Prototype = "ConstructWraith", }
+        new() { Prototype = "WhiteDreamConstructJuggernaut", },
+        new() { Prototype = "WhiteDreamConstructArtificer", },
+        new() { Prototype = "WhiteDreamConstructWraith", }
     };
 
     [DataField]
     public List<RadialSelectorEntry> PurifiedConstructs = new()
     {
-        new() { Prototype = "ConstructJuggernautHoly", },
-        new() { Prototype = "ConstructArtificerHoly", },
-        new() { Prototype = "ConstructWraithHoly", }
+        new() { Prototype = "WhiteDreamConstructJuggernautHoly", },
+        new() { Prototype = "WhiteDreamConstructArtificerHoly", },
+        new() { Prototype = "WhiteDreamConstructWraithHoly", }
     };
 }

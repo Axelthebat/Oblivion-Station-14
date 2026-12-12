@@ -1,6 +1,6 @@
 - type: entity
   parent: ClothingOuterHardsuitBase
-  id: ClothingOuterCultArmor
+  id: WhiteDreamClothingOuterCultArmor
   name: true nar'sien hardened armor
   description: heavily-armored exosuit worn by warriors of the Nar'Sien cult. It can withstand hard vacuum.
   components:
@@ -32,13 +32,12 @@
   - type: TemperatureProtection
     coefficient: 0.001
   - type: ToggleableClothing
-    clothingPrototypes:
-      head: ClothingHeadHelmetCultArmor
-  - type: CultItem
+    clothingPrototype: WhiteDreamClothingHeadHelmetCultArmor
+  - type: WhiteDreamCultItem
 
 - type: entity
   parent: ClothingHeadHardsuitBase
-  id: ClothingHeadHelmetCultArmor
+  id: WhiteDreamClothingHeadHelmetCultArmor
   categories: [ HideSpawnMenu ]
   name: true nar'sien hardened helmet
   description: A heavily-armored helmet worn by warriors of the Nar'Sien cult. It can withstand hard vacuum.
@@ -56,7 +55,7 @@
 
 - type: entity
   parent: ClothingOuterRobesCult
-  id: ClothingOuterRobesCultTrue
+  id: WhiteDreamClothingOuterRobesCultTrue
   name: flagellant's robe
   description: Blood-soaked robes infused with dark magic; allows the user to move at inhuman speeds, but at the cost of increased damage.
   components:
@@ -64,7 +63,7 @@
     sprite: WhiteDream/BloodCult/Entities/Clothes/Outer/cult_robe.rsi
   - type: Clothing
     sprite: WhiteDream/BloodCult/Entities/Clothes/Outer/cult_robe.rsi
-  - type: CultItem
+  - type: WhiteDreamCultItem
   - type: ClothingSpeedModifier
     walkModifier: 1.25
     sprintModifier: 1.25
@@ -78,16 +77,15 @@
   - type: FireProtection # WhiteDream - 80% less fire damage
     reduction: 0.8
   - type: ToggleableClothing
-    clothingPrototypes:
-      head: ClothingHeadHatHoodCultHoodTrue
+    clothingPrototype: WhiteDreamClothingHeadHatHoodCultHoodTrue
     verbText: toggle-clothing-verb-hood
   - type: ContainerContainer
     containers:
-      toggleable-clothing: !type:Container { }
+      toggleable-clothing: !type:ContainerSlot { }
 
 - type: entity
   parent: ClothingHeadHatHoodCulthood
-  id: ClothingHeadHatHoodCultHoodTrue
+  id: WhiteDreamClothingHeadHatHoodCultHoodTrue
   name: flagellant's hood
   description: A blood-soaked hood infused with dark magic.
   categories: [ HideSpawnMenu ]
@@ -111,7 +109,7 @@
 
 - type: entity
   parent: ClothingEyesBase
-  id: ClothingEyeCultBlindfold
+  id: WhiteDreamClothingEyeCultBlindfold
   name: zealot's blindfold
   description: May Nar'Sie guide you through the darkness and shield you from the light
   components:
@@ -158,7 +156,7 @@
         Heat: 0.6
   - type: StaminaResistance # 25% stamina resist
     damageCoefficient: 0.75
-  - type: CultItem
+  - type: WhiteDreamCultItem
 
 # WhiteDream - summoned variant of the upstream cult helmet, original left alone.
 - type: entity
@@ -181,7 +179,7 @@
         Piercing: 0.6
         Ballistic: 0.6
         Heat: 0.6
-  - type: CultItem
+  - type: WhiteDreamCultItem
 
 # WhiteDream - summoned boots. The chapel's ClothingShoesCult is left untouched.
 - type: entity
@@ -196,4 +194,4 @@
     state: icon
   - type: Clothing
     sprite: WhiteDream/BloodCult/Clothing/cult_boots.rsi
-  - type: CultItem
+  - type: WhiteDreamCultItem

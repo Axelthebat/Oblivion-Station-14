@@ -1,18 +1,18 @@
 - type: entity
   parent: BaseItem
-  id: ShuttleCurse
+  id: WhiteDreamShuttleCurse
   name: cursed orb
   description: You peer within this smokey orb and glimpse terrible fates befalling the emergency escape shuttle.
   components:
   - type: Sprite
     sprite: WhiteDream/BloodCult/Entities/Items/shuttle_curse.rsi
     state: icon
-  - type: CultItem
-  - type: ShuttleCurse
+  - type: WhiteDreamCultItem
+  - type: WhiteDreamShuttleCurse
 
 - type: entity
   parent: BaseItem
-  id: WhetstoneCult
+  id: WhiteDreamWhetstoneCult
   name: eldritch whetstone
   description: A block, empowered by dark magic. Sharp weapons will be enhanced when used on the stone.
   components:
@@ -21,7 +21,7 @@
     layers:
     - state: icon
       map: [ "enum.GenericCultVisuals.Layer" ]
-  - type: CultItem
+  - type: WhiteDreamCultItem
   - type: Whetstone
     whitelist:
       components:
@@ -39,7 +39,7 @@
 
 - type: entity
   parent: BaseItem
-  id: VeilShifter
+  id: WhiteDreamVeilShifter
   name: veil shifter
   description: This relic instantly teleports you, and anything you're pulling, forward by a moderate distance.
   components:
@@ -48,8 +48,8 @@
     layers:
     - state: icon
       map: [ "enum.GenericCultVisuals.Layer" ]
-  - type: CultItem
-  - type: VeilShifter
+  - type: WhiteDreamCultItem
+  - type: WhiteDreamVeilShifter
   - type: Appearance
   - type: GenericVisualizer
     visuals:
@@ -69,7 +69,7 @@
     layers:
     - state: icon
       map: [ "enum.GenericCultVisuals.Layer" ]
-  - type: CultItem
+  - type: WhiteDreamCultItem
   - type: VoidTorch
   - type: IgnitionSource
     temperature: 400
@@ -127,7 +127,7 @@
 
 - type: entity
   parent: BaseItem
-  id: ShadowShackles
+  id: WhiteDreamShadowShackles
   name: shadow shackles
   description: Shackles that bind the wrists with sinister magic.
   components:
@@ -147,7 +147,7 @@
 
 - type: entity
   parent: BaseItem
-  id: MirrorShieldCult
+  id: WhiteDreamMirrorShieldCult
   name: mirror shield
   description: An infamous shield used by Nar'Sien sects to confuse and disorient their enemies. Its edges are weighted for use as a throwing weapon - capable of disabling multiple foes with preternatural accuracy.
   components:
@@ -158,7 +158,7 @@
     size: Ginormous
     sprite: WhiteDream/BloodCult/Entities/Items/mirror_shield.rsi # WhiteDream - inhand
     heldPrefix: mirror
-  - type: CultItem
+  - type: WhiteDreamCultItem
   - type: StunOnCollide
     stunAmount: 3
     knockdownAmount: 3

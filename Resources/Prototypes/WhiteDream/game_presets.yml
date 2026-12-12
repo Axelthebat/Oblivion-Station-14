@@ -1,5 +1,5 @@
 - type: gamePreset
-  id: BloodCult
+  id: WhiteDreamBloodCult
   alias:
   - cult
   - bloodcult
@@ -11,7 +11,7 @@
   minPlayers: 30
   description: blood-cult-description
   rules:
-  - BloodCult
+  - WhiteDreamBloodCult
   - SubGamemodesRule
   - BasicStationEventScheduler
   - BasicRoundstartVariation

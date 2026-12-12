@@ -21,7 +21,7 @@ public sealed partial class ESTroupeFactionIconComponent : Component
     /// The status icon to show
     /// </summary>
     [DataField(required: true), AutoNetworkedField]
-    public ProtoId<FactionIconPrototype> Icon;
+    public ProtoId<StatusIconPrototype> Icon;
 
     /// <summary>
     /// The troupe that must be shared for this comp to be networked

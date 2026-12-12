@@ -17,7 +17,7 @@ public sealed partial class ESTelesciSystem : ESSharedTelesciSystem
 {
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private NavMapSystem _nav = default!;
-    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private ServerGameTicker _gameTicker = default!;
     [Dependency] private RoundEndSystem _roundEnd = default!;
 
     /// <inheritdoc/>

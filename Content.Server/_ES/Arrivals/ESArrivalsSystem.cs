@@ -34,6 +34,10 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Content.Shared.Station.Systems;
+using Content.Shared.Spawners.Components;
+using Content.Shared.Spawners.EntitySystems;
+using Content.Shared.GameTicking;
 
 namespace Content.Server._ES.Arrivals;
 
@@ -44,12 +48,12 @@ public sealed partial class ESArrivalsSystem : EntitySystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ContainerSystem _container = default!;
     [Dependency] private DeviceNetworkSystem _deviceNetwork = default!;
-    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private ServerGameTicker _gameTicker = default!;
     [Dependency] private SatiationSystem _satiation = default!;
     [Dependency] private MapSystem _map = default!;
     [Dependency] private MapLoaderSystem _mapLoader = default!;
     [Dependency] private ShuttleSystem _shuttle = default!;
-    [Dependency] private StationSystem _station = default!;
+    [Dependency] private ServerStationSystem _station = default!;
     [Dependency] private StationSpawningSystem _stationSpawning = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
 
@@ -117,16 +121,16 @@ public sealed partial class ESArrivalsSystem : EntitySystem
         if (!TryComp<DeviceNetworkComponent>(ent, out var netComp))
             return;
 
-        var payload = new NetworkPayload
+        var payload = new DVScreenPayload
         {
-            [DVScreenPackets.Content] = DVScreenContent.EstimatedTimeOfArrival,
-            [ShuttleTimerMasks.ShuttleMap] = Transform(ent).MapUid,
-            [ShuttleTimerMasks.SourceMap] = args.FromMapUid,
-            [ShuttleTimerMasks.ShuttleTime] = TimeSpan.FromSeconds(_flightTime),
-            [ShuttleTimerMasks.SourceTime] = TimeSpan.FromSeconds(_flightTime),
+            Content = DVScreenContent.EstimatedTimeOfArrival,
+            ShuttleMap = Transform(ent).MapUid,
+            SourceMap = args.FromMapUid,
+            ShuttleTime = TimeSpan.FromSeconds(_flightTime),
+            SourceTime = TimeSpan.FromSeconds(_flightTime),
         };
 
-        _deviceNetwork.QueuePacket(ent, null, payload, netComp.TransmitFrequency);
+        _deviceNetwork.SendPacket(ent.Owner, null, ref payload, netComp.TransmitFrequency);
     }
 
     private void HandlePlayerSpawning(PlayerSpawningEvent ev)

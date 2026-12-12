@@ -45,7 +45,7 @@ public sealed partial class DockingSystem : SharedDockingSystem
     }
 
     [SubscribeLocalEvent]
-    private void OnShutdown(EntityUid uid, DockingComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, DockingComponent component, ref ComponentShutdown args)
     {
         if (component.DockedWith == null ||
             MetaData(uid).EntityLifeStage > EntityLifeStage.MapInitialized)
@@ -98,24 +98,12 @@ public sealed partial class DockingSystem : SharedDockingSystem
     }
 
     [SubscribeLocalEvent]
-    private void OnParentChanged(Entity<DockingComponent> entity, ref EntParentChangedMessage args)
+    private void OnDockingMove(Entity<DockingComponent> entity, ref MoveEvent args)
     {
-        // Current engine pin: grid transfers raise EntParentChangedMessage
-        // but not AnchorStateChangedEvent.
         var uid = entity.Owner;
         var component = entity.Comp;
 
-        // Defer until this port has started too; OnStartup restores saved
-        // pairs once both ports are initialized.
-        if (MetaData(uid).EntityLifeStage < EntityLifeStage.Initialized)
-            return;
-
-        if (!component.Docked)
-            return;
-
-        // Matching OnStartup: during load the partner port may not be
-        // initialized yet; its OnStartup completes docking once both are ready.
-        if (MetaData(component.DockedWith!.Value).EntityLifeStage < EntityLifeStage.Initialized)
+        if (!component.Docked || args.OnlyRotation)
             return;
 
         var otherDock = component.DockedWith;
@@ -429,6 +417,9 @@ public sealed partial class DockingSystem : SharedDockingSystem
 
         var xformA = Transform(dockA);
         var xformB = Transform(dockB);
+
+        if (xformA.GridUid == xformB.GridUid)
+            return false;
 
         if (!xformA.Anchored || !xformB.Anchored)
             return false;

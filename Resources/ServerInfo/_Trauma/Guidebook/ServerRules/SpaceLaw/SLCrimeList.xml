@@ -1,188 +1,496 @@
 <Document>
+  # Violation Types
 
-  # Crimes
+  <Table Columns="2">
+    <ColorBox Color="#000000"><Box>Type 1 Violations | Misdemeanors</Box></ColorBox>
+    <ColorBox Color="#1b5712"><Box HorizontalAlignment="Left" Margin="4">
+      This level of violation is to be punished via corporal punishment. The infringing action must warrant the punishment given, and a warning must be issued first.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box>Type 2 Violations | Indictable Misdemeanors</Box></ColorBox>
+    <ColorBox Color="#262087"><Box HorizontalAlignment="Left" Margin="4">
+      This level of violation is to be punished by either up to three minutes in the brig or corporal punishment of a warranted level.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box>Type 3 Violations | Indictable Felonies</Box></ColorBox>
+    <ColorBox Color="#734225"><Box HorizontalAlignment="Left" Margin="4">
+      This level of violation is to be punished by either up to five minutes in the brig, corporal punishment, or reduction of access.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box>Type 4 Violations | Terminable Felonies</Box></ColorBox>
+    <ColorBox Color="#5c1417"><Box HorizontalAlignment="Left" Margin="4">
+      This level of violation may void the rights given by Corporate Law, and is typically punished by demotion to D-Class, five minutes of brig time, \n and/or a substantial corporal punishment. It may include all three. There is a remote possibility for permanent confinement with parole on good behavior, \n but only upon the approval of the Head of Security or Captain.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box>Type 5 Violations | Capital Crimes</Box></ColorBox>
+    <ColorBox Color="#571d50"><Box HorizontalAlignment="Left" Margin="4">
+      This level of violation voids the rights given by Corporate Law, and immediately warrants a sentence of permanent confinement, \n to be escalated to execution if a Type 2 Violation or above is committed.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box>Non-Standard Violations</Box></ColorBox>
+    <ColorBox Color="#756322"><Box HorizontalAlignment="Left" Margin="4">
+      Violations that relate primarily to other violations, as well as discharged prisoners and parolees.
+    </Box></ColorBox>
+  </Table>
+  \n
 
-  # I. Título de Infrações Criminais (Seção da Lei, Código CXX-YY)
+  [bold]All specific violations are detailed below.[/bold]
 
-  ### Infrações criminais são aquelas em que o próprio funcionário passa a ser classificado como algum tipo de criminoso por causa de suas ações. Elas abrangem contravenções, crimes graves e violações de tabu. Essas são as únicas leis de fato que se espera que cadetes da Segurança aprendam e memorizem, portanto devem ter prioridade.
+  ## Type 1 Violations
+  <Table Columns="2">
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Minor Contraband Possession</Box></ColorBox>
+    <ColorBox Color="#1b5712"><Box HorizontalAlignment="Left" Margin="4">
+      Possession of [bold]any[/bold] contraband that does not fall under any other violations.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Littering</Box></ColorBox>
+    <ColorBox Color="#1b5712"><Box HorizontalAlignment="Left" Margin="4">
+      Improper disposal of waste via public dumping.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Public Nuisance</Box></ColorBox>
+    <ColorBox Color="#1b5712"><Box HorizontalAlignment="Left" Margin="4">
+      The disorderly conduct of an employee in a public area that is disruptive to the work of other employees, or otherwise damages the Nanotrasen™ brand.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Harassment</Box></ColorBox>
+    <ColorBox Color="#1b5712"><Box HorizontalAlignment="Left" Margin="4">
+      The act of intentionally offending, verbally intimidating or humiliating another employee.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Trespass</Box></ColorBox>
+    <ColorBox Color="#1b5712"><Box HorizontalAlignment="Left" Margin="4">
+      Entering a department you do not have access to through non-forceful means without approval from a member of the department. Department heads can retroactively waive approval given by their employees.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Unauthorized Possession of Department Contraband</Box></ColorBox>
+    <ColorBox Color="#1b5712"><Box HorizontalAlignment="Left" Margin="4">
+      Possession of department contraband without approval from a member of that department. Department heads can retroactively waive approval given by their employees.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Public Smoking and Vaping</Box></ColorBox>
+    <ColorBox Color="#1b5712"><Box HorizontalAlignment="Left" Margin="4">
+      The act of smoking or vaping outside of designated hospitality areas such as bars, breakrooms, theaters, cafeterias or offices.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Departmental Impersonation</Box></ColorBox>
+    <ColorBox Color="#1b5712"><Box HorizontalAlignment="Left" Margin="4">
+      The act of wearing a departmental uniform whilst not being a part of that department.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Concealment of Identity</Box></ColorBox>
+    <ColorBox Color="#1b5712"><Box HorizontalAlignment="Left" Margin="4">
+      The act of intentionally hiding one's identity through the use of masks, disguises, failing to show company-mandated ID/PDA. Refer to Special Punishments, clause 1.1
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Public Intoxication</Box></ColorBox>
+    <ColorBox Color="#1b5712"><Box HorizontalAlignment="Left" Margin="4">
+      The act of being intoxicated, whether by alcohol or illicit substances, outside of designated hospitality areas such as bars, breakrooms, theaters, cafeterias or medbay if undergoing sobering treatment.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Attending an Unlawful Gathering</Box></ColorBox>
+    <ColorBox Color="#1b5712"><Box HorizontalAlignment="Left" Margin="4">
+      Taking part in, but not organizing and inciting, an unlawful gathering.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Insolence</Box></ColorBox>
+    <ColorBox Color="#1b5712"><Box HorizontalAlignment="Left" Margin="4">
+      The act of disrespecting or insulting security or one's superiors.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Bribery</Box></ColorBox>
+    <ColorBox Color="#1b5712"><Box HorizontalAlignment="Left" Margin="4">
+      The act of offering or accepting a bribe, which is any item, favor, or service offered in exchange for an illicit advantage. Both the one who offered the bribe and the one who accepted the bribe are liable for violations committed due to the bribe.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Personal Possession of Schedule A Narcotics</Box></ColorBox>
+    <ColorBox Color="#1b5712"><Box HorizontalAlignment="Left" Margin="4">
+      The act of possessing prohibited Schedule A narcotics that does not exceed 50 units with intent for personal use.
+    </Box></ColorBox>
+  </Table>
+  \n
 
-  ## C§ 01 - Contravenções sem Pena:
+  ## Type 2 Violations
+  ### Violence and Compliance Violations
+  Type 2 violations that are violent or non-compliant with security.
+  <Table Columns="2">
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Assault</Box></ColorBox>
+    <ColorBox Color="#262087"><Box HorizontalAlignment="Left" Margin="4">
+      The act of intentionally causing physical harm to another employee.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Threatening Assault</Box></ColorBox>
+    <ColorBox Color="#262087"><Box HorizontalAlignment="Left" Margin="4">
+      The act of threatening an employee with immediate physical harm.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Failure to Report</Box></ColorBox>
+    <ColorBox Color="#262087"><Box HorizontalAlignment="Left" Margin="4">
+      The act of failing to report a violation that one has knowledge of to security or management.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Noncompliance</Box></ColorBox>
+    <ColorBox Color="#262087"><Box HorizontalAlignment="Left" Margin="4">
+      The act of refusing to comply with a lawful order from a security officer, or any order that resolves a Type 1 Violation.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Evasion</Box></ColorBox>
+    <ColorBox Color="#262087"><Box HorizontalAlignment="Left" Margin="4">
+      The act of fleeing or failing to stop when being pursued or hailed by security, without using force.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Aiding and Abetting</Box></ColorBox>
+    <ColorBox Color="#262087"><Box HorizontalAlignment="Left" Margin="4">
+      The act of assisting in the commission of a violation, or providing support to those committing a violation.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Contracting Murder</Box></ColorBox>
+    <ColorBox Color="#262087"><Box HorizontalAlignment="Left" Margin="4">
+      The act of compensating someone to murder another be it through monetary compensation, blackmail, or any other method. This also includes conspiracy to murder. If the contract is successful, the contractor faces the same charges as the whoever they paid for the service.
+    </Box></ColorBox>
+  </Table>
+  ### Contraband Violations
+  Type 2 violations that involve contraband.
+  <Table Columns="2">
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Receiving and Handling Stolen Goods</Box></ColorBox>
+    <ColorBox Color="#262087"><Box HorizontalAlignment="Left" Margin="4">
+      The act of receiving or handling items that have been stolen knowingly.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Possession of Prohibited Weaponry</Box></ColorBox>
+    <ColorBox Color="#262087"><Box HorizontalAlignment="Left" Margin="4">
+      The act of possessing prohibited weaponry that does not fall under any other sections or codes.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Personal Possession of Schedule B Narcotics</Box></ColorBox>
+    <ColorBox Color="#262087"><Box HorizontalAlignment="Left" Margin="4">
+      The act of possessing prohibited Schedule B narcotics that does not exceed 50 units.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Smuggling</Box></ColorBox>
+    <ColorBox Color="#262087"><Box HorizontalAlignment="Left" Margin="4">
+      The act of illegally importing or exporting contraband into the station. This includes unauthorized purchases of contraband through cargo, be it restricted vendor restocks or armory equipment.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Sale of Contraband</Box></ColorBox>
+    <ColorBox Color="#262087"><Box HorizontalAlignment="Left" Margin="4">
+      The act of selling items classified as contraband, that does not fall under any other sections or codes.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Drug Trafficking</Box></ColorBox>
+    <ColorBox Color="#262087"><Box HorizontalAlignment="Left" Margin="4">
+      The act of selling Schedule A or B narcotics.
+    </Box></ColorBox>
+  </Table>
+  ### Theft and Damages Violations
+  Type 2 violations that involve theft and damage to company property and interests.
+  <Table Columns="2">
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Petty Larceny</Box></ColorBox>
+    <ColorBox Color="#262087"><Box HorizontalAlignment="Left" Margin="4">
+      The act of stealing any item that does not belong to the offender. That does not fall under any other sections or codes.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Breaking and Entering</Box></ColorBox>
+    <ColorBox Color="#262087"><Box HorizontalAlignment="Left" Margin="4">
+      The act of unlawfully entering an area one does not have access to through forceful means.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Tampering</Box></ColorBox>
+    <ColorBox Color="#262087"><Box HorizontalAlignment="Left" Margin="4">
+      The act of intentionally sabotaging or interfering with company property or electronic systems.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Obstruction of Work</Box></ColorBox>
+    <ColorBox Color="#262087"><Box HorizontalAlignment="Left" Margin="4">
+      The act of interfering with other employee's ability to work through forceful means, or otherwise impeding the work of other employees.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Destruction of Property</Box></ColorBox>
+    <ColorBox Color="#262087"><Box HorizontalAlignment="Left" Margin="4">
+      The act of intentionally destroying company or personal property.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Looting</Box></ColorBox>
+    <ColorBox Color="#262087"><Box HorizontalAlignment="Left" Margin="4">
+      The act of stealing items from a crime scene, or otherwise taking items that do not belong to the offender from an area that has recently been the site of a crime or catastrophe.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Money Laundering and Counterfeiting</Box></ColorBox>
+    <ColorBox Color="#262087"><Box HorizontalAlignment="Left" Margin="4">
+      The act of concealing the origins of illegally obtained money through the use of legitimate businesses or financial transactions and/or generating counterfeit currency that may or may not be laundered through this route.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Illegal Gambling</Box></ColorBox>
+    <ColorBox Color="#262087"><Box HorizontalAlignment="Left" Margin="4">
+      The act of participating in gambling activities that are not sanctioned by the corporation.
+    </Box></ColorBox>
 
-  C§ 01 abrange infrações leves que não são consideradas passíveis de acusação formal. As medidas cabíveis incluem, entre outras: advertências verbais, notificações, multas e a obrigação de a parte infratora resolver o problema.
+  </Table>
+  ### Incitement and Conspiracy Violations
+  Type 2 violations that involve incitement and conspiracy against the company.
+  <Table Columns="2">
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Conspiracy</Box></ColorBox>
+    <ColorBox Color="#262087"><Box HorizontalAlignment="Left" Margin="4">
+      The act of forming an agreement with other employees to commit a violation.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Incitement of Violence</Box></ColorBox>
+    <ColorBox Color="#262087"><Box HorizontalAlignment="Left" Margin="4">
+      The act of encouraging or threatening violence against another employee, group of employees or department.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Inciting a Riot</Box></ColorBox>
+    <ColorBox Color="#262087"><Box HorizontalAlignment="Left" Margin="4">
+      The act of organizing or causing a riot or unlawful assembly.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Reckless Endangerment</Box></ColorBox>
+    <ColorBox Color="#262087"><Box HorizontalAlignment="Left" Margin="4">
+      The act of endangering the safety of other employees through reckless actions or inaction.
+    </Box></ColorBox>
+  </Table>
+  \n
 
-  - C01-01: Posse de Contrabando Leve; Ter qualquer item classificado como contrabando que não se enquadre em outro código. Isso inclui, entre outros: contrabando restrito a um departamento, artigos de corporações rivais e qualquer item que não se enquadre em outra seção ou código.
-  - C01-02: Descarte Irregular de Lixo; Descartar resíduos indevidamente em área pública. Em geral, a única medida aplicada é mandar o infrator limpar o lixo.
-  - C01-03: Perturbação Pública; Comportamento desordeiro de um funcionário em área pública que atrapalhe o trabalho de outros funcionários ou prejudique a marca Nanotrasen™.
-  - C01-04: Reunião Não Autorizada; Mobilizar um grupo de funcionários por motivos ilegais, incluindo, entre outros: protestos, tumultos, interrupção de departamentos e atividade criminosa organizada.
-  - C01-05: Assédio; Ofender, intimidar verbalmente ou humilhar outro funcionário de forma intencional.
-  - C01-06: Negligência do Dever; Negligenciar deliberadamente as atribuições do próprio trabalho.
-  - C01-07: Invasão; Entrar, sem uso de força, em uma área para a qual não se possui acesso e sem autorização expressa de um integrante do departamento. Chefes de departamento podem revogar qualquer autorização concedida por integrantes de seu departamento.
-  - C01-08: Uso Não Autorizado de Propriedade da Empresa; Usar propriedade da empresa sem autorização expressa de um integrante do departamento ao qual ela pertence. Chefes de departamento podem revogar qualquer autorização concedida por integrantes de seu departamento.
-  - C01-09: Fumo e Vape em Público; Fumar ou usar vape fora das áreas de convivência designadas, como bares, salas de descanso, teatros, refeitórios ou escritórios.
-  - C01-10: Falsa Identidade Departamental; Vestir o uniforme de um departamento sem fazer parte dele.
-  - C01-11: Vandalismo; Danificar ou desfigurar intencionalmente propriedade da empresa.
-  - C01-12: Ocultação de Identidade; Esconder intencionalmente a própria identidade com máscaras ou disfarces, ou deixar de apresentar o ID/PDA exigido pela empresa.
-  - C01-13: Posse Pessoal de Entorpecentes da Lista A; Possuir até 50 unidades de entorpecentes proibidos da Lista A.
+  ## Type 3 Violations
+  ### Violence and Compliance Violations
+  Type 3 violations that are violent or non-compliant with security.
+  <Table Columns="2">
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Aggravated Assault</Box></ColorBox>
+    <ColorBox Color="#734225"><Box HorizontalAlignment="Left" Margin="4">
+      The act of intentionally causing physical harm to another employee by using a weapon or with the intent to cause serious bodily harm or death.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Threatening Aggravated Assault</Box></ColorBox>
+    <ColorBox Color="#734225"><Box HorizontalAlignment="Left" Margin="4">
+      The act of threatening an employee with immediate physical harm by using a weapon or with the intent to cause serious bodily harm or death.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Involuntary Manslaughter</Box></ColorBox>
+    <ColorBox Color="#734225"><Box HorizontalAlignment="Left" Margin="4">
+      The act of unintentionally causing the death of another employee through reckless actions or inaction.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Obstruction of Justice</Box></ColorBox>
+    <ColorBox Color="#734225"><Box HorizontalAlignment="Left" Margin="4">
+      The act of interfering with security's ability to work through forceful means, or otherwise impeding the work of officers.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Resisting Arrest</Box></ColorBox>
+    <ColorBox Color="#734225"><Box HorizontalAlignment="Left" Margin="4">
+      The act of using force to resist arrest by security personnel.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Vigilantism</Box></ColorBox>
+    <ColorBox Color="#734225"><Box HorizontalAlignment="Left" Margin="4">
+      The act of taking the law into one's own hand and neglecting their own duties to do such.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Dereliction of Duty</Box></ColorBox>
+    <ColorBox Color="#734225"><Box HorizontalAlignment="Left" Margin="4">
+      The act of willfully disobeying or refusing to follow instructions from one's superior. In the case of security officers being insubordinate to the Head of Security, insubordination is considered much more severe and additional actions may be taken at the Head of Security's discretion.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Gross Failure of Standards</Box></ColorBox>
+    <ColorBox Color="#734225"><Box HorizontalAlignment="Left" Margin="4">
+      The act of, as a member of Security, grossly over-escalating, violating Corporate Law, and/or breaking the Rights Charter. Refer to Special Punishments, clause 3.2
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Abandonment of Occupation</Box></ColorBox>
+    <ColorBox Color="#734225"><Box HorizontalAlignment="Left" Margin="4">
+      Willful and verbally confirmed abandonment of role, or extensive use of the company time on non-productive work for 15 or more minutes.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Inappropriate Use of Departmental Communication Systems</Box></ColorBox>
+    <ColorBox Color="#734225"><Box HorizontalAlignment="Left" Margin="4">
+      The act of using company communication systems for non-work related purposes. Not to be punished with brig time.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Breach of Silence</Box></ColorBox>
+    <ColorBox Color="#734225"><Box HorizontalAlignment="Left" Margin="4">
+      The act of a mime breaking a vow of silence, and speaking.
+    </Box></ColorBox>
+  </Table>
+  ### Contraband Violations
+  Type 3 violations that involve contraband.
+  <Table Columns="2">
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Possession of Firearms</Box></ColorBox>
+    <ColorBox Color="#734225"><Box HorizontalAlignment="Left" Margin="4">
+      The act of possessing firearms without proper authorization.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Manufacture of Prohibited Weaponry</Box></ColorBox>
+    <ColorBox Color="#734225"><Box HorizontalAlignment="Left" Margin="4">
+      The act of manufacturing firearms or other prohibited weapons without proper authorization, this includes growing illegal flora such as gatfruits or capfruits.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Weapon Trafficking</Box></ColorBox>
+    <ColorBox Color="#734225"><Box HorizontalAlignment="Left" Margin="4">
+      The act of selling firearms or other prohibited weapons.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Manufacture of Restricted Chemicals</Box></ColorBox>
+    <ColorBox Color="#734225"><Box HorizontalAlignment="Left" Margin="4">
+      The act of producing Schedule A, B, and/or pyrotechnic substances, this includes growing fauna with intent to create narcotics.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Production of Narcotics with intent to supply/sell</Box></ColorBox>
+    <ColorBox Color="#734225"><Box HorizontalAlignment="Left" Margin="4">
+      The act of producing Schedule A or B substances for commercial gain.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Possession of a Traffickable Quantity of Narcotics</Box></ColorBox>
+    <ColorBox Color="#734225"><Box HorizontalAlignment="Left" Margin="4">
+      The act of possessing Schedule A or B substances in a quantity that exceeds 50 units.
+    </Box></ColorBox>
+  </Table>
+  ### Theft and Damages Violations
+  Type 3 violations that involve theft and damage to company property and interests.
+  <Table Columns="2">
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Secure Trespass</Box></ColorBox>
+    <ColorBox Color="#734225"><Box HorizontalAlignment="Left" Margin="4">
+      The act of entering a command or security area one does not have access to without explicit approval from a member of that department.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Grand Larceny</Box></ColorBox>
+    <ColorBox Color="#734225"><Box HorizontalAlignment="Left" Margin="4">
+      The act of stealing any unique or valuable item that does not belong to the offender, that does not fall under any other sections or codes.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Grand Theft</Box></ColorBox>
+    <ColorBox Color="#734225"><Box HorizontalAlignment="Left" Margin="4">
+      Stealing any item of high value or importance.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Unlawful Imprisonment</Box></ColorBox>
+    <ColorBox Color="#734225"><Box HorizontalAlignment="Left" Margin="4">
+      The act of holding an individual against their will without a justifiable basis. This includes but is not limited to: kidnapping, false arrest, and misconduct regarding incarceration.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Grave Robbery</Box></ColorBox>
+    <ColorBox Color="#734225"><Box HorizontalAlignment="Left" Margin="4">
+      The act of non-security stealing from a corpse in any situation.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Extortion</Box></ColorBox>
+    <ColorBox Color="#734225"><Box HorizontalAlignment="Left" Margin="4">
+      The act of using coercion, threats and/or intimidation to obtain money, property, services or other goods from another employee.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Loan Sharking</Box></ColorBox>
+    <ColorBox Color="#734225"><Box HorizontalAlignment="Left" Margin="4">
+      The act of offering loans or goods at extremely high interest rates, and using threats or violence to collect debts.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Operation of an Illegal Business</Box></ColorBox>
+    <ColorBox Color="#734225"><Box HorizontalAlignment="Left" Margin="4">
+      The act of operating an illegal business, this includes but is not limited to: illegal gambling rings, fight clubs, drug dens, black market shops, and other illicit commercial enterprises.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Identity Theft</Box></ColorBox>
+    <ColorBox Color="#734225"><Box HorizontalAlignment="Left" Margin="4">
+      The act of stealing the crew-mandated ID from another, regardless of if utilized or not. Not to be punished with brig time.
+    </Box></ColorBox>
+  </Table>
+  \n
 
-  ## C§ 02 - Contravenções Passíveis de Acusação:
+  ## Type 4 Violations
+  ### Standard Violations
+  Most type 4 violations fall within this category.
+  <Table Columns="2">
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Grand Assault</Box></ColorBox>
+    <ColorBox Color="#5c1417"><Box HorizontalAlignment="Left" Margin="4">
+      Any assault on a member of security, the Captain, or the Nanotrasen Representative, whether the intent is to murder or not.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Threatened Grand Assault</Box></ColorBox>
+    <ColorBox Color="#5c1417"><Box HorizontalAlignment="Left" Margin="4">
+      Any threat of harm upon a member of security, the Captain, or the Nanotrasen Representative, whether the intent is to murder or not.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Attempted Homicide</Box></ColorBox>
+    <ColorBox Color="#5c1417"><Box HorizontalAlignment="Left" Margin="4">
+      The act of attempting to kill another employee.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Sapient Trafficking</Box></ColorBox>
+    <ColorBox Color="#5c1417"><Box HorizontalAlignment="Left" Margin="4">
+      The act of trading or otherwise exploiting other sapient employees for illegal purposes. This includes any form of mind control, be it based in technology, magic, or psychic abilities.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Possession of a Commercial Quantity of Narcotics</Box></ColorBox>
+    <ColorBox Color="#5c1417"><Box HorizontalAlignment="Left" Margin="4">
+      The act of possessing Schedule A or B substances in a quantity that exceeds 200 units.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Operation of a Criminal Enterprise</Box></ColorBox>
+    <ColorBox Color="#5c1417"><Box HorizontalAlignment="Left" Margin="4">
+      The act of operating or participating in a criminal enterprise such as a gang, mafia, triad, yakuza or other criminal organization.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Fraud</Box></ColorBox>
+    <ColorBox Color="#5c1417"><Box HorizontalAlignment="Left" Margin="4">
+      The act of intentionally deceiving others or the corporation for personal gain.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Forgery</Box></ColorBox>
+    <ColorBox Color="#5c1417"><Box HorizontalAlignment="Left" Margin="4">
+      The act of creating a false document, signature, stamp or other imitation of an item of value used with the intent to deceive another employee or the corporation.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Production of Explosives and Incendiary Devices/Reagents</Box></ColorBox>
+    <ColorBox Color="#5c1417"><Box HorizontalAlignment="Left" Margin="4">
+      The act of creating explosive or incendiary devices/reagents.
+    </Box></ColorBox>
+  </Table>
+  ### Managerial Violations
+  Type 4 violations that specifically involve command members aboard the station.
+  <Table Columns="2">
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Managerial Incompetence</Box></ColorBox>
+    <ColorBox Color="#5c1417"><Box HorizontalAlignment="Left" Margin="4">
+      The act of lacking the necessary skill, knowledge, quality or decorum to perform a job or duty. Refer to Special Punishments, clause 4.1
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Insanity</Box></ColorBox>
+    <ColorBox Color="#5c1417"><Box HorizontalAlignment="Left" Margin="4">
+      The act of being irrational, mentally ill, extremely unreasonable or otherwise not of sound mind, such as engaging in excessively manic or bizarre behavior, they shall be required to submit to either the psychologist or the Chief Medical Officer for a psychological evaluation. Refer to Special Punishments, clause 4.2
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Embezzlement</Box></ColorBox>
+    <ColorBox Color="#5c1417"><Box HorizontalAlignment="Left" Margin="4">
+      The act of stealing money that was entrusted to one's care by the corporation, such as taking money from a request computer for personal use. Heads reserve the right to offer bonuses that do not exceed 2500 spesos.
+    </Box></ColorBox>
+  </Table>
+  ### Foreign Violations
+  Type 4 violations that specifically involve Foreign Agents. Punishment is wholly up to the officer handling the violator, ranging from any punishment up to Type 4.
+  <Table Columns="2">
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Fraternization</Box></ColorBox>
+    <ColorBox Color="#5c1417"><Box HorizontalAlignment="Left" Margin="4">
+      Socializing with, or attempting to befriend Nanotrasen Employees.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Corporate Espionage</Box></ColorBox>
+    <ColorBox Color="#5c1417"><Box HorizontalAlignment="Left" Margin="4">
+      Stealing proprietary Nanotrasen technology. Contractors should be searched before they get on the shuttle.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Solicitation</Box></ColorBox>
+    <ColorBox Color="#5c1417"><Box HorizontalAlignment="Left" Margin="4">
+      The act of offering services to an employee for spesos or favors outside the scope of their contract.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Poaching</Box></ColorBox>
+    <ColorBox Color="#5c1417"><Box HorizontalAlignment="Left" Margin="4">
+      The act of attempting to get a Nanotrasen employee to join their company.
+    </Box></ColorBox>
+  </Table>
+  \n
 
-  C§ 02 abrange infrações leves passíveis de acusação formal. As penas incluem: encarceramento, multas, punição corporal ou serviço comunitário. A pena máxima de encarceramento por C§ 02 é de 3 minutos.
+  ## Type 5 Violations
+  ### Destructive Violations
+  Type 5 violations that involve murder, destruction, and mass anti-Nanotrasen sentiments.
+  <Table Columns="2">
+  <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Homicide</Box></ColorBox>
+  <ColorBox Color="#571d50"><Box HorizontalAlignment="Left" Margin="4">
+    The act of killing another employee, whether intentionally or unintentionally.
+  </Box></ColorBox>
+  <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Prevention of Revival</Box></ColorBox>
+  <ColorBox Color="#571d50"><Box HorizontalAlignment="Left" Margin="4">
+    The act of intentionally stopping, preventing or hindering the revival process of a deceased employee that does not have a do not resuscitate order through any means. This includes, but is not limited to: removing a corpse from medbay, hiding corpses, removing the corpse's brain or core, turning suit sensors off or otherwise disabling them.
+  </Box></ColorBox>
+  <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Malicious Engine Sabotage</Box></ColorBox>
+  <ColorBox Color="#571d50"><Box HorizontalAlignment="Left" Margin="4">
+    The act of attempting to sabotage the station's singularity or tesla engine to cause a station-wide catastrophe. To succeed to do so warrants immediate execution on the spot.
+  </Box></ColorBox>
+  <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Unionization</Box></ColorBox>
+  <ColorBox Color="#571d50"><Box HorizontalAlignment="Left" Margin="4">
+    The act of conspiring with other employees to unionize, striking or asking for "workers rights", which are a violation of corporate rights.
+  </Box></ColorBox>
+  <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Terrorism</Box></ColorBox>
+  <ColorBox Color="#571d50"><Box HorizontalAlignment="Left" Margin="4">
+    The act of mass violence or destruction against the corporation for ideological or political purposes
+  </Box></ColorBox>
+  <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Coup de'tat</Box></ColorBox>
+  <ColorBox Color="#571d50"><Box HorizontalAlignment="Left" Margin="4">
+    The act of suddenly and illegally seizing power against the captain without a proper justification shall result in all command members involved being summarily executed.
+  </Box></ColorBox>
+  <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Refusal of mindshield</Box></ColorBox>
+  <ColorBox Color="#571d50"><Box HorizontalAlignment="Left" Margin="4">
+    Refusal of a mindshield that is being applied due to reasonable suspicion or great enough threat will open up to immediate execution if necessary. without the need for the approval of the captain.
+  </Box></ColorBox>
+</Table>
+  ### Taboo Violations
+  Type 5 Special violations that consist of very dangerous yet high-value targets and threats. All perpetrators of Taboo Violations are to be brought to Central Command alive, and not be executed unless proven impossible to contain.
+  <Table Columns="2">
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Unholy Magic</Box></ColorBox>
+    <ColorBox Color="#23401a"><Box HorizontalAlignment="Left" Margin="4">
+      The act of performing any magic that isn't directly associated with an approved faith or approved by a law-abiding chaplain. Possession of magical contraband does not constitute a Type 5 Unholy Magic Violation.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Conjuring</Box></ColorBox>
+    <ColorBox Color="#23401a"><Box HorizontalAlignment="Left" Margin="4">
+      The act of aiding in or committing to the creation of magical contraband.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Possession of Psionic Capabilities</Box></ColorBox>
+    <ColorBox Color="#23401a"><Box HorizontalAlignment="Left" Margin="4">
+      The act of possessing powers that mimic magic through the mind itself.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Possession of Illegal DNA Modification</Box></ColorBox>
+    <ColorBox Color="#23401a"><Box HorizontalAlignment="Left" Margin="4">
+      The act of possessing genetic mutations that are considered dangerous or otherwise taboo, mutations include: magic organs, hulk mutations, ork mutations and other dangerous modifications.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Unsanctioned Alien Species</Box></ColorBox>
+    <ColorBox Color="#23401a"><Box HorizontalAlignment="Left" Margin="4">
+      The act of being or bringing unsanctioned alien species onto the station, such as Xenomorphs, Space Carp, Changelings, Shadowlings or any other dangerous fauna.
+    </Box></ColorBox>
+  </Table>
+  \n
 
-  - C02-01: Descumprimento; Recusar-se a cumprir uma ordem legal de um oficial de segurança ou qualquer ordem destinada a solucionar uma infração C§ 01.
-  - C02-02: Agressão Física; Causar intencionalmente dano físico a outro funcionário.
-  - C02-03: Ameaça de Agressão; Ameaçar um funcionário com dano físico imediato.
-  - C02-04: Furto Leve; Furtar qualquer item que não pertença ao infrator e que não se enquadre em outra seção ou código.
-  - C02-05: Furto mediante Invasão; Entrar à força e ilegalmente em uma área para a qual não se possui acesso, com a intenção de furtar.
-  - C02-06: Receptação de Bens Furtados; Receber ou manusear conscientemente itens que foram furtados.
-  - C02-07: Arrombamento e Invasão; Entrar à força e ilegalmente em uma área para a qual não se possui acesso.
-  - C02-08: Adulteração ou Sabotagem; Sabotar ou interferir intencionalmente em propriedade da empresa ou em sistemas eletrônicos.
-  - C02-09: Suborno; Oferecer ou aceitar propina, isto é, qualquer item, favor ou serviço oferecido em troca de vantagem ilícita.
-  - C02-10: Posse de Armamento Proibido; Possuir armamento proibido que não se enquadre em outra seção ou código.
-  - C02-11: Incitação à Violência; Incentivar ou ameaçar violência contra outro funcionário, um grupo de funcionários ou um departamento.
-  - C02-12: Incitação a Tumulto; Organizar ou provocar um tumulto ou uma reunião ilegal.
-  - C02-13: Perigo por Imprudência; Colocar em risco a segurança de outros funcionários por ação ou omissão imprudente.
-  - C02-14: Posse Pessoal de Entorpecentes da Lista B; Possuir até 50 unidades de entorpecentes proibidos da Lista B.
-  - C02-15: Conspiração; Firmar um acordo com outros funcionários para cometer um crime.
-  - C02-16: Auxílio e Cumplicidade; Auxiliar no cometimento de um crime ou dar apoio a quem o esteja cometendo.
-  - C02-17: Evasão; Fugir ou deixar de parar ao ser perseguido ou chamado pela Segurança, sem usar força.
-  - C02-18: Obstrução do Trabalho; Interferir à força na capacidade de outro funcionário trabalhar ou, por qualquer outro meio, impedir o trabalho de outros funcionários.
-  - C02-19: Destruição de Propriedade; Destruir intencionalmente propriedade da empresa ou propriedade pessoal.
-  - C02-20: Omissão de Denúncia; Deixar de comunicar à Segurança ou à gerência um crime ou uma infração de que se tenha conhecimento.
-  - C02-21: Saque; Furtar itens de uma cena de crime ou retirar de uma área recentemente atingida por crime ou catástrofe itens que não pertençam ao infrator.
-
-  ## C§ 03 - Crimes Graves Passíveis de Acusação:
-
-  C§ 03 abrange infrações graves passíveis de acusação formal. As penas incluem: encarceramento, punição corporal, serviço comunitário e rebaixamento. A pena máxima de encarceramento por C§ 03 é de 5 minutos.
-
-  - C03-01: Invasão de Área Restrita; Entrar em uma área do Comando ou da Segurança para a qual não se possui acesso, sem autorização expressa de um integrante do departamento.
-  - C03-02: Agressão Física Qualificada; Causar intencionalmente dano físico a outro funcionário usando uma arma ou com a intenção de causar lesão corporal grave ou morte.
-  - C03-03: Ameaça de Agressão Qualificada; Ameaçar um funcionário com dano físico imediato usando uma arma ou com a intenção de causar lesão corporal grave ou morte.
-  - C03-04: Furto Qualificado; Furtar qualquer item único ou valioso que não pertença ao infrator e que não se enquadre em outra seção ou código.
-  - C03-05: Furto de Bem Estratégico; Furtar qualquer item de alto valor ou importância.
-  - C03-06: Destruição Grave de Propriedade; Inclui matar, sem um bom motivo, qualquer um dos “pets” conhecidos por toda a estação.
-  - C03-07: Ameaça Grave; Qualquer ameaça de agressão contra um integrante da Segurança, o Capitão ou o Representante Corporativo, haja ou não intenção de matar.
-  - C03-08: Agressão Física Grave; Qualquer agressão física contra um integrante da Segurança, o Capitão ou o Representante Corporativo, haja ou não intenção de matar.
-  - C03-09: Cárcere Privado; Manter uma pessoa contra a vontade dela sem justificativa válida. Inclui, entre outros: sequestro, prisão indevida e má conduta relacionada ao encarceramento.
-  - C03-10: Posse de Armas de Fogo; Possuir armas de fogo sem a devida autorização.
-  - C03-11: Fabricação de Armamento Proibido; Fabricar armas de fogo ou outras armas proibidas sem a devida autorização. Inclui cultivar fauna ilegal, como gatfruits ou capfruits.
-  - C03-12: Fabricação de Entorpecentes; Produzir substâncias das Listas A ou B. Inclui cultivar fauna com a intenção de produzir entorpecentes.
-  - C03-13: Obstrução da Justiça; Interferir à força na capacidade de a Segurança trabalhar ou, por qualquer outro meio, impedir o trabalho dos oficiais.
-  - C03-14: Resistência à Prisão; Usar força para resistir à prisão por agentes da Segurança.
-  - C03-15: Vigilantismo; Fazer justiça com as próprias mãos e negligenciar os próprios deveres para isso.
-  - C03-16: Homicídio Culposo; Causar sem intenção a morte de outro funcionário por ação ou omissão imprudente.
-  - C03-17: Saque de Cadáver; Furtar itens de um cadáver.
-  - C03-18: Quebra do Voto de Silêncio; Um mímico quebrar seu voto de silêncio e falar.
-
-  ## C§ 04 - Rescisões Criminais:
-
-  ### C§ 04 abrange infrações graves que anulam especificamente os direitos e o contrato de um funcionário, levando à classificação de descartável.
-
-  - C04-01: Homicídio; Matar outro funcionário, de forma intencional ou não.
-  - C04-02: Tentativa de Homicídio; Tentar matar outro funcionário.
-  - C04-03: Impedimento de Reanimação; Impedir, evitar ou dificultar intencionalmente, por qualquer meio, a reanimação de um funcionário morto que não possua uma ordem de não reanimar. Inclui, entre outros: retirar um cadáver da medbay, esconder cadáveres, remover o cérebro ou núcleo do cadáver, desligar os sensores do traje ou inutilizá-los de qualquer outra forma.
-  - C04-04: Violação de Custódia; Retirar de uma área segura, com a intenção de libertar, alguém que tenha sido preso ou a si próprio após a prisão.
-  - C04-05: Apropriação Indébita; Furtar dinheiro confiado aos cuidados de alguém pela corporação, como retirar para uso pessoal o dinheiro de um computador de requisições. Chefes podem conceder bônus que não ultrapassem 300 spesos.
-  - C04-06: Fraude; Enganar intencionalmente outras pessoas ou a corporação para obter benefício próprio.
-  - C04-07: Falsificação; Criar documento, assinatura, carimbo ou outra imitação falsa de um item de valor com a intenção de enganar outro funcionário ou a corporação.
-  - C04-08: Terrorismo; Praticar violência ou destruição em massa contra a corporação por motivos ideológicos ou políticos.
-  - C04-09: Tentativa de Sabotagem Maliciosa do Motor; Tentar sabotar o motor de singularidade ou Tesla da estação para causar uma catástrofe em toda a estação.
-  - C04-10: Sindicalização; Conspirar com outros funcionários para formar um sindicato, fazer greve ou exigir “direitos trabalhistas”, que violam os direitos corporativos.
-  - C04-11: Produção de Explosivos e Dispositivos/Reagentes Incendiários; Criar dispositivos ou reagentes explosivos ou incendiários.
-
-  # II. Código de Violações de Tabu (Código Legal T-XX)
-
-  ### Quem cometer uma violação de tabu fica sujeito a execução imediata pela Segurança.
-  ### Integrantes da equipe de Segurança devem se empenhar para capturar com vida quem violar um tabu, para fins de estudo.
-
-  ### §T abrange violações consideradas extremamente perigosas, antinaturais ou proibidas por outros motivos. No caso de T-01, o Capelão tem permissão para fazer cumprir esta lei e deve cooperar com a Segurança nessas questões.
-
-  - T-01: Magia; Praticar magia ou usar um item mágico.
-  - T-02: Posse de Capacidades Psiônicas; Possuir poderes mentais que imitem magia.
-  - T-03: Modificação Ilegal de DNA; Possuir mutações genéticas consideradas perigosas ou tabu. As mutações incluem: órgãos mágicos, mutações de hulk, mutações de ork e outras modificações perigosas.
-  - T-04: Sabotagem Maliciosa do Motor; Sabotar o motor de singularidade ou Tesla da estação para causar uma catástrofe em toda a estação.
-  - T-05: Espécie Alienígena Não Autorizada; Ser ou trazer à estação uma espécie alienígena não autorizada, como xenomorfos, carpas espaciais, changelings, shadowlings e outras faunas perigosas.
-
-  # III. Código de Violações de Protocolo (Código Legal P-XX)
-
-  ### §P abrange violações de protocolo, em geral bastante leves. Normalmente, a punição é decidida pela gerência, como o Comando, o Comando Central ou o Representante Corporativo, e não pela Segurança.
-
-  ### A decisão de punir e o momento da punição costumam ficar a critério do Representante Corporativo ou de seu superior, que pode pedir ajuda a um oficial para aplicá-la.
-  ### As punições incluem e não podem ultrapassar: rebaixamento, notificações, desconto no pagamento e supervisão reforçada. Em violações P-01, a parte infratora pode ser enviada a Lavaland para compensar a produtividade perdida.
-
-  - P-01: Furto de Tempo; Usar por um período prolongado o horário da empresa para fins que não sejam trabalho produtivo. Em geral, significa passar 15 minutos ou mais fazendo coisas alheias às atribuições do próprio cargo.
-  - P-02: Reuniões Sociais Não Autorizadas; Participar ou organizar festas, casamentos, funerais etc. que não tenham sido aprovados pela gerência.
-  - P-03: Uso Indevido dos Sistemas de Comunicação Departamentais; Usar os sistemas de comunicação da empresa para fins não relacionados ao trabalho.
-
-  # IV. Código de Infrações Disciplinares (Código Legal D-XX)
-
-  ### §D abrange infrações disciplinares que podem ser punidas a critério do pessoal da Segurança ou da gerência. A punição típica é corporal.
-
-  - D-01: Embriaguez Pública; Estar intoxicado por álcool ou substâncias ilícitas fora das áreas de convivência designadas, como bares, salas de descanso, teatros, refeitórios ou a medbay, quando estiver recebendo tratamento para ficar sóbrio.
-  - D-02: Insubordinação; Desobedecer deliberadamente ou recusar-se a seguir instruções de um superior. Quando oficiais de segurança são insubordinados ao Chefe da Segurança, a infração é considerada muito mais grave, e medidas adicionais podem ser tomadas a critério do Chefe da Segurança.
-  - D-03: Desacato; Desrespeitar ou insultar a Segurança ou os próprios superiores. Espera-se que os oficiais apliquem rapidamente a punição corporal e sigam em frente.
-
-  # V. Código de Infrações Gerenciais (Código Legal M-XX)
-
-  ### §M abrange infrações cometidas especificamente pela gerência.
-  ### Essas infrações são julgadas pelo Representante Corporativo, pelo Comando Central, pelo Capitão ou por um triunvirato de integrantes do Comando de menor patente, e podem envolver a Segurança na aplicação da pena.
-
-  - M-01: Incompetência Gerencial; Não possuir a habilidade, o conhecimento, a qualidade ou o decoro necessários para exercer um cargo ou dever. O infrator deve perder imediatamente os equipamentos de chefe de departamento, ser banido para trabalho na Salvagem e, daí em diante, ser considerado funcionário Classe D.
-  - M-02: Insanidade; Agir de forma irracional, mentalmente doente, extremamente insensata ou sem pleno juízo, como ao apresentar comportamento excessivamente maníaco ou bizarro. O infrator deverá se submeter a uma avaliação psicológica com o Psicólogo ou o Diretor Médico. O avaliador poderá prescrever um plano de tratamento, internar o chefe de departamento na brig ou realizar uma lobotomia e mandá-lo trabalhar na Salvagem.
-  - M-03: Golpe de Estado; Tomar o poder do Capitão de forma súbita e ilegal, sem justificativa adequada. Todos os integrantes do Comando envolvidos devem perder seus equipamentos de chefe de departamento, ser banidos para trabalho na Salvagem e ser considerados funcionários Classe D.
-
-  # VI. Lei de Infrações de Estrangeiros (Código Legal F-XX)
-
-  ### §F abrange infrações específicas de trabalhadores que não são funcionários da Nanotrasen.
-  ### Isso inclui visitantes, salvagers e outros agentes estrangeiros.
-  ### A punição fica a critério do oficial que encontrar pessoas violando o código.
-
-  - F-01: Confraternização; Socializar ou tentar fazer amizade com funcionários da Nanotrasen.
-  - F-02: Espionagem Corporativa; Levar tecnologia proprietária da Nanotrasen. Contratados devem ser revistados antes de embarcar no shuttle.
-  - F-03: Oferta Indevida de Serviços; Oferecer serviços a um funcionário em troca de spesos ou favores fora do escopo do contrato.
-  - F-04: Aliciamento; Tentar convencer um funcionário da Nanotrasen a entrar para outra empresa.
-
-  # VII. Título de Extorsão e Crime Organizado (Seção da Lei, Código RXX-YY)
-
-  ## R§ 01 - Contravenções de Crime Organizado
-
-  R§ 01 abrange infrações leves relacionadas ao crime organizado, organizações corruptas e outras formas de extorsão organizada. São infrações puníveis com encarceramento, com pena máxima de 3 minutos.
-  - R01-01: Jogo de Azar Ilegal; Participar de jogos de azar não autorizados pela corporação.
-  - R01:02: Lavagem de Dinheiro; Ocultar a origem de dinheiro obtido ilegalmente por meio de empresas legítimas ou transações financeiras.
-  - R01-03: Falsificação de Moeda; Produzir ou usar moeda de imitação.
-  - R01-04: Contrabando; Importar ou exportar ilegalmente contrabando para dentro ou para fora da estação.
-  - R01-05: Venda de Contrabando; Vender itens classificados como contrabando que não se enquadrem em outra seção ou código.
-  - R01-06: Tráfico de Entorpecentes; Vender entorpecentes das Listas A ou B.
-  - R01-07: Chantagem; Ameaçar revelar informações prejudiciais sobre outro funcionário se determinadas exigências não forem atendidas.
-
-  ## R§ 02 - Crimes Graves de Crime Organizado
-
-  R§ 02 abrange infrações graves relacionadas ao crime organizado e a outras formas de extorsão organizada. São infrações puníveis com encarceramento, com pena máxima de 5 minutos.
-
-  - R02-01: Extorsão; Usar coerção, ameaças e/ou intimidação para obter dinheiro, propriedade, serviços ou outros bens de outro funcionário.
-  - R02-02: Agiotagem; Oferecer empréstimos ou bens com juros extremamente altos e usar ameaças ou violência para cobrar dívidas.
-  - R02-03: Tráfico de Armas; Vender armas de fogo ou outras armas proibidas.
-  - R02-04: Produção de Armamento Proibido com Intenção de Fornecer/Vender; Fabricar armas de fogo ou outras armas proibidas para obter ganho comercial.
-  - R02-05: Produção de Entorpecentes com Intenção de Fornecer/Vender; Produzir substâncias das Listas A ou B para obter ganho comercial.
-  - R02-06: Posse de Quantidade de Entorpecentes Destinada ao Tráfico; Possuir mais de 50 unidades de substâncias das Listas A ou B.
-  - R02-07: Operação de Negócio Ilegal; Operar um negócio ilegal, incluindo, entre outros: bancas clandestinas de jogos de azar, clubes da luta, bocas de fumo, lojas do mercado negro e outros empreendimentos comerciais ilícitos.
-  - R02-08: Corrupção de Funcionário; Subornar, chantagear ou corromper de outra forma um funcionário que não seja da gerência para obter vantagens ilícitas.
-
-  ## R§ 03 - Rescisões por Crime Organizado
-
-  R§ 03 abrange infrações graves relacionadas ao crime organizado e a outras formas de extorsão organizada que anulam especificamente os direitos e o contrato do funcionário, levando à classificação de descartável.
-
-  - R03-01: Tráfico de Seres Sapientes; Negociar ou explorar de outra forma funcionários sapientes para fins ilegais. Inclui implantes de hipnose ou outras formas de controle hipnótico.
-  - R03-02: Assassinato por Encomenda; Matar alguém em troca de ganho financeiro.
-  - R03-03: Posse de Quantidade Comercial de Entorpecentes; Possuir mais de 200 unidades de substâncias das Listas A ou B.
-  - R03-04: Operação de Empreendimento Criminoso; Operar um empreendimento criminoso, como gangue, máfia, tríade, yakuza ou outra organização criminosa.
-  - R03-05: Corrupção de Autoridade Gerencial; Subornar, chantagear ou corromper de outra forma um integrante do Comando para obter vantagens ilícitas.
-
-  # VIII. Infrações de Liberdade Condicional (Código Legal PA-XX)
-
-  ### §PA abrange violações da liberdade condicional: infrações cometidas por um funcionário que já tenha sido encarcerado, aplicáveis apenas a quem passou por encarceramento. Quem viola a liberdade condicional corre o risco de receber uma pena maior por qualquer crime que cometer.
-
-  - PA-01: Evasão de Vigilância; Evitar intencionalmente a vigilância da Segurança ao desligar as coordenadas.
-  - PA-02: Associação Criminosa; Encontrar-se, conversar ou manter qualquer outro tipo de associação com criminosos conhecidos.
-  - PA-03: Reincidência; Cometer qualquer crime após ter sido encarcerado por um crime anterior.
-  - PA-04: Intoxicação; Estar sob efeito de qualquer substância que altere a mente, proibida ou legal, durante a liberdade condicional.
+  ## Type Non-Standard Violations
+  Non-Standard Violations are typically in regards to infractions by discharged prisoners, parolees, and reoffenders, but can also apply to certain, specifically defined violations, and typically raise the tier of any violations committed instead of going to a specific tier.
+  <Table Columns="2">
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Breach of Custody</Box></ColorBox>
+    <ColorBox Color="#756322"><Box HorizontalAlignment="Left" Margin="4">
+      The act of removing someone or oneself who has been arrested from a secure area with the intent to free them. The punishment typically entails upping the punishment by one tier.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Evasion of Surveillance</Box></ColorBox>
+    <ColorBox Color="#756322"><Box HorizontalAlignment="Left" Margin="4">
+      The act of a discharged or paroled entity intentionally avoiding security surveillance via turning coordinates off. Punishment may include corporal punishment, as well as a forced tracking implant.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Criminal Association</Box></ColorBox>
+    <ColorBox Color="#756322"><Box HorizontalAlignment="Left" Margin="4">
+      The act of a discharged or paroled employee meeting or talking to known criminals, or otherwise associating with them. The typical punishment is elevation of punishment tier by either one or to whatever tier those they associated committed, stopping before execution.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Reoffending</Box></ColorBox>
+    <ColorBox Color="#756322"><Box HorizontalAlignment="Left" Margin="4">
+      The act of commiting any violation after being incarcerated for a previous violation. The typical punishment entails the increase of tier to one higher than the original violation, or to the new violation.
+    </Box></ColorBox>
+    <ColorBox Color="#000000"><Box HorizontalAlignment="Left" Margin="4">Intoxication</Box></ColorBox>
+    <ColorBox Color="#756322"><Box HorizontalAlignment="Left" Margin="4">
+      The act of being under any mind-altering substance, prohibited or legal, while on parole. While not a crime in and of itself, if a discharged prisoner or parolee commit any crimes while intoxicated, the punishment tier is increased by one, stopping before execution.
+    </Box></ColorBox>
+  </Table>
 </Document>

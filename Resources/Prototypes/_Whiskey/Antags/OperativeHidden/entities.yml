@@ -174,7 +174,7 @@
         Slash: -2
         Piercing: -2
 
-- type: factionIcon
+- type: statusIcon
   id: OperativeHiddenPatientFaction
   priority: 11
   showTo:

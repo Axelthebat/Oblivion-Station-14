@@ -7,6 +7,7 @@ using Robust.Shared.Audio;
 namespace Content.Server.WhiteDream.BloodCult.TimedFactory;
 
 [RegisterComponent]
+[ComponentProtoName("WhiteDreamTimedFactory")]
 public sealed partial class TimedFactoryComponent : Component
 {
     [DataField(required: true)]

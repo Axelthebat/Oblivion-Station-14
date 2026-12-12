@@ -14,7 +14,6 @@ using Content.Shared.Popups;
 using Content.Shared.Projectiles;
 using Content.Shared.Throwing;
 using Content.Shared.Weapons.Melee.Events;
-using Content.Trauma.Common.Bulletholes;
 using Robust.Shared.Map;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
@@ -47,7 +46,6 @@ public sealed partial class LegionSystem : EntitySystem
         SubscribeLocalEvent<LegionBossComponent, MobStateChangedEvent>(OnBossKilled);
         SubscribeLocalEvent<LegionSplitComponent, MobStateChangedEvent>(OnSplitKilled);
         SubscribeLocalEvent<LegionSplitComponent, AttackedEvent>(OnSplitAttacked);
-        SubscribeLocalEvent<LegionSplitComponent, GotHitByProjectileEvent>(OnSplitHitByProjectile);
         SubscribeLocalEvent<LegionSplitComponent, DamageChangedEvent>(OnSplitDamageChanged,
             before: [typeof(MobThresholdSystem)]);
         SubscribeLocalEvent<LegionEncounterComponent, EntityTerminatingEvent>(OnEncounterTerminating);
@@ -322,21 +320,6 @@ public sealed partial class LegionSystem : EntitySystem
         }
 
         _spawnOnDeath.TryMarkQualifyingWeapon((root, rootLoot), args.User, args.Used);
-    }
-
-    private void OnSplitHitByProjectile(Entity<LegionSplitComponent> ent, ref GotHitByProjectileEvent args)
-    {
-        if (_mobState.IsDead(ent) ||
-            ent.Comp.RootCarcass is not { } root ||
-            !TryComp<SpawnLootOnDeathComponent>(root, out var rootLoot) ||
-            !TryComp<MegafaunaWeaponLooterProjectileComponent>(args.Projectile, out var qualifying) ||
-            !TryComp<ProjectileComponent>(args.Projectile, out var projectile) ||
-            projectile.Shooter is not { } shooter)
-        {
-            return;
-        }
-
-        _spawnOnDeath.TryMarkQualifyingWeapon((root, rootLoot), shooter, qualifying.SourceWeapon);
     }
 
     private void OnSplitDamageChanged(Entity<LegionSplitComponent> ent, ref DamageChangedEvent args)

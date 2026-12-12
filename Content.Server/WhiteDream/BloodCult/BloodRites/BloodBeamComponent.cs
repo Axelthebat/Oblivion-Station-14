@@ -88,16 +88,16 @@ public sealed partial class BloodBeamProjectileComponent : Component
     public TimeSpan ParalyzeTime = TimeSpan.FromSeconds(2);
 
     [DataField]
-    public string CultTile = "CultFloor";
+    public string CultTile = "WhiteDreamCultFloor";
 
     [DataField]
-    public EntProtoId TileEffect = "CultTileSpawnEffect";
+    public EntProtoId TileEffect = "WhiteDreamCultTileSpawnEffect";
 
     [DataField]
     public EntProtoId CultWall = "WallCult";
 
     [DataField]
-    public EntProtoId CultDoor = "CultDoor";
+    public EntProtoId CultDoor = "WhiteDreamCultDoor";
 
     public readonly HashSet<EntityUid> HitEntities = new();
     public Vector2i? LastTile;

@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-
 namespace Content.Trauma.Common.RadialSelector;
 
 [NetSerializable, Serializable]
@@ -26,10 +25,10 @@ public sealed class RadialSelectorSelectedMessage(string selectedItem) : BoundUs
 }
 
 [DataDefinition, Serializable, NetSerializable]
-public sealed partial class RadialSelectorEntry
+public partial record struct RadialSelectorEntry
 {
     [DataField]
-    public string? Prototype { get; set; }
+    public string? Prototype;
 
     // Whiskey - Blood Cult factories can create ammunition in batches.
     /// <summary>
@@ -37,7 +36,7 @@ public sealed partial class RadialSelectorEntry
     ///     not support batches simply ignore it; factories use it for ammunition bundles.
     /// </summary>
     [DataField]
-    public int Amount { get; set; } = 1;
+    public int Amount = 1;
 
     // <WhiteDream> - Blood Cult
     [DataField]
@@ -45,23 +44,22 @@ public sealed partial class RadialSelectorEntry
 
     [DataField]
     public bool CloseUiOnSelect = true;
-
-    /// <summary>
-    ///     Entity whose sprite is used as the icon.
-    ///     Actions no longer carry a SpriteSpecifier on this engine, so the only way to draw one
-    ///     is to point at the action entity itself. Stuffing its EntityUid into Prototype instead
-    ///     makes the client try to spawn a prototype named after a number, which throws and takes
-    ///     the whole BUI down with it.
-    /// </summary>
-    [DataField]
-    public NetEntity? IconEntity { get; set; }
     // </WhiteDream>
 
     [DataField]
-    public SpriteSpecifier? Icon { get; set; }
+    public SpriteSpecifier? Icon;
 
+    // <WhiteDream> - Blood Cult: entity whose sprite is used as the icon.
+    // Actions no longer carry a SpriteSpecifier on this engine, so the only way to draw one
+    // is to point at the action entity itself. Stuffing its EntityUid into Prototype instead
+    // makes the client try to spawn a prototype named after a number, which throws and takes
+    // the whole BUI down with it. Upstream exposes the same field as ViewVariables-only;
+    // keep a single member carrying both attributes.
+    [DataField, ViewVariables]
+    public NetEntity? IconEntity;
+    // </WhiteDream>
     [DataField]
-    public RadialSelectorCategory? Category { get; set; }
+    public RadialSelectorCategory? Category;
 }
 
 [DataDefinition, Serializable, NetSerializable]

@@ -27,7 +27,7 @@ public sealed partial class CultRuneApocalypseSystem : EntitySystem
     [Dependency] private CultRuneBaseSystem _runeBase = default!;
     [Dependency] private DoAfterSystem _doAfter = default!;
     [Dependency] private EmpSystem _emp = default!;
-    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private ServerGameTicker _gameTicker = default!;
     [Dependency] private TransformSystem _transform = default!;
 
     public override void Initialize()

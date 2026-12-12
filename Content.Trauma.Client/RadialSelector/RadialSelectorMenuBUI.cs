@@ -76,11 +76,9 @@ public sealed partial class RadialSelectorMenuBUI : BoundUserInterface
                 models.Add(new RadialMenuActionOption<string>(OnPressed, proto)
                 {
                     ToolTip = entry.Name ?? GetName(proto), // WhiteDream - Blood Cult
-                    // <WhiteDream> - Blood Cult
                     IconSpecifier = RadialMenuIconSpecifier.With(entry.Icon)
-                                    ?? RadialMenuIconSpecifier.With(EntMan.GetEntity(entry.IconEntity))
-                                    ?? GetIcon(proto)
-                    // </WhiteDream>
+                        ?? GetIcon(entry.IconEntity)
+                        ?? GetIcon(proto)
                 });
             }
         }
@@ -124,4 +122,9 @@ public sealed partial class RadialSelectorMenuBUI : BoundUserInterface
         return null;
         // </WhiteDream>
     }
+
+    private RadialMenuIconSpecifier? GetIcon(NetEntity? ent)
+        => EntMan.GetEntity(ent) is { } icon
+            ? RadialMenuIconSpecifier.With(icon)
+            : null;
 }

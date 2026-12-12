@@ -34,7 +34,6 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
         SubscribeLocalEvent<ContainmentFieldGeneratorComponent, ExaminedEvent>(OnExamine);
         SubscribeLocalEvent<ContainmentFieldGeneratorComponent, ActivateInWorldEvent>(OnActivate);
         SubscribeLocalEvent<ContainmentFieldGeneratorComponent, AnchorStateChangedEvent>(OnAnchorChanged);
-        SubscribeLocalEvent<ContainmentFieldGeneratorComponent, EntParentChangedMessage>(OnParentChanged);
         SubscribeLocalEvent<ContainmentFieldGeneratorComponent, UnanchorAttemptEvent>(OnUnanchorAttempt);
         SubscribeLocalEvent<ContainmentFieldGeneratorComponent, ComponentRemove>(OnComponentRemoved);
         SubscribeLocalEvent<ContainmentFieldGeneratorComponent, EventHorizonAttemptConsumeEntityEvent>(PreventBreach);
@@ -116,14 +115,6 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
         if (!args.Anchored)
             RemoveConnections(generator);
         else
-            GridCheck(generator);
-    }
-
-    private void OnParentChanged(Entity<ContainmentFieldGeneratorComponent> generator, ref EntParentChangedMessage args)
-    {
-        // Current engine pin: grid transfers raise EntParentChangedMessage
-        // but not AnchorStateChangedEvent.
-        if (args.Transform.Anchored)
             GridCheck(generator);
     }
 

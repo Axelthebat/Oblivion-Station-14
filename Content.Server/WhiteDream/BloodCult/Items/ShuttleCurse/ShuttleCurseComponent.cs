@@ -6,6 +6,7 @@ using Robust.Shared.Audio;
 namespace Content.Server.WhiteDream.BloodCult.Items.ShuttleCurse;
 
 [RegisterComponent]
+[ComponentProtoName("WhiteDreamShuttleCurse")]
 public sealed partial class ShuttleCurseComponent : Component
 {
     [DataField]

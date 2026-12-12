@@ -22,7 +22,7 @@ public sealed class StunBatonTests : InteractionTest
     private static readonly EntProtoId HumanProtoId = "MobHuman";
 
     // If you are rebalancing stun batons you will have to change this number.
-    private const int NumberOfHitsToStun = 2; // Trauma - was 3, 60 damage per left click
+    private const int NumberOfHitsToStun = 2; // Trauma - was 5, 60 damage per left click
 
     [SidedDependency(Side.Server)] private readonly SharedBatterySystem _battery = default!;
     [SidedDependency(Side.Server)] private readonly DamageableSystem _damageable = default!;
@@ -167,12 +167,13 @@ public sealed class StunBatonTests : InteractionTest
         var baton = await PlaceInHands(StunBatonProtoId, enableToggleable: true);
         var sBaton = ToServer(baton);
         var batteryComp = Comp<BatteryComponent>(baton);
-        var batonIntialCharge = _battery.GetCharge(sBaton);
+        var batonIntialCharge = _battery.GetCharge(sBaton).Charge;
 
         using (Assert.EnterMultipleScope())
         {
             Assert.That(batonIntialCharge, Is.GreaterThan(0), "Stun baton had no charge.");
-            Assert.That(batonIntialCharge, Is.EqualTo(batteryComp.MaxCharge), "Stun baton was not fully charged when spawned.");
+            // Trauma - batons passively drain while toggled, allow small tolerance
+            Assert.That(batonIntialCharge, Is.EqualTo(batteryComp.MaxCharge).Within(1f), "Stun baton was not fully charged when spawned.");
         }
 
         // Missing melee attack.
@@ -180,7 +181,8 @@ public sealed class StunBatonTests : InteractionTest
         await RunSeconds(2); // Weapon cooldown.
         await AttemptLightAttackMiss();
 
-        var batonNewCharge = _battery.GetCharge(sBaton);
-        Assert.That(batonNewCharge, Is.EqualTo(batonIntialCharge), "Stun baton lost charge when missing an attack.");
+        var batonNewCharge = _battery.GetCharge(sBaton).Charge;
+        // Trauma - batons passively drain 5W while toggled; a real hit would cost 40
+        Assert.That(batonNewCharge, Is.EqualTo(batonIntialCharge).Within(15f), "Stun baton lost charge when missing an attack.");
     }
 }

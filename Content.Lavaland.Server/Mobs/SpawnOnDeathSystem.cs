@@ -2,6 +2,7 @@
 
 using Content.Lavaland.Shared.Megafauna.Harvesting;
 using Content.Lavaland.Common.Weapons.Ranged;
+using Content.Lavaland.Server.Megafauna.Classic;
 using Content.Lavaland.Server.Weapons;
 using Content.Shared.Damage.Systems;
 using Content.Shared.EntityTable;
@@ -65,7 +66,6 @@ public sealed partial class SpawnOnDeathSystem : EntitySystem
         ref ProjectileHitEvent args)
     {
         if (args.Shooter is not { } shooter ||
-            !TryComp<SpawnLootOnDeathComponent>(args.Target, out var loot) ||
             _mobState.IsDead(args.Target))
         {
             return;
@@ -73,7 +73,19 @@ public sealed partial class SpawnOnDeathSystem : EntitySystem
 
         // The marker is only attached by a MegafaunaWeaponLooter weapon. Checking the
         // source again also respects any boss-specific whitelist configuration.
-        TryMarkQualifyingWeapon((args.Target, loot), shooter, ent.Comp.SourceWeapon);
+        if (TryComp<SpawnLootOnDeathComponent>(args.Target, out var loot))
+            TryMarkQualifyingWeapon((args.Target, loot), shooter, ent.Comp.SourceWeapon);
+
+        // Legion splits relay qualifying hits to the root carcass reward owner.
+        // (Was LegionSystem.OnSplitHitByProjectile on the removed
+        // GotHitByProjectileEvent; directed ProjectileHitEvent allows only
+        // this one subscription, so the relay lives here.)
+        if (TryComp<LegionSplitComponent>(args.Target, out var split) &&
+            split.RootCarcass is { } root &&
+            TryComp<SpawnLootOnDeathComponent>(root, out var rootLoot))
+        {
+            TryMarkQualifyingWeapon((root, rootLoot), shooter, ent.Comp.SourceWeapon);
+        }
     }
 
     /// <summary>

@@ -1,5 +1,5 @@
 ﻿- type: entity
-  id: CultDoor
+  id: WhiteDreamCultDoor
   parent: BaseMaterialDoor
   name: runed door
   description: It opens, it closes, and maybe crushes you. This one has a strange glowing rune on it.
@@ -44,11 +44,11 @@
     resistance: 2
   - type: RCDDeconstructable
     deconstructable: false
-  - type: RunedDoor
-  - type: Repulse
+  - type: WhiteDreamRunedDoor
+  - type: WhiteDreamRepulse
   - type: RepulseOnTouch
   - type: PlacementReplacement
     key: walls
   - type: Construction
-    graph: CultDoor
+    graph: WhiteDreamCultDoor
     node: door

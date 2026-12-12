@@ -20,7 +20,7 @@ public sealed partial class ConstructActionsSystem : EntitySystem
     [Dependency] private TransformSystem _transform = default!;
     [Dependency] private IGameTiming _timing = default!;
 
-    private const string CultTileSpawnEffect = "CultTileSpawnEffect";
+    private const string CultTileSpawnEffect = "WhiteDreamCultTileSpawnEffect";
 
     public override void Initialize()
     {

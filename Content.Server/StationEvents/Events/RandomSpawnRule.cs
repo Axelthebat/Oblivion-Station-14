@@ -7,21 +7,25 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.StationEvents.Events;
 
+/// <summary>
+/// Handler for events that spawn a given entity at a random tile on the affected station.
+/// </summary>
+/// <seealso cref="RandomSpawnRuleComponent"/>
 public sealed partial class RandomSpawnRule : StationEventSystem<RandomSpawnRuleComponent>
 {
     [Dependency] private NavMapSystem _navMap = default!;
     [Dependency] private RadioSystem _radio = default!;
 
-    protected override void Started(EntityUid uid, RandomSpawnRuleComponent comp, GameRuleComponent gameRule, GameRuleStartedEvent args)
+    protected override void Started(Entity<RandomSpawnRuleComponent, GameRuleComponent> ent, ref GameRuleStartedEvent args)
     {
-        base.Started(uid, comp, gameRule, args);
+        base.Started(ent, ref args);
 
-        if (TryFindRandomTile(out _, out _, out _, out var coords))
+        if (Station.TryFindRandomTile(out _, out _, out _, out var coords))
         {
-            Sawmill.Info($"Spawning {comp.Prototype} at {coords}");
-            var spawned = Spawn(comp.Prototype, coords);
+            Sawmill.Info($"Spawning {ent.Comp1.Prototype} at {coords}");
+            var spawned = Spawn(ent.Comp1.Prototype, coords);
 
-            if (comp.RadioMessage is not { } radioMessage)
+            if (ent.Comp1.RadioMessage is not { } radioMessage)
                 return;
 
             var location = FormattedMessage.RemoveMarkupOrThrow(_navMap.GetNearestBeaconString(spawned));

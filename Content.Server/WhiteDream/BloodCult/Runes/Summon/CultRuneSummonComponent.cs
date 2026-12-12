@@ -6,6 +6,7 @@ using Robust.Shared.Audio;
 namespace Content.Server.WhiteDream.BloodCult.Runes.Summon;
 
 [RegisterComponent]
+[ComponentProtoName("WhiteDreamCultRuneSummon")]
 public sealed partial class CultRuneSummonComponent : Component
 {
     [DataField]

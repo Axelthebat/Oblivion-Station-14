@@ -9,6 +9,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.WhiteDream.BloodCult.Runes.Revive;
 
 [RegisterComponent]
+[ComponentProtoName("WhiteDreamCultRuneRevive")]
 public sealed partial class CultRuneReviveComponent : Component
 {
     [DataField]

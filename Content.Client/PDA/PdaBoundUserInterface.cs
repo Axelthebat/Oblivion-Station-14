@@ -9,7 +9,7 @@ using Robust.Client.UserInterface;
 namespace Content.Client.PDA
 {
     [UsedImplicitly]
-    public sealed class PdaBoundUserInterface : CartridgeLoaderBoundUserInterface
+    public sealed partial class PdaBoundUserInterface : CartridgeLoaderBoundUserInterface // Trauma - made partial
     {
         private const string MedTekProgramName = "med-tek-program-name"; // ADT-Tweak
 
@@ -130,6 +130,8 @@ namespace Content.Client.PDA
             {
                 SendMessage(new PdaLockUplinkMessage());
             };
+
+            SetupBui(); // Trauma
 
             _menu.OnProgramItemPressed += OnProgramItemPressed;
             _menu.OnInstallButtonPressed += InstallCartridge;

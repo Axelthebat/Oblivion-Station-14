@@ -4,7 +4,8 @@ using Content.Lavaland.Common.Chasm;
 using Content.Shared.Chasm;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory;
-using Content.Shared.Timing;
+using Content.Shared.Timing.Components;
+using Content.Shared.Timing.Systems;
 using Content.Shared.Random.Helpers;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
@@ -58,7 +59,7 @@ public sealed partial class PreventChasmFallingSystem : EntitySystem
             _transform.AttachToGridOrMap(args.Entity, Transform(args.Entity));
             _audio.PlayLocal(comp.TeleportSound, args.Entity, null);
             if (args.Entity != uid && comp.DeleteOnUse)
-                PredictedQueueDel(uid);
+                QueueDel(uid);
             else if (useDelay != null)
                 _delay.TryResetDelay((uid, useDelay));
 

@@ -1,5 +1,3 @@
-blood-cult-spells-too-many = Too many spells already selected.
-blood-cult-no-spells = You have no spells selected.
 
 # Spoken invocations for blood magic
 cult-spell-chant-stun = Fuu ma'jin!

@@ -83,11 +83,11 @@
       speech: "Ver'kaas ni'ka torr!"
       whitelist:
         components:
-        - BloodCultist
+        - WhiteDreamBloodCultist
         - Construct
         - Pylon
         - TimedFactory
         - RunedDoor
-        - BloodCultBarrier
+        - WhiteDreamBloodCultBarrier
   - type: SpeakOnAction
     sentence: cult-spell-chant-eldritch-pulse

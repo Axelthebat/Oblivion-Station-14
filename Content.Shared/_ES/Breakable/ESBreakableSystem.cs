@@ -70,7 +70,7 @@ public sealed partial class ESBreakableSystem : EntitySystem
     private void OnBeforePacketSent(Entity<ESBreakableDeviceNetworkComponent> ent, ref BeforePacketSentEvent args)
     {
         if (IsBroken(ent.Owner))
-            args.Cancel();
+            args.Cancelled = true;
     }
 
     /// <summary>

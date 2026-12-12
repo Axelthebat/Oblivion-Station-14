@@ -8,6 +8,8 @@ using Content.Shared._ES.Masks.Components;
 using Content.Shared.Mind;
 using Robust.Shared.Map;
 using Robust.Shared.Random;
+using Content.Shared.GameTicking;
+using Content.Shared.Spawners.Components;
 
 namespace Content.Server._ES.Masks.Traitor;
 

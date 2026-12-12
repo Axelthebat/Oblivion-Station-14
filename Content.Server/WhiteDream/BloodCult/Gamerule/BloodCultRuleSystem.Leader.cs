@@ -120,7 +120,7 @@ public sealed partial class BloodCultRuleSystem
     private void CheckLeaderAlive(EntityUid dead)
     {
         var query = QueryActiveRules();
-        while (query.MoveNext(out _, out var rule, out _))
+        while (query.MoveNext(out _, out var rule, out _, out _))
         {
             if (rule.CultLeader == dead)
                 LoseLeader(rule, dead);

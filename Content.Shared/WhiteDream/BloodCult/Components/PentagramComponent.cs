@@ -7,6 +7,7 @@ using Robust.Shared.Utility;
 namespace Content.Shared.WhiteDream.BloodCult.Components;
 
 [NetworkedComponent, RegisterComponent]
+[ComponentProtoName("WhiteDreamPentagram")]
 public sealed partial class PentagramComponent : Component
 {
     public ResPath RsiPath = new("/Textures/WhiteDream/BloodCult/Effects/pentagram.rsi");

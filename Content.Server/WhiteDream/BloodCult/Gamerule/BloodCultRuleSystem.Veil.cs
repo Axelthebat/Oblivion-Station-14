@@ -37,7 +37,7 @@ public sealed partial class BloodCultRuleSystem
     public bool TryGetActiveRule(out BloodCultRuleComponent rule)
     {
         var query = QueryActiveRules();
-        while (query.MoveNext(out _, out var comp, out _))
+        while (query.MoveNext(out _, out var comp, out _, out _))
         {
             rule = comp;
             return true;

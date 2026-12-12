@@ -29,7 +29,6 @@
     tags:
     - ClothMade
     - WhitelistChameleon
-    - DroneUsable # Goobstation
   # Ganimed-Port-Start: стайны (funky-station/forky-station#107)
   - type: Appearance
   - type: Stainable
