@@ -52,18 +52,19 @@ public sealed class WhiskeyChangelogTest : GameTest
     /// arquivo. Se os dois não baterem, não dá erro nenhum: o jogador lê o id
     /// cru no topo da janela, e só quem abrir percebe.
     /// </remarks>
-    [Test]
-    public async Task AAbaTemNomeTraduzido()
+    [TestCase("Whiskeylog")]
+    [TestCase("Oblivionlog")]
+    public async Task AAbaTemNomeTraduzido(string nome)
     {
         await Client.WaitAssertion(() =>
         {
-            const string chave = "changelog-tab-title-Whiskeylog";
+            var chave = $"changelog-tab-title-{nome}";
 
             Assert.That(_loc.TryGetString(chave, out var texto), Is.True,
                 $"a chave {chave} não existe, e o jogador veria o id cru na aba");
             Assert.That(texto, Is.Not.Empty);
 
-            TestContext.Out.WriteLine($"aba da Whiskey: {texto}");
+            TestContext.Out.WriteLine($"{nome}: {texto}");
         });
     }
 
@@ -83,19 +84,19 @@ public sealed class WhiskeyChangelogTest : GameTest
         });
     }
 
-    /// <summary>
-    /// O changelog principal é o da Whiskey.
-    /// </summary>
-    /// <remarks>
-    /// É deste arquivo que sai o aviso de novidade no botão, e não de qual aba
-    /// abre. Com o do Trauma, o aviso acendia por mudança que a Whiskey não fez.
-    /// </remarks>
     [Test]
-    public async Task OChangelogPrincipalEODaWhiskey()
+    public async Task OChangelogPrincipalEODoOblivion()
     {
-        await Client.WaitAssertion(() =>
+        var manager = Client.ResolveDependency<ChangelogManager>();
+        var logs = await manager.LoadChangelog();
+        var principal = logs.Single(log => log.Name == ChangelogManager.MainChangelogName);
+        var whiskey = logs.Single(log => log.Name == "Whiskeylog");
+
+        Assert.Multiple(() =>
         {
-            Assert.That(ChangelogManager.MainChangelogName, Is.EqualTo("Whiskeylog"));
+            Assert.That(principal.Name, Is.EqualTo("Oblivionlog"));
+            Assert.That(principal.Order, Is.LessThan(whiskey.Order));
+            Assert.That(principal.Entries.Min(entry => entry.Id), Is.GreaterThan(whiskey.Entries.Max(entry => entry.Id)));
         });
     }
 
@@ -124,21 +125,8 @@ public sealed class WhiskeyChangelogTest : GameTest
         });
     }
 
-    /// <summary>
-    /// O gerador automático escreve no changelog da Whiskey.
-    /// </summary>
-    /// <remarks>
-    /// Este é o teste que impede a aba de esvaziar sozinha. O changelog é
-    /// gerado pelo Tools/changelog a partir do :cl: das PRs, e enquanto ele
-    /// apontasse para o arquivo do Trauma, toda mudança nossa continuaria
-    /// caindo na aba do fork pai. Era essa a causa de não existir aba da
-    /// Whiskey, e não a falta do arquivo.
-    ///
-    /// O próprio gerador traz o aviso "IF YOU ARE A FORK, CHANGE THESE" no
-    /// upstream, e a Whiskey nunca o tinha atendido.
-    /// </remarks>
     [Test]
-    public async Task OGeradorEscreveNoChangelogDaWhiskey()
+    public async Task OGeradorEscreveNoChangelogDoOblivion()
     {
         await Client.WaitAssertion(() =>
         {
@@ -161,9 +149,9 @@ public sealed class WhiskeyChangelogTest : GameTest
 
             var js = System.IO.File.ReadAllText(caminho);
 
-            Assert.That(js, Does.Contain("const MainCategoryPath = \"WhiskeyChangelog.yml\""),
+            Assert.That(js, Does.Contain("const MainCategoryPath = \"OblivionChangelog.yml\""),
                 "o gerador está escrevendo no changelog de outro fork, então as "
-                + "entradas da Whiskey vão parar na aba errada");
+                + "entradas do Oblivion vão parar na aba errada");
         });
     }
 

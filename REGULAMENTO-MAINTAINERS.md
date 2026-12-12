@@ -14,7 +14,7 @@ Permissão de escrita não significa liberdade irrestrita. O acesso ao repositó
 
 O objetivo da manutenção é proteger o projeto contra código ruim, regressões, exploits, problemas de desempenho, conteúdo mal balanceado, dívida técnica e alterações que prejudiquem a experiência dos jogadores.
 
-Decisões devem priorizar a estabilidade do servidor, qualidade do código, qualidade do conteúdo, coerência com a proposta da Whiskey, experiência dos jogadores e facilidade de manutenção.
+Decisões devem priorizar a estabilidade do servidor, qualidade do código, qualidade do conteúdo, coerência com a proposta do Oblivion, experiência dos jogadores e facilidade de manutenção.
 
 ## 2. Perfil e competência do Maintainer
 
@@ -46,7 +46,7 @@ Nenhum PR deve ser aprovado apenas porque compila.
 
 A revisão deve considerar correção, regressões, balanceamento, desempenho, segurança, exploits, arquitetura, manutenção futura e experiência do jogador.
 
-Todo PR está sujeito à revisão do Lead Maintainer.
+Todo PR requer aprovação independente, resolução das conversas de revisão e aprovação dos checks aplicáveis no SHA final. Se o CI falhar, identifique a causa e valide a correção antes do merge.
 
 PRs de alto impacto podem exigir aprovação explícita do Lead Maintainer antes do merge. Isso inclui, por exemplo, sistemas centrais, combate, economia, ciência, antagonistas, administração, networking, prediction, infraestrutura ou grandes mudanças de gameplay.
 
@@ -74,9 +74,9 @@ Quando uma entrega tem um sistema novo e o conteúdo que usa esse sistema, os do
 
 Isso existe por três motivos práticos. Sistema e conteúdo falham de formas diferentes, e separados podem ser revertidos separadamente: se o conteúdo estiver mal balanceado, ele volta atrás sem levar o sistema junto. Sistema costuma ser porte ou código novo, e conteúdo costuma ser YAML e tradução, que pedem olhos e critérios diferentes na revisão. E PR de mil linhas não é revisada de verdade, é aprovada no olho.
 
-A mesma divisão vale quando o sistema vem portado de outro fork: o porte fica numa PR, com a checagem de licença e as diferenças de engine, e o que a Whiskey escreve em cima fica em outra.
+A mesma divisão vale quando o sistema vem portado de outro fork: o porte fica numa PR, com a checagem de licença e as diferenças de engine, e a integração de conteúdo do Oblivion fica em outra.
 
-Merge direto é exceção e deve ser reservado para situações justificadas, especialmente emergências.
+Use PR também nas emergências. Registre o motivo, responsável, forma de reverter e a validação executada. Complete a revisão após estabilizar o serviço.
 
 ## 7. Emergências
 
@@ -88,13 +88,13 @@ Após uma correção emergencial, a alteração deve ser documentada e revisada 
 
 ## 8. Código próprio e upstream
 
-Todo código novo deve ser colocado nos módulos próprios da Whiskey conforme a estrutura do projeto.
+Todo código novo deve ser colocado nos módulos próprios do Oblivion conforme a estrutura do projeto.
 
 Quando for necessário alterar arquivos upstream, a alteração deve ser identificada de forma clara para facilitar futuras sincronizações.
 
-Alterações de uma linha em arquivos upstream devem utilizar comentários no padrão // Trauma - explicação ou # Trauma - explicação em YML.
+Registre no PR o caminho alterado, a decisão e os casos que precisam sobreviver ao próximo sync.
 
-Alterações maiores devem utilizar marcações como // <Trauma> e // </Trauma>. Quando for removida uma seção inteira, pode-se usar o formato de comentário indicado pelo projeto.
+Preserve os marcadores de origem existentes. Documente alterações maiores e remoções de seções no PR e, quando necessário, na nota de sincronização.
 
 Quando novas entradas são adicionadas a listas onde a ordem não é importante, elas devem ser agrupadas no topo quando isso reduzir conflitos com upstream.
 
@@ -104,19 +104,19 @@ Conteúdo de outro fork não deve ser copiado cegamente.
 
 O Maintainer deve verificar diferenças de arquitetura, componentes, eventos, sistemas, prototypes, convenções e balanceamento antes de aceitar um port.
 
-Deve ser analisado se a funcionalidade realmente pertence à Whiskey e se existe alguma dependência que o projeto não possui.
+Deve ser analisado se a funcionalidade realmente pertence ao Oblivion e se existe alguma dependência que o projeto não possui.
 
 Também devem ser verificadas licença, atribuição e origem de sprites, sons, código e demais recursos.
 
-Portar uma funcionalidade existente em outro projeto não é prova de que ela esteja correta ou adequada para a Whiskey.
+Portar uma funcionalidade existente em outro projeto não é prova de que ela esteja correta ou adequada para o Oblivion.
 
 ## 10. C# e organização de código
 
 Todo novo código C# deve utilizar os módulos próprios previstos pelo projeto.
 
-Quando possível, eventos devem ser mantidos nos módulos apropriados para preservar desacoplamento entre upstream e lógica da Whiskey.
+Quando possível, eventos devem ser mantidos nos módulos apropriados para preservar desacoplamento entre upstream e lógica do Oblivion.
 
-Quando for necessário adicionar métodos, campos ou funcionalidades em arquivos upstream, deve-se preferir a estrutura de partials e marcações recomendadas pelo projeto.
+Quando for necessário adicionar métodos, campos ou funcionalidades em arquivos upstream, deve-se preferir partials e registrar a adaptação no PR.
 
 Não se deve adicionar novos event handlers diretamente a sistemas upstream quando a lógica puder ser colocada em um sistema próprio.
 
@@ -128,7 +128,7 @@ Recursos próprios devem permanecer nas subpastas específicas previstas pela es
 
 Prototypes próprios devem permanecer em suas áreas correspondentes e não devem poluir arquivos upstream sem necessidade.
 
-Alterações devem manter separação clara entre conteúdo da Whiskey e conteúdo herdado de outras fontes.
+Alterações devem manter separação clara entre conteúdo do Oblivion e conteúdo herdado de outras fontes.
 
 ## 12. Localization
 
@@ -166,7 +166,7 @@ Alterações de networking devem ser analisadas quanto a sincronização, tráfe
 
 Interações devem ser predicted salvo existir uma razão forte para não serem.
 
-Código deve ficar em shared quando não houver uma dependência rígida de servidor ou cliente.
+`Shared` contém contratos de rede, dados e predição compartilhada. `Client` apresenta estado e envia intenções. `Server` valida intenções e controla permissões, persistência, inventário e outras mutações autoritativas.
 
 Alterações que funcionem apenas por causa de comportamento local devem receber atenção especial durante a revisão.
 
@@ -176,7 +176,7 @@ Problemas de prediction não devem ser aceitos apenas porque desaparecem em test
 
 Quando for necessário adicionar elementos a uma UI upstream, deve-se preferir injeção e extensão desacoplada sempre que possível.
 
-A lógica específica da Whiskey não deve ser acoplada ao upstream sem necessidade.
+A lógica específica do Oblivion não deve ser acoplada ao upstream sem necessidade.
 
 Alterações de interface devem considerar cliente, manutenção e compatibilidade com futuras atualizações upstream.
 
@@ -262,7 +262,7 @@ Alterações perceptíveis para jogadores devem possuir changelog.
 
 Refactors e alterações extremamente internas podem ser isentos quando não houver impacto perceptível.
 
-PRs de mapping devem utilizar o changelog específico quando a alteração não for uma mudança ampla do pool de mapas.
+Use o changelog exclusivo do Oblivion para mudanças perceptíveis do projeto. Preserve as entradas e os créditos dos changelogs herdados.
 
 Alterações visuais e de gameplay devem apresentar mídia quando necessária para demonstrar o resultado.
 
@@ -310,7 +310,11 @@ Antes de aprovar uma alteração, o Maintainer deve conseguir explicar o que ela
 
 Se não houver conhecimento suficiente para responder isso, deve-se pedir revisão adicional.
 
-Quando houver conflito entre preferência pessoal e necessidade técnica do projeto, a decisão deve ser baseada em evidências, convenções, balanceamento, manutenção e direção definida para a Whiskey.
+Quando houver conflito entre preferência pessoal e necessidade técnica do projeto, a decisão deve ser baseada em evidências, convenções, balanceamento, manutenção e direção definida para o Oblivion.
+
+## Operação
+
+Consulte a [rotina de manutenção](Docs/Maintenance/DEVELOPMENT.md) para responsáveis, cadência de sync e publicação. Dívidas que afetem CI, segurança ou compatibilidade devem ter evidência, responsável e data de revisão.
 
 ## Regra de ouro
 
@@ -323,7 +327,7 @@ Quando houver conflito entre preferência pessoal e necessidade técnica do proj
 As regras acima foram elaboradas a partir da estrutura e das práticas observadas no repositório, sem inserir citações no corpo do regulamento.
 
 - [`CONTRIBUTING.md`](CONTRIBUTING.md), herdado do Trauma. Regras de PR, C#, Resources, localization, update logic, networking, sons, UI, prediction, tags, YML, comentários em upstream e changelogs.
-- [`CONTRIBUTING.pt-BR.md`](CONTRIBUTING.pt-BR.md), as diretrizes da Whiskey.
+- [`CONTRIBUTING.pt-BR.md`](CONTRIBUTING.pt-BR.md), as diretrizes do Oblivion.
 - [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md), com descrição da alteração, balanceamento, plano de testes, mídia, requisitos e changelog.
 - `.github/CODEOWNERS`, que define os Maintainers como responsáveis pelo repositório e os Maptainers pelos caminhos de mapas.
 - Pull requests do próprio repositório, usados para observar prática real de ports, testes, balanceamento, licenciamento, changelogs e separação de mudanças.

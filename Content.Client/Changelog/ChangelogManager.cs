@@ -29,7 +29,7 @@ namespace Content.Client.Changelog
         // Os ids do WhiskeyChangelog continuam de onde o do Trauma parou por
         // causa disto: se recomeçassem do 1, o LastReadId de quem já jogou seria
         // maior que o MaxId e o aviso nunca mais apareceria.
-        public const string MainChangelogName = "Whiskeylog";
+        public const string MainChangelogName = "Oblivionlog";
         // </Whiskey>
 
         private ISawmill _sawmill = default!;
@@ -80,18 +80,13 @@ namespace Content.Client.Changelog
                 return;
             }
 
-            var changelog = changelogs[0];
             if (mainChangelogs.Length > 1)
             {
                 _sawmill.Error($"More than one file found in Resource/Changelog with name {MainChangelogName}");
             }
 
-            if (changelog.Entries.Count == 0)
-            {
-                return;
-            }
-
-            MaxId = changelog.Entries.Max(c => c.Id);
+            var entries = mainChangelogs[0].Entries;
+            MaxId = entries.Count == 0 ? 0 : entries.Max(entry => entry.Id);
 
             CheckLastSeenEntry();
         }
@@ -99,10 +94,10 @@ namespace Content.Client.Changelog
         private void CheckLastSeenEntry()
         {
             var path = new ResPath($"/changelog_last_seen_{_configManager.GetCVar(CCVars.ServerId)}");
-            if (_resource.UserData.TryReadAllText(path, out var lastReadIdText))
-            {
-                LastReadId = int.Parse(lastReadIdText);
-            }
+            LastReadId = _resource.UserData.TryReadAllText(path, out var lastReadIdText) &&
+                         int.TryParse(lastReadIdText, out var lastReadId)
+                ? System.Math.Max(0, lastReadId)
+                : 0;
 
             NewChangelogEntries = LastReadId < MaxId;
 

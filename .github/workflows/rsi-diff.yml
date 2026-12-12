@@ -1,74 +1,45 @@
-name: Diff RSIs
+name: Diferenças de RSI
 
 on:
-  pull_request_target:
-    types: [ opened, reopened, synchronize, ready_for_review ]
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
     paths:
-      - '**.rsi/**.png'
+    - '**.rsi/**.png'
+
+permissions:
+  contents: read
+  pull-requests: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  group: rsi-diff-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
   diff:
-    name: Diff
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Get changed files
-        id: files
-        uses: Ana06/get-changed-files@v2.3.0
-        with:
-          format: 'space-delimited'
-          filter: |
-            **.rsi
-            **.png
-
-      - name: Diff changed RSIs
-        id: diff
-        uses: space-wizards/RSIDiffBot@v1.1
-        with:
-          modified: ${{ steps.files.outputs.modified }}
-          removed: ${{ steps.files.outputs.removed }}
-          added: ${{ steps.files.outputs.added }}
-          basename: ${{ github.event.pull_request.base.repo.full_name }}
-          basesha: ${{ github.event.pull_request.base.sha }}
-          headname: ${{ github.event.pull_request.head.repo.full_name }}
-          headsha: ${{ github.event.pull_request.head.sha }}
-
-      - name: Potentially find comment
-        uses: peter-evans/find-comment@v1
-        id: fc
-        with:
-          issue-number: ${{ github.event.number }}
-          comment-author: 'github-actions[bot]'
-          body-includes: RSI Diff Bot
-
-      - name: Create comment if it doesn't exist
-        if: steps.fc.outputs.comment-id == ''
-        uses: peter-evans/create-or-update-comment@v1
-        with:
-          issue-number: ${{ github.event.number }}
-          body: |
-            ${{ steps.diff.outputs.summary-details }}
-
-      - name: Update comment if it exists
-        if: steps.fc.outputs.comment-id != ''
-        uses: peter-evans/create-or-update-comment@v1
-        with:
-          comment-id: ${{ steps.fc.outputs.comment-id }}
-          edit-mode: replace
-          body: |
-            ${{ steps.diff.outputs.summary-details }}
-
-      - name: Update comment to read that it has been edited
-        if: steps.fc.outputs.comment-id != ''
-        uses: peter-evans/create-or-update-comment@v1
-        with:
-          comment-id: ${{ steps.fc.outputs.comment-id }}
-          edit-mode: append
-          body: |
-            Edit: diff updated after ${{ github.event.pull_request.head.sha }}
+    - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+    - name: Get changed files
+      id: files
+      uses: Ana06/get-changed-files@25f79e676e7ea1868813e21465014798211fad8c
+      with:
+        filter: |
+          **.rsi
+          **.png
+    - name: Diff changed RSIs
+      id: diff
+      uses: space-wizards/RSIDiffBot@7af46936f101bcf98c619081f453e35991947848
+      with:
+        modified: ${{ steps.files.outputs.modified }}
+        removed: ${{ steps.files.outputs.removed }}
+        added: ${{ steps.files.outputs.added }}
+        basename: ${{ github.event.pull_request.base.repo.full_name }}
+        basesha: ${{ github.event.pull_request.base.sha }}
+        headname: ${{ github.event.pull_request.head.repo.full_name }}
+        headsha: ${{ github.event.pull_request.head.sha }}
+    - name: Registrar diferenças
+      env:
+        SUMMARY: ${{ steps.diff.outputs.summary-details }}
+      run: printf '%s\n' "$SUMMARY" >> "$GITHUB_STEP_SUMMARY"

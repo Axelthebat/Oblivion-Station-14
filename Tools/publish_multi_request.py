@@ -6,79 +6,80 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-import requests
 import os
-import subprocess
-from typing import Iterable
+import re
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
-PUBLISH_TOKEN = os.environ["PUBLISH_TOKEN"]
-VERSION = os.environ["GITHUB_SHA"]
+import requests
 
-RELEASE_DIR = "release"
-
-#
-# CONFIGURATION PARAMETERS
-# Forks should change these to publish to their own infrastructure.
-#
-ROBUST_CDN_URL = "https://cdn.goobstation.com/"
-FORK_ID = "Trauma"
-
-def main():
-    session = requests.Session()
-    session.headers = {
-        "Authorization": f"Bearer {PUBLISH_TOKEN}",
-    }
-
-    print(f"Starting publish on Robust.Cdn for version {VERSION}")
-
-    data = {
-        "version": VERSION,
-        "engineVersion": get_engine_version(),
-    }
-    headers = {
-        "Content-Type": "application/json"
-    }
-    resp = session.post(f"{ROBUST_CDN_URL}fork/{FORK_ID}/publish/start", json=data, headers=headers)
-    resp.raise_for_status()
-    print("Publish successfully started, adding files...")
-
-    for file in get_files_to_publish():
-        print(f"Publishing {file}")
-        with open(file, "rb") as f:
-            headers = {
-                "Content-Type": "application/octet-stream",
-                "Robust-Cdn-Publish-File": os.path.basename(file),
-                "Robust-Cdn-Publish-Version": VERSION
-            }
-            resp = session.post(f"{ROBUST_CDN_URL}fork/{FORK_ID}/publish/file", data=f, headers=headers)
-
-        resp.raise_for_status()
-
-    print("Successfully pushed files, finishing publish...")
-
-    data = {
-        "version": VERSION
-    }
-    headers = {
-        "Content-Type": "application/json"
-    }
-    resp = session.post(f"{ROBUST_CDN_URL}fork/{FORK_ID}/publish/finish", json=data, headers=headers)
-    resp.raise_for_status()
-
-    print("SUCCESS!")
+RELEASE_DIR = Path("release")
 
 
-def get_files_to_publish() -> Iterable[str]:
-    for file in os.listdir(RELEASE_DIR):
-        yield os.path.join(RELEASE_DIR, file)
+def get_publish_endpoint() -> str:
+    cdn_url = os.environ.get("PUBLISH_CDN_URL", "").strip().rstrip("/")
+    cdn = urlsplit(cdn_url)
+    hostname = unquote(cdn.hostname or "").rstrip(".").lower()
+    if (cdn.scheme != "https" or not cdn.hostname
+            or hostname == "cdn.goobstation.com"
+            or cdn.username is not None or cdn.query or cdn.fragment):
+        raise ValueError("Configure PUBLISH_CDN_URL with the Oblivion HTTPS CDN address.")
+
+    fork_id = os.environ.get("PUBLISH_FORK_ID", "").strip()
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", fork_id) or fork_id.lower() == "trauma":
+        raise ValueError("Configure PUBLISH_FORK_ID with the Oblivion fork identifier.")
+
+    return f"{cdn_url}/fork/{fork_id}/publish"
 
 
-def get_engine_version() -> str:
-    proc = subprocess.run(["git", "describe","--tags", "--abbrev=0"], stdout=subprocess.PIPE, cwd="RobustToolbox", check=True, encoding="UTF-8")
-    tag = proc.stdout.strip()
-    assert tag.startswith("v")
-    return tag[1:] # Cut off v prefix.
+def get_files_to_publish() -> list[Path]:
+    client = RELEASE_DIR / "SS14.Client.zip"
+    servers = sorted(path for path in RELEASE_DIR.glob("SS14.Server_*.zip") if path.is_file())
+    if not client.is_file() or not servers:
+        raise ValueError("The release must include the client and at least one server package.")
+    return [client, *servers]
 
 
-if __name__ == '__main__':
+def publish_request(session: requests.Session, url: str, **kwargs) -> None:
+    response = session.post(url, timeout=(10, 300), allow_redirects=False, **kwargs)
+    response.raise_for_status()
+    if not 200 <= response.status_code < 300:
+        raise RuntimeError(f"Unexpected CDN status: {response.status_code}")
+
+
+def main() -> None:
+    endpoint = get_publish_endpoint()
+    engine_version = os.environ.get("ENGINE_VERSION", "")
+    if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", engine_version):
+        raise ValueError("ENGINE_VERSION must match the version validated during packaging.")
+
+    version = os.environ["GITHUB_SHA"]
+    token = os.environ.get("PUBLISH_TOKEN", "").strip()
+    if not token:
+        raise ValueError("Configure PUBLISH_TOKEN in the release environment.")
+
+    packages = get_files_to_publish()
+    with requests.Session() as session:
+        session.headers["Authorization"] = f"Bearer {token}"
+
+        print(f"Starting publish on Robust.Cdn for version {version}")
+        publish_request(session, f"{endpoint}/start", json={
+            "version": version,
+            "engineVersion": engine_version,
+        })
+
+        for package in packages:
+            print(f"Publishing {package.name}")
+            with package.open("rb") as stream:
+                publish_request(session, f"{endpoint}/file", data=stream, headers={
+                    "Content-Type": "application/octet-stream",
+                    "Robust-Cdn-Publish-File": package.name,
+                    "Robust-Cdn-Publish-Version": version,
+                })
+
+        publish_request(session, f"{endpoint}/finish", json={"version": version})
+        print("Publish completed.")
+
+
+if __name__ == "__main__":
     main()

@@ -11,10 +11,11 @@ const ChangelogsDir = "../../Resources/Changelog/"; // must have trailing /
 //
 // A categoria TRAUMA continua aceita e apontando para o arquivo do Trauma, para
 // changelog de coisa que a gente traz de lá continuar caindo no lugar certo.
-const MainCategory = "WHISKEY";
-const MainCategoryPath = "WhiskeyChangelog.yml";
+const MainCategory = "OBLIVION";
+const MainCategoryPath = "OblivionChangelog.yml";
 const CategoryPaths = {
 	[MainCategory]: MainCategoryPath,
+	WHISKEY: "WhiskeyChangelog.yml",
 	TRAUMA: "TraumaChangelog.yml",
 	WIZDEN: "Changelog.yml",
     WIZDENADMIN: "Admin.yml",
@@ -77,11 +78,11 @@ async function main() {
 	if (!res.ok)
 		throw new Error(`Failed to fetch PR information for #${prnum}: ${res.status}`);
 
-    const { merged_at, body, user } = await res.json();
+    const { merged_at, created_at, body, user } = await res.json();
 
     // Time is something like 2021-08-29T20:00:00Z
     // Time should be something like 2023-02-18T00:00:00.0000000+00:00
-    let time = merged_at;
+    let time = merged_at ?? (process.env.CHANGELOG_PREVIEW === "1" ? created_at : null);
     if (!time) {
         console.log("Pull request was not merged, skipping");
         return;
@@ -90,7 +91,7 @@ async function main() {
     time = time.replace("z", ".0000000+00:00").replace("Z", ".0000000+00:00");
 
     // Remove comments from the body
-    commentlessBody = body.replace(CommentRegex, '');
+    const commentlessBody = (body ?? '').replace(CommentRegex, '');
 
     // Get author
     const headerMatch = HeaderRegex.exec(commentlessBody);
@@ -207,11 +208,10 @@ function writeChangelog(path, entry) {
 
     const file = fs.readFileSync(path, "utf8");
     const data = yaml.load(file);
+    if (data.Entries.some(existing => existing.url === entry.url))
+        return;
 
 	entry.id = getHighestCLNumber(data.Entries) + 1;
-
-    console.log('entry (line 183): ', entry);
-    console.log('data (line 184): ', data);
 
     data.Entries.push(entry);
 
