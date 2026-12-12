@@ -151,6 +151,47 @@ bioma fiquem por cima do resto", segundo o comentário no código):
 
 Como o código vem do upstream, o ideal é levar a correção para o Trauma também.
 
+### Memória entre rodadas e jogadores conectados (terceira rodada de VMs)
+
+Duas VMs SPOT: servidor `e2-standard-8` e clientes headless `e2-standard-16`,
+para os clientes não disputarem CPU com o servidor.
+
+**Memória: sem vazamento.** Dez `restartroundnow` seguidos sem spawnar nada;
+depois de cada um, `gcf` (GC completo) e `mem`:
+
+| Rodada | RSS | Heap gerenciado após GC completo |
+|---|---|---|
+| 0 (boot) | 4,5 GB | 2,9 GB |
+| 1 | 6,7 GB | 2,8 GB |
+| 5 | 7,3 GB | 3,2 GB |
+| 10 | 6,9 GB | 2,9 GB |
+
+O heap fica entre 2,8 e 3,2 GB e não cresce; o RSS sobe de 4,5 para 6 a 7 GB
+na primeira rodada e para ali. É memória que o .NET reserva e não devolve ao
+sistema, não vazamento. Planeje cerca de 7 a 8 GB de RAM para o servidor.
+
+**Jogadores: 26 clientes headless conectados e parados, TPS 30 estável.**
+
+| Jogadores | TPS | CPU do servidor | `GameState` (PVS e envio de estado) |
+|---|---|---|---|
+| 0 | 30,0 | 90 a 110% | 7 a 8 ms/s |
+| 14 | 30,0 | 120 a 130% | 50 a 70 ms/s |
+| 24 a 26 | 30,0 | 140 a 180% | 70 a 95 ms/s |
+
+O custo de rede cresce cerca de 3 a 3,5 ms/s por jogador parado; com 60
+jogadores daria uns 200 ms/s, ainda dentro do orçamento. Jogadores se movendo
+e interagindo custam mais; isso não foi medido. O limite do teste foi a VM dos
+clientes (cada cliente headless usa cerca de 1,8 GB), não o servidor.
+
+**Achado de configuração:** por padrão o servidor aceita só 8 conexões
+simultâneas por IP (`net.max_ip_connections`) e 3 conexões rápidas por minuto
+(`net.max_rapid_connections`), com bloqueio de 5 minutos. É proteção correta
+para produção, mas atrapalha eventos com muitos jogadores atrás do mesmo IP
+(lan house, universidade) e testes de carga.
+
+Erros do servidor em toda a rodada (10 restarts e 26 jogadores): só a chave
+Fluent duplicada `verb-categories-blood-cult`, corrigida na PR #19.
+
 ### Até o crash
 
 Mobs com IA em lotes de 2000, sem limite, até o servidor cair:
