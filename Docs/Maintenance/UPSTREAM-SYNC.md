@@ -36,8 +36,11 @@ Os syncs aplicam o **delta desde o último SHA integrado**, em PR comum com squa
 
 1. Fixar a nova revisão do Trauma (`<nova>`) e ler o último SHA integrado na tabela "Último sync" (`<último>`).
 2. Conferir se o gitlink de `RobustToolbox` mudou entre `<último>` e `<nova>`. Se mudou, fazer antes a pré-adaptação da API do engine, como na PR #12.
-3. Na branch `maintenance/upstream-sync-YYYYMM`, a partir da `master`, aplicar `git diff --binary <último> <nova> | git apply --3way` e resolver o que sobrar. O delta inclui o gitlink do submodule.
-4. Abrir a PR registrando `<último>`, `<nova>` e o pin do engine. Depois do merge, atualizar a tabela "Último sync" com `<nova>`.
+3. Dimensionar antes de aplicar: `git diff --binary <último> <nova> | git apply --3way --check` mostra o que não aplica limpo. Não usar `git merge-tree` com `upstream/master` para isso, porque ele parte do merge-base anterior ao squash e conta conflitos que já foram resolvidos.
+4. Na branch `maintenance/upstream-sync-YYYYMM`, a partir da `master`, aplicar `git diff --binary <último> <nova> | git apply --3way` e resolver os conflitos marcados. O `--binary` é necessário para imagens e áudios; o delta inclui o gitlink do submodule.
+5. Conferir se o delta entrou inteiro: comparar `git diff --name-status <último> <nova>` com `git status --short`. Todo arquivo do delta precisa aparecer alterado, ou ter o motivo registrado na PR. O `git apply` não marca conflito quando o upstream apaga um arquivo que o fork modificou, e pode deixar parte do delta sem aplicar.
+6. Se o `git apply` falhar ou a conferência não fechar, descartar a tentativa na branch de sync e aplicar commit a commit: `git cherry-pick -x -m 1 --empty=drop <último>..<nova>`. Assim cada conflito, inclusive modificação contra remoção, aparece no commit de origem. O `-m 1` só é usado nos merge commits do intervalo.
+7. Abrir a PR registrando `<último>`, `<nova>` e o pin do engine. Depois do merge, atualizar a tabela "Último sync" com `<nova>`.
 
 Não usar `git merge upstream/master` nem o merge-base calculado pelo git: eles reaplicam o histórico que já entrou.
 
@@ -76,7 +79,7 @@ O plano de execução fatiado que constava aqui (PRs #11 e #12) foi executado na
 ## Mecanismo futuro de sincronização
 
 - Sync periódico via PR (`maintenance/upstream-sync-YYYYMM`), nunca merge automático.
-- Antes de cada sync: fixar a revisão do upstream, medir o delta a partir do último SHA integrado (tabela acima), comparar a API do engine entre os pins e rodar o `merge-tree` para dimensionar conflitos.
+- Antes de cada sync: fixar a revisão do upstream, medir o delta a partir do último SHA integrado (tabela acima), comparar a API do engine entre os pins e dimensionar os conflitos com `git apply --3way --check` do delta (política acima).
 - Preservar: proveniência (marcadores/SPDX), rebranding de produto, correções herdadas das PRs #6/#9.
 
 ## Pendências
