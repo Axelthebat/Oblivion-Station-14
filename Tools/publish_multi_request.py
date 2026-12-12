@@ -15,6 +15,7 @@ import requests
 
 RELEASE_DIR = Path("release")
 
+
 def get_publish_endpoint() -> str:
     cdn_url = os.environ.get("PUBLISH_CDN_URL", "").strip().rstrip("/")
     cdn = urlsplit(cdn_url)
@@ -30,6 +31,7 @@ def get_publish_endpoint() -> str:
 
     return f"{cdn_url}/fork/{fork_id}/publish"
 
+
 def get_files_to_publish() -> list[Path]:
     client = RELEASE_DIR / "SS14.Client.zip"
     servers = sorted(path for path in RELEASE_DIR.glob("SS14.Server_*.zip") if path.is_file())
@@ -37,11 +39,13 @@ def get_files_to_publish() -> list[Path]:
         raise ValueError("The release must include the client and at least one server package.")
     return [client, *servers]
 
+
 def publish_request(session: requests.Session, url: str, **kwargs) -> None:
     response = session.post(url, timeout=(10, 300), allow_redirects=False, **kwargs)
     response.raise_for_status()
     if not 200 <= response.status_code < 300:
         raise RuntimeError(f"Unexpected CDN status: {response.status_code}")
+
 
 def main() -> None:
     endpoint = get_publish_endpoint()
@@ -75,6 +79,7 @@ def main() -> None:
 
         publish_request(session, f"{endpoint}/finish", json={"version": version})
         print("Publish completed.")
+
 
 if __name__ == "__main__":
     main()
