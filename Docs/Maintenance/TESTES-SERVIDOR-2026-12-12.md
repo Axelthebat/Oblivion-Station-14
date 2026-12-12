@@ -31,7 +31,8 @@ usada só para rodar o servidor sob carga.
 
 - `Ready`, 0 exceções, 0 `FATL`.
 - 1 `[ERRO] loc:` com **23 chaves Fluent duplicadas** entre o Blood Cult do
-  Trauma e o do WhiteDream. Corrigido na **PR #19** (ver abaixo).
+  Trauma e o do WhiteDream. A correção e a checagem de CI estão na **PR #19**;
+  até ela ser integrada, as duplicatas continuam na master.
 - 15 `WARN`: 13 PRAGMA de migração SQLite, 1 rebuild de `admin_notes`, 1
   "Cannot keep up" no boot. Nenhum é bug.
 - RSS ocioso: cerca de 2,5 GB.
@@ -81,10 +82,15 @@ Trace de 20 s durante o travamento (`dotnet-sampled-thread-time`):
 o tick até terminar. Na mesma rodada o log mostra 55 "Generating dungeon" (as
 ruínas da Lavalândia).
 
-**Pista aberta:** pelo código (`Content.Server/Parallax/BiomeSystem.cs`, linhas
-339 a 378), só sessões de jogador e suas `ViewSubscriptions` adicionam chunks de
-marcador, e no teste não havia jogador conectado. Algo está registrando a
-Lavalândia como visível; investigar antes de otimizar. Caminhos de correção
+**Pista aberta:** no `Update` (`Content.Server/Parallax/BiomeSystem.cs`, linhas
+339 a 378) só sessões de jogador e suas `ViewSubscriptions` adicionam chunks de
+marcador, e no teste não havia jogador conectado. Mas há outro caminho:
+`OnFTLStarted` (linhas 251 a 261) chama `Preload` (linhas 300 a 315), que marca
+chunks de marcador numa área de 64x64 em volta do destino de qualquer FTL para
+um mapa com bioma, **sem checar jogadores**. Uma nave ou ruína indo para a
+Lavalândia já basta. Isso não prova que foi um FTL que causou o travamento,
+mas mostra que a Lavalândia não precisa estar visível; é o primeiro caminho a
+investigar. Caminhos de correção
 possíveis, depois de achar a causa:
 
 1. limitar quantos chunks de marcador são construídos por tick (orçamento);
@@ -119,7 +125,7 @@ Mobs com IA em lotes de 2000, sem limite, até o servidor cair:
 
 Revisão do código portado do RMC-14 e testes novos.
 
-**Vazamento de informação (corrigido na PR #20).** `CardOrder` do baralho,
+**Vazamento de informação (correção na PR #20, ainda não integrada).** `CardOrder` do baralho,
 `Cards` da mão e `Suit`/`Rank` da carta eram `AutoNetworkedField`: todo cliente
 no PVS recebia a ordem inteira do baralho e as cartas escondidas, e o cliente só
 escondia na hora de desenhar. Agora o baralho manda só a contagem, e carta e mão
@@ -127,7 +133,7 @@ usam estado por sessão (`SessionSpecific`). Assim o valor real só vai para que
 já poderia vê-lo.
 
 **Testes novos** em `Content.IntegrationTests/Tests/_Oblivion/PlayingCardTest.cs`
-(PR #20). Invariante central: nenhuma jogada cria, duplica ou perde carta.
+(PR #20; o arquivo só existe na master depois da integração dela). Invariante central: nenhuma jogada cria, duplica ou perde carta.
 
 | Teste | O que cobre |
 |---|---|
@@ -158,7 +164,7 @@ Varredura dos 1731 arquivos adicionados pelo squash `678e56b118`:
 |---|---|---|
 | **Blood Cult em duas implementações completas**: `Content.*/WhiteDream` (já na Oblivion) e `Content.Trauma.*/BloodCult` (veio do Trauma) | 80 classes com o mesmo nome, 143 texturas e 14 áudios byte-idênticos (`Textures/_Trauma/BloodCult` = `Textures/WhiteDream/BloodCult`) | dois presets (`BloodCult` e `WhiteDreamBloodCult`) |
 | **Alias `bloodcult` nos dois presets** | 1 | `forcepreset bloodcult` é ambíguo; os dois têm o título `blood-cult-title` |
-| 23 chaves Fluent iguais entre os dois Blood Cults | 23 | textos trocados entre os cultos. **Corrigido na PR #19** |
+| 23 chaves Fluent iguais entre os dois Blood Cults | 23 | textos trocados entre os cultos. Correção na **PR #19** (pendente) |
 | `Repulse` (Component/System) em `WhiteDream` e `Content.Trauma.Shared/Repulse` | 2 classes | parte do Blood Cult; o do WhiteDream é registrado como `WhiteDreamRepulse`, sem conflito |
 | Áudio do Cosmic Cult (`Audio/Cosmic` = `Audio/_DV/CosmicCult`) | 10 arquivos | duplicado no próprio upstream Trauma, não é nosso |
 | Texturas `_Trauma/Structures` iguais a `Structures/Doors` e `Storage` | cerca de 30 arquivos | cópias do upstream, só tamanho de repositório |
@@ -177,11 +183,34 @@ duplicados.
 |---|---|
 | #19 | chaves Fluent duplicadas dos Blood Cults + checagem `Locale keys` na CI |
 | #20 | vazamento de informação no jogo de cartas + testes de integração |
+| #22 | `MegafaunaFieldSystem` buscava entidades em grid sendo apagado (erro no fim de rodada; flake nos testes de integração, achado pela CI da #20) |
+
+Nenhuma delas estava integrada quando este relatório foi escrito.
 
 ## Como repetir
 
-Scripts usados (fora do repositório): build e servidor via startup-script da
-VM; carga via `tmux` + console do servidor (`spawn <proto> <grid>`,
-`explosion`, `fillgas`, `restartroundnow`, `forcemap`), medição com `curtick`,
-`entities count` e `dotnet-trace collect --profile dotnet-sampled-thread-time`.
-Use sempre VM SPOT com `--max-run-duration` e `--instance-termination-action=DELETE`.
+Servidor (Release, sem lobby e sem auto-pausa, senão o tick para sem jogadores):
+
+```bash
+dotnet Content.Server.dll --cvar game.lobbyenabled=false \
+  --cvar game.auto_pause_empty=false --cvar net.port=1212
+```
+
+Comandos digitados no console do servidor (`<grid>` é o primeiro "Adding grid"
+depois de "Starting round!" no log):
+
+| Cenário | Comandos |
+|---|---|
+| TPS | `curtick` duas vezes com intervalo medido; TPS = diferença de ticks / segundos |
+| Entidades | `entities count` |
+| Mobs com IA (degraus de 500) | 125 vezes cada: `spawn MobCarp <grid>`, `spawn MobMonkey <grid>`, `spawn MobRatKing <grid>`, `spawn MobSkeletonPirate <grid>`; 20 s de espera e 20 s de medição |
+| Baralhos | `restartroundnow`, depois 1000 vezes `spawn RMCPlayingCardDeck <grid>` |
+| Explosões | 30 vezes `explosion 400 2 40` |
+| Plasma e ignição | `fillgas <grid> Plasma 50` e depois `explosion 300 2 30` para acender |
+| 30 mil itens | `restartroundnow`, depois 30 000 `spawn` alternando `RMCPlayingCardDeck`, `Crowbar`, `Wrench`, `FoodBanana` em lotes de 1000 |
+| Até o crash | lotes de 2000 mobs (mesma mistura de 4 protótipos) até o processo morrer |
+| Perfil de CPU | `dotnet-trace collect -p <pid> --profile dotnet-sampled-thread-time --duration 00:00:00:20`, depois `dotnet-trace report <arquivo> topN -n 30 [--inclusive]` |
+
+Os comandos foram enviados com `tmux send-keys`/`paste-buffer` para a sessão do
+servidor. Use sempre VM SPOT com `--max-run-duration` e
+`--instance-termination-action=DELETE`.
