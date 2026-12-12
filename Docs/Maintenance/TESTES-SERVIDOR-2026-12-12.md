@@ -82,7 +82,7 @@ Trace de 20 s durante o travamento (`dotnet-sampled-thread-time`):
 o tick até terminar. Na mesma rodada o log mostra 55 "Generating dungeon" (as
 ruínas da Lavalândia).
 
-**Pista aberta:** no `Update` (`Content.Server/Parallax/BiomeSystem.cs`, linhas
+**Pista aberta (resolvida na seção seguinte):** no `Update` (`Content.Server/Parallax/BiomeSystem.cs`, linhas
 339 a 378) só sessões de jogador e suas `ViewSubscriptions` adicionam chunks de
 marcador, e no teste não havia jogador conectado. Mas há outro caminho:
 `OnFTLStarted` (linhas 251 a 261) chama `Preload` (linhas 300 a 315), que marca
@@ -96,6 +96,60 @@ possíveis, depois de achar a causa:
 1. limitar quantos chunks de marcador são construídos por tick (orçamento);
 2. não bloquear o tick esperando o `Parallel.ForEach`;
 3. cachear o resultado de `TryGetEntity` por chunk.
+
+### Travamento do bioma: causa confirmada (segunda VM)
+
+Segunda rodada numa VM igual, com log temporário em `BiomeSystem` e
+`DungeonJob` (nunca commitado) e tempo por sistema via Prometheus
+(`robust_entity_systems_update_usage`, que funciona com
+`game.auto_pause_empty=false`).
+
+**Causa:** no início de **toda rodada**, `LavalandSystem.SetupLavalandPlanet`
+(`LavalandSystem.Planet.cs:91`) chama `BiomeSystem.Preload` com a área inteira
+do planeta, `(-512, -512, 512, 512)`. O próximo `BiomeSystem.Update` constrói
+de uma vez **981 chunks de marcador** (13 400 marcadores pendentes) num
+`Parallel.ForEach`, e a thread principal fica parada esperando:
+
+| Rodada | Tick do `BiomeSystem` | Jogadores |
+|---|---|---|
+| boot | **22,8 s** | 0 |
+| `restartroundnow` | **17,0 s** | 0 |
+
+Nesse tick o servidor fica congelado: TPS 0,3 na janela de 2 s e
+`BiomeSystem` = 8 485 ms/s. Depois volta a 30 TPS. Na VM de 8 vCPUs isso
+equivale a cerca de 0,16 s de CPU por chunk; num servidor com menos núcleos o
+congelamento é proporcionalmente maior.
+
+O código é **idêntico ao upstream Trauma** (`git diff upstream/master` vazio
+nesses arquivos), então todo servidor Trauma tem o mesmo congelamento no início
+da rodada.
+
+**O que não era:** os 30 mil itens. Spawnados em lotes, esperando o console
+esvaziar (o teste anterior media com 30 mil comandos na fila, por isso "TPS ?"),
+o servidor ficou em 23 TPS. O custo era a física de 30 mil itens empilhados no
+mesmo ponto (`PhysicsSystem` = 700 ms/s), não o bioma. Só acontece num spawn
+artificial.
+
+**Outros custos observados com o servidor parado:**
+- `DungeonSystem`: 180 a 420 ms/s nos primeiros 1 a 2 minutos da rodada
+  (geração das ruínas da Lavalândia e do terminal de chegada), depois zero.
+- `PhysicsSystem`: 140 a 200 ms/s, o maior custo contínuo.
+- `OnFTLStarted` → `Preload` do "Terminal de chegada" com área 64x64 a cada
+  FTL: barato, não aparece no perfil.
+
+**Correções possíveis** (o pré-carregamento existe "para evitar que entidades do
+bioma fiquem por cima do resto", segundo o comentário no código):
+
+1. Pré-carregar só onde precisa (em volta das ruínas e pontos de pouso) e deixar
+   o resto carregar sob demanda, como em qualquer planeta. É o maior ganho, mas
+   precisa confirmar se o motivo do comentário continua valendo.
+2. Espalhar o pré-carregamento em fatias ao longo de vários ticks. Sozinho não
+   basta: com cerca de 0,16 s de CPU por chunk, mesmo um chunk por tick já
+   derruba o TPS durante uns 2 minutos.
+3. Reduzir o custo por chunk (`GetMarkerNodes` → `TryGetEntity` com ruído por
+   tile). Exige perfil mais fino.
+
+Como o código vem do upstream, o ideal é levar a correção para o Trauma também.
 
 ### Até o crash
 
