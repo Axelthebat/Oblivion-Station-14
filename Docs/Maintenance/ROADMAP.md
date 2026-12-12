@@ -17,11 +17,10 @@ Ordem de execução conforme a missão (seção 14). Marcar como concluído some
 
 ## Pendências da Fase 8
 
-1. **Política de sync após squash.** A PR #13 entrou por squash, então o git não registra a ancestralidade com o Trauma: o merge-base continua `5d8ad0ff6a58` e um `git merge upstream/master` direto daria 25 conflitos. Definir a política antes do próximo sync (ver `UPSTREAM-SYNC.md`).
-2. **Homologação dos pacotes.** Documentar como os pacotes de `pacotes-<SHA>` chegam ao servidor e ao launcher de homologação (thread aberta do CodeRabbit na PR #16, `DEVELOPMENT.md`).
-3. **Tradução PT-BR do Corporate Law** (SpaceLaw, SLCrimeList, SLRightsCharter), registrada na PR #13. As issues do GitHub estão desabilitadas, então a pendência fica aqui.
-4. **Auditoria de licenças** (Fase 3): assets, NuGet e QuietToolbox; atualizar `LICENSE-AUDIT.md`, que ainda descreve a LICENSE raiz como ausente.
-5. **Ambiente de publicação:** `oblivion-production` com `PUBLISH_CDN_URL`, `PUBLISH_FORK_ID` e `PUBLISH_TOKEN` (ver `DEVELOPMENT.md`).
+1. **Homologação dos pacotes.** Documentar como os pacotes de `pacotes-<SHA>` chegam ao servidor e ao launcher de homologação (thread aberta do CodeRabbit na PR #16, `DEVELOPMENT.md`).
+2. **Tradução PT-BR do Corporate Law** (SpaceLaw, SLCrimeList, SLRightsCharter), registrada na PR #13. As issues do GitHub estão desabilitadas, então a pendência fica aqui.
+3. **Auditoria de licenças** (Fase 3): assets, NuGet e QuietToolbox; atualizar `LICENSE-AUDIT.md`, que ainda descreve a LICENSE raiz como ausente.
+4. **Ambiente de publicação:** `oblivion-production` com `PUBLISH_CDN_URL`, `PUBLISH_FORK_ID` e `PUBLISH_TOKEN` (ver `DEVELOPMENT.md`).
 
 ## Histórico de PRs
 
@@ -46,6 +45,8 @@ Ordem de execução conforme a missão (seção 14). Marcar como concluído some
 | #17 | Pasta `_Oblivion` para conteúdo novo | mergeada 2026-12-12 |
 
 ## Convenções operacionais registradas
+
+- Sync com o Trauma: aplicar o delta desde o último SHA integrado, nunca `git merge upstream/master` (decisão de 2026-12-12, ver `UPSTREAM-SYNC.md`).
 
 - Toda mudança vai como PR; merge com CI verde e CodeRabbit sem apontamentos pendentes. Exceção registrada: a PR #13 entrou sem revisão do CodeRabbit, que pula diffs desse tamanho.
 - A `master` exige 1 aprovação independente e histórico linear (merge por squash ou rebase).

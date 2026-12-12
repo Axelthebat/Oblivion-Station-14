@@ -28,10 +28,18 @@ A `master` exige histórico linear, então a #13 entrou por squash e o git não 
 - `git merge-tree origin/master upstream/master` acusa **25 conflitos**, quase todos de mudanças que já foram integradas.
 - O delta real é pequeno: de `f702894791` até `upstream/master` (`d50a12c77c`) são **4 commits em 3 arquivos**, e `git diff f702894791 upstream/master` aplica sem conflito.
 
-Por isso o próximo sync deve partir de `f702894791`, não do merge-base que o git calcula. Opções para decidir antes dele:
+Por isso o próximo sync deve partir de `f702894791`, não do merge-base que o git calcula.
 
-1. **Aplicar o delta** (`git diff <último-sync> <nova-revisão>` ou cherry-pick do intervalo) em PR comum, registrando aqui o SHA integrado a cada sync. Funciona com histórico linear.
-2. **Permitir merge commit só em PRs de sync**, com exceção no ruleset, para o git voltar a enxergar a ancestralidade.
+### Política de sync (decisão do mantenedor, 2026-12-12)
+
+Os syncs aplicam o **delta desde o último SHA integrado**, em PR comum com squash. O ruleset da `master` não muda.
+
+1. Fixar a nova revisão do Trauma (`<nova>`) e ler o último SHA integrado na tabela "Último sync" (`<último>`).
+2. Conferir se o gitlink de `RobustToolbox` mudou entre `<último>` e `<nova>`. Se mudou, fazer antes a pré-adaptação da API do engine, como na PR #12.
+3. Na branch `maintenance/upstream-sync-YYYYMM`, a partir da `master`, aplicar `git diff --binary <último> <nova> | git apply --3way` e resolver o que sobrar. O delta inclui o gitlink do submodule.
+4. Abrir a PR registrando `<último>`, `<nova>` e o pin do engine. Depois do merge, atualizar a tabela "Último sync" com `<nova>`.
+
+Não usar `git merge upstream/master` nem o merge-base calculado pelo git: eles reaplicam o histórico que já entrou.
 
 ## Medição anterior ao sync (2026-12-09, histórico)
 
@@ -76,5 +84,5 @@ O plano de execução fatiado que constava aqui (PRs #11 e #12) foi executado na
 - [x] Fetch do Trauma e medição ahead/behind.
 - [x] Estimativa de conflitos via `merge-tree`.
 - [x] Executar o merge na branch dedicada (PR #13, 2026-12-12).
-- [ ] Decidir a política de sync após squash (opções acima).
+- [x] Decidir a política de sync após squash: aplicar o delta desde o último SHA integrado (2026-12-12).
 - [ ] Definir cadência de sync. O `DEVELOPMENT.md` sugere revisar o upstream a cada duas semanas.
