@@ -14,24 +14,13 @@ from urllib.parse import urlsplit
 import requests
 
 RELEASE_DIR = Path("release")
-LEGACY_CDN_HOST = "cdn.goobstation.com"
-
-
-def canonical_host(url: str) -> str:
-    # Compara o host que o requests vai usar de fato: ele decodifica
-    # percent-escapes (https://%63dn.goobstation.com vira cdn.goobstation.com).
-    try:
-        prepared = requests.Request("POST", url).prepare().url
-    except requests.exceptions.RequestException as error:
-        raise ValueError("Configure PUBLISH_CDN_URL with the Oblivion HTTPS CDN address.") from error
-    return (urlsplit(prepared).hostname or "").rstrip(".")
 
 
 def get_publish_endpoint() -> str:
     cdn_url = os.environ.get("PUBLISH_CDN_URL", "").strip().rstrip("/")
     cdn = urlsplit(cdn_url)
     if (cdn.scheme != "https" or not cdn.hostname
-            or canonical_host(cdn_url) in ("", LEGACY_CDN_HOST)
+            or cdn.hostname.rstrip(".") == "cdn.goobstation.com"
             or cdn.username is not None or cdn.query or cdn.fragment):
         raise ValueError("Configure PUBLISH_CDN_URL with the Oblivion HTTPS CDN address.")
 

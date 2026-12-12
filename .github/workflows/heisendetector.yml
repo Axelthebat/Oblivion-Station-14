@@ -84,7 +84,6 @@ jobs:
           OUTPUT: ${{ matrix.value.output }}
           FAILURE: ${{ matrix.value.failure }}
         with:
-          # template próprio da automação; o de ISSUE_TEMPLATE é o formulário para pessoas
-          filename: .github/automation/heisentest-issue.md
+          filename: .github/ISSUE_TEMPLATE/heisentest_template.md
           update_existing: true
           search_existing: all
