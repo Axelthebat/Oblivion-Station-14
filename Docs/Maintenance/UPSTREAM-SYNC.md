@@ -40,6 +40,14 @@ Os syncs aplicam o **delta desde o último SHA integrado**, em PR comum com squa
 4. Na branch `maintenance/upstream-sync-YYYYMM`, a partir da `master`, aplicar `git diff --binary <último> <nova> | git apply --3way` e resolver os conflitos marcados. O `--binary` é necessário para imagens e áudios; o delta inclui o gitlink do submodule.
 5. Conferir se o delta entrou inteiro: comparar `git diff --name-status <último> <nova>` com `git status --short`. Todo arquivo do delta precisa aparecer alterado, ou ter o motivo registrado na PR. O `git apply` não marca conflito quando o upstream apaga um arquivo que o fork modificou, e pode deixar parte do delta sem aplicar.
 6. Se o `git apply` falhar ou a conferência não fechar, descartar a tentativa na branch de sync e aplicar commit a commit: `git cherry-pick -x -m 1 --empty=drop <último>..<nova>`. Assim cada conflito, inclusive modificação contra remoção, aparece no commit de origem. O `-m 1` só é usado nos merge commits do intervalo.
+   Depois do fallback, conferir o resultado contra a `master` de partida: o cherry-pick reaplica commit a commit e pode deixar um arquivo num estado intermediário quando o upstream mudou e depois desfez a mudança. Os arquivos fora do delta não podem mudar:
+
+   ```bash
+   comm -23 <(git diff --name-only master HEAD | sort) \
+            <(git diff --name-only <último> <nova> | sort)
+   ```
+
+   A lista precisa sair vazia; cada arquivo listado deve voltar ao conteúdo da `master` (`git checkout master -- <arquivo>`) ou ter o motivo registrado na PR. Para os arquivos do delta, `git diff <nova> HEAD -- <arquivo>` precisa mostrar só as alterações do fork.
 7. Abrir a PR registrando `<último>`, `<nova>` e o pin do engine. Depois do merge, atualizar a tabela "Último sync" com `<nova>`.
 
 Não usar `git merge upstream/master` nem o merge-base calculado pelo git: eles reaplicam o histórico que já entrou.

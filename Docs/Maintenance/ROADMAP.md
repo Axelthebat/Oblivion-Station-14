@@ -7,7 +7,7 @@ Ordem de execução conforme a missão (seção 14). Marcar como concluído some
 | Fase | Descrição | Estado |
 |---|---|---|
 | 1 | Reconhecimento (ambiente, repo, git, branches/remotes, estrutura, workflows, licenças, CI) | ✅ concluída (2026-12-09), ver `RECON-REPORT.md` |
-| 2 | Auditoria de origem (Whiskey issues/PRs, Trauma, X3R0TH) | 🔄 parcial: inventário Whiskey (PR #2), temporários de tradução removidos (PR #3) e X3R0TH auditado na Fase 6; falta triar 15 PRs do Whiskey (`PULL-REQUESTS-AUDIT.md`) |
+| 2 | Auditoria de origem (Whiskey issues/PRs, Trauma, X3R0TH) | 🔄 parcial: inventário Whiskey (PR #2), temporários de tradução removidos (PR #3) e X3R0TH auditado na Fase 6; falta triar 15 PRs do Whiskey marcadas "a avaliar" e decidir as 2 de prioridade BAIXA pendentes, #132 e #102 (`PULL-REQUESTS-AUDIT.md`) |
 | 3 | Licenças e rebranding | 🔄 parcial: LICENSE raiz (PR #7) e rebranding (PR #8) mergeados; falta a auditoria de licenças de assets, NuGet e QuietToolbox (checklist em `LICENSE-AUDIT.md`) |
 | 4 | Infraestrutura de CI (Actions + CodeRabbit v3) | ✅ concluída: agregador em draft (PR #5), ImageSharp com supressões (PR #6), sharding do `test-main` (PR #9), CI, publicação e governança (PR #16) |
 | 5 | Correções herdadas (bugs, segurança, backports) | ✅ concluída: PR #9 |
@@ -17,7 +17,7 @@ Ordem de execução conforme a missão (seção 14). Marcar como concluído some
 
 ## Pendências da Fase 8
 
-1. **Triagem das PRs do Whiskey** (Fase 2): 15 PRs marcadas "a avaliar" em `PULL-REQUESTS-AUDIT.md`, com prioridade, comparação com o Oblivion e o Trauma, e backport ou descarte justificado.
+1. **Triagem das PRs do Whiskey** (Fase 2): 15 PRs marcadas "a avaliar" em `PULL-REQUESTS-AUDIT.md`, com prioridade, comparação com o Oblivion e o Trauma, e backport ou descarte justificado. Inclui as 2 de prioridade BAIXA ainda pendentes, #132 (regulamento) e #102 (documentação da pressão mental): avaliar ou registrar o adiamento explícito.
 2. **Homologação dos pacotes.** Documentar como os pacotes de `pacotes-<SHA>` chegam ao servidor e ao launcher de homologação (thread aberta do CodeRabbit na PR #16, `DEVELOPMENT.md`).
 3. **Tradução PT-BR do Corporate Law** (SpaceLaw, SLCrimeList, SLRightsCharter), registrada na PR #13. As issues do GitHub estão desabilitadas, então a pendência fica aqui.
 4. **Auditoria de licenças** (Fase 3): assets, NuGet e QuietToolbox; atualizar `LICENSE-AUDIT.md`, que ainda descreve a LICENSE raiz como ausente.
